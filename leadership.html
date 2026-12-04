@@ -22,10 +22,35 @@
         font-family: 'Inter', sans-serif;
       }
 
+      #hero
+      {
+        min-height: 600px;
+        padding-block: 7rem 2rem;
+      }
+
+      #hero h1
+      {
+        overflow-wrap: anywhere;
+      }
+
       .editorial-text
       {
         writing-mode: vertical-rl;
         text-orientation: mixed;
+        position: absolute;
+        top: 50%;
+        right: clamp(1.5rem, 5vw, 4rem);
+        transform: translateY(-50%);
+        font-size: clamp(2.75rem, 5vw, 4.25rem);
+        pointer-events: none;
+      }
+
+      @media (max-width: 767px)
+      {
+        #hero h1
+        {
+          font-size: clamp(2.5rem, 12vw, 3.75rem);
+        }
       }
 
       .stagger-item:nth-child(even)
@@ -179,22 +204,23 @@
 </div>
 <nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
 <!-- Editorial Hero -->
-<section class="relative h-[600px] flex items-center pt-20 bg-brand overflow-hidden" id="hero">
+<section class="relative flex items-center bg-brand overflow-hidden" id="hero">
 <div class="absolute inset-0 z-0">
-<img alt="" class="w-full h-full object-cover opacity-30 grayscale brightness-50" src="assets/office-2.webp"/>
+<img alt="" class="w-full h-full object-cover" src="assets/office-2.webp"/>
+<div aria-hidden="true" class="absolute inset-0 hero-blueprint" style="background: linear-gradient(90deg, rgba(17, 42, 82, .96) 0%, rgba(17, 42, 82, .85) 58%, rgba(17, 42, 82, .62) 100%);"></div>
 </div>
-<div class="container mx-auto px-6 lg:px-16 relative z-10 flex flex-col md:flex-row items-end justify-between">
+<div class="container mx-auto px-6 lg:px-16 relative z-10">
 <div class="max-w-3xl">
-<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">The Visionaries</span>
+<span class="inline-block font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 pl-4" style="color: #83dda3; border-color: currentColor;">The Visionaries</span>
 <h1 class="text-6xl md:text-8xl font-black text-white leading-none mb-8">
             Vision <br/>
-<span class="text-accent">Architects.</span>
+<span style="color: #83dda3;">Architects.</span>
 </h1>
-<p class="text-lg md:text-xl text-white/60 max-w-xl leading-relaxed">
+<p class="text-lg md:text-xl text-white max-w-xl leading-relaxed">
             Meet the people who lead our engineering, project management and site safety work in Hong Kong.
           </p>
 </div>
-<div class="hidden md:block editorial-text text-white/5 font-black text-9xl select-none">
+<div aria-hidden="true" class="hidden md:block editorial-text text-white/5 font-black select-none">
           LEADERSHIP
         </div>
 </div>
@@ -272,7 +298,7 @@
 <div class="lg:w-5/12 relative">
 <div class="absolute -top-10 -left-10 text-[12rem] font-black text-brand/5 select-none z-0">03</div>
 <div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
-<img alt="Keith Chow" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+<img alt="Keith Chow" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" src="assets/keith-chow.webp" style="object-position: center 25%;"/>
 </div>
 <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 -z-10">
 </div>
@@ -282,20 +308,17 @@
 <h2 class="text-5xl font-black text-brand mb-3 leading-tight">Keith Chow</h2>
 <div class="flex flex-wrap gap-2 mb-8">
 <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RSO</span>
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RSA</span>
 <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">Environmental Officer</span>
 <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">BEAM Pro</span>
 </div>
 <p class="text-ink/70 text-lg mb-8 leading-relaxed">
-              Mr. Keith Chow is an all-rounded registered safety practitioner
-              (RSO) with expertise in engineering safety as well as management.
-              Well versed with health, safety and environmental legal
-              requirements and regulations. His competencies include
-              underground utilities detection, supervision of metal scaffold
-              construction, confined spaces operation, environmental management,
-              rehabilitation management and fire safety. He is also an
-              environmental management professional with Environmental Officer
-              competency and a BEAM Professional (BEAM PRO) for New Building,
-              Existing Building and Data Center.
+              Keith Chow is a Registered Safety Officer (RSO, RSA) with experience in
+              engineering safety and health, safety and environmental compliance.
+              His expertise includes underground utility detection, metal
+              scaffold supervision, confined-space operations and fire safety.
+              He also has Environmental Officer competency and is a BEAM
+              Professional for New Buildings, Existing Buildings and Data Centres.
             </p>
 <div class="flex gap-4">
 
@@ -365,7 +388,7 @@
 <div class="stagger-item reveal-on-scroll" style="transition-delay: 0.2s;">
 <div class="relative mb-8 group">
 <div class="aspect-square bg-gray-200 rounded-sm overflow-hidden shadow-xl">
-<img alt="Keith Chow" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+<img alt="Keith Chow" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/keith-chow.webp" style="object-position: center 25%;"/>
 </div>
 <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand-dark flex items-center justify-center text-white text-xl shadow-lg">
 <i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-helmet-safety" data-fa-i2svg="" data-icon="helmet-safety" data-prefix="fas" focusable="false" role="img" viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
@@ -384,9 +407,7 @@
 <div class="stagger-item reveal-on-scroll">
 <div class="relative mb-8 group">
 <div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
-<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
-<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">AM</span>
-<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+<img alt="Angus Ma" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/angus-ma.webp" style="object-position: center 25%;"/>
 </div>
 <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-accent flex items-center justify-center text-white text-xl shadow-lg">
 <i class="fa-solid fa-fan"></i>
@@ -395,18 +416,14 @@
 <div class="border-l-4 border-accent pl-6">
 <h4 class="text-2xl font-black text-brand">Angus Ma</h4>
 <p class="text-accent font-bold text-xs uppercase tracking-widest mt-1">Senior BS Engineer</p>
-<p class="text-sm text-ink/60 mt-4 leading-relaxed">Building services engineering across
-                HVAC and E&amp;M systems, from design coordination to
-                installation.</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Angus specialises in E&amp;M installation and maintenance, including HVAC and fire services for commercial buildings and data centres.</p>
 </div>
 </div>
 <!-- Person 5 -->
 <div class="stagger-item reveal-on-scroll" style="transition-delay: 0.1s;">
 <div class="relative mb-8 group">
 <div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
-<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
-<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">EL</span>
-<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+<img alt="Erika Lui" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/erika-lui.webp" style="object-position: center 25%;"/>
 </div>
 <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand flex items-center justify-center text-white text-xl shadow-lg">
 <i class="fa-solid fa-bolt"></i>
@@ -415,17 +432,14 @@
 <div class="border-l-4 border-brand pl-6">
 <h4 class="text-2xl font-black text-brand">Erika Lui</h4>
 <p class="text-brand-dark font-bold text-xs uppercase tracking-widest mt-1">Senior BS Engineer</p>
-<p class="text-sm text-ink/60 mt-4 leading-relaxed">Coordinating building services from
-                design review through testing and commissioning.</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Erika coordinates engineering projects from tender to completion, with experience in warehouse automation, renovation, and electrical and air-conditioning installations.</p>
 </div>
 </div>
 <!-- Person 6 -->
 <div class="stagger-item reveal-on-scroll" style="transition-delay: 0.2s;">
 <div class="relative mb-8 group">
 <div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
-<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
-<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">SS</span>
-<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+<img alt="Sam Sin" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/sam-sin.webp" style="object-position: center 25%;"/>
 </div>
 <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand-dark flex items-center justify-center text-white text-xl shadow-lg">
 <i class="fa-solid fa-screwdriver-wrench"></i>
@@ -434,9 +448,7 @@
 <div class="border-l-4 border-brand-dark pl-6">
 <h4 class="text-2xl font-black text-brand">Sam Sin</h4>
 <p class="text-ink/40 font-bold text-xs uppercase tracking-widest mt-1">Site Engineer</p>
-<p class="text-sm text-ink/60 mt-4 leading-relaxed">On-site supervision ensuring every
-                installation meets drawings, specifications and safety
-                standards.</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Sam supervises and coordinates site works, with experience in underground works, reinforced concrete, waterproofing, MEP coordination and cold-storage fit-outs.</p>
 </div>
 </div>
 </div>
