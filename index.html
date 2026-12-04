@@ -151,7 +151,86 @@
         color: white;
       }
 
-      /* Horizontal Scroll Progress */
+      /* Featured projects carousel */
+      #project-scroller > .project-card
+      {
+        flex: 0 0 min(100%, clamp(320px, calc(70vw - 16px), 600px));
+        min-width: 0;
+      }
+
+      /* Auto margins center the row without clipping the first card when it overflows. */
+      #project-scroller > .project-card:first-child
+      {
+        margin-inline-start: auto;
+      }
+
+      #project-scroller > .project-card:last-child
+      {
+        margin-inline-end: auto;
+      }
+
+      .project-card:focus-within .project-caption
+      {
+        opacity: 1;
+      }
+
+      @media (hover: none)
+      {
+        .project-caption
+        {
+          opacity: 1;
+          background: linear-gradient(transparent, rgba(17, 42, 82, .94) 42%, #112a52);
+        }
+
+        .project-caption > span
+        {
+          color: #83dda3;
+        }
+      }
+
+      @media (max-width: 767px)
+      {
+        .project-caption
+        {
+          padding: 1rem;
+        }
+
+        .project-caption h3
+        {
+          font-size: clamp(1.125rem, 4vw, 1.875rem);
+          line-height: 1.2;
+        }
+      }
+
+      @media (max-width: 369px)
+      {
+        #projects > .container:first-child
+        {
+          gap: .5rem;
+        }
+
+        #projects > .container:first-child h2:first-child
+        {
+          font-size: 2.25rem;
+        }
+
+        #projects > .container:first-child h2:last-child
+        {
+          font-size: 1.75rem;
+          line-height: 1.15;
+        }
+
+        #stats .grid
+        {
+          column-gap: 1rem;
+        }
+
+        #stats .counter + div
+        {
+          letter-spacing: .15em;
+        }
+      }
+
       #scroll-progress-container
       {
         width: 100%;
@@ -561,12 +640,12 @@
 <h2 class="text-5xl md:text-7xl font-black text-brand/10 mb-[-1.5rem] relative z-0 uppercase">Legacy</h2>
 <h2 class="text-4xl md:text-5xl font-black text-brand relative z-10 pl-4 border-l-8 border-accent">Iconic Projects.</h2>
 </div>
-<div class="flex gap-4 mb-2">
-<button class="w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center hover:bg-brand hover:text-white transition-all" id="scroll-left"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-left" data-fa-i2svg="" data-icon="chevron-left" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
+<div class="flex shrink-0 gap-4 mb-2">
+<button aria-label="Previous project" aria-controls="project-scroller" type="button" class="w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center hover:bg-brand hover:text-white transition-all" id="scroll-left"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-left" data-fa-i2svg="" data-icon="chevron-left" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
 <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z" fill="currentColor">
 </path>
 </svg></i></button>
-<button class="w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center hover:bg-brand hover:text-white transition-all" id="scroll-right"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-right" data-fa-i2svg="" data-icon="chevron-right" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
+<button aria-label="Next project" aria-controls="project-scroller" type="button" class="w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center hover:bg-brand hover:text-white transition-all" id="scroll-right"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-right" data-fa-i2svg="" data-icon="chevron-right" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
 <path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z" fill="currentColor">
 </path>
 </svg></i></button>
@@ -574,30 +653,30 @@
 </div>
 <div class="flex overflow-x-auto gap-8 px-6 lg:px-16 pb-4 custom-scrollbar snap-x no-scrollbar" id="project-scroller">
 <!-- Project 1 -->
-<div class="min-w-[320px] md:min-w-[600px] snap-center group cursor-pointer relative overflow-hidden">
+<div class="project-card snap-center group cursor-pointer relative overflow-hidden">
 <div class="relative overflow-hidden aspect-[16/9]">
-<img alt="AHU and PAU Replacement in Railway Stations" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-12.webp"/>
-<div class="absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<img alt="AHU and PAU Replacement in Railway Stations" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-12.webp"/>
+<div class="project-caption absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
 <span class="text-accent font-bold text-xs uppercase tracking-widest mb-2">Rail</span>
 <h3 class="text-3xl font-black text-white">AHU and PAU Replacement in Railway Stations</h3>
 <a class="text-sm font-bold text-white underline" href="project-12.html">View project</a></div>
 </div>
 </div>
 <!-- Project 2 -->
-<div class="min-w-[320px] md:min-w-[600px] snap-center group cursor-pointer relative overflow-hidden">
+<div class="project-card snap-center group cursor-pointer relative overflow-hidden">
 <div class="relative overflow-hidden aspect-[16/9]">
-<img alt="UPS Replacement for Data Centres" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-02.webp"/>
-<div class="absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<img alt="UPS Replacement for Data Centres" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-02.webp"/>
+<div class="project-caption absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
 <span class="text-accent font-bold text-xs uppercase tracking-widest mb-2">Data Centres</span>
 <h3 class="text-3xl font-black text-white">UPS Replacement for Data Centres</h3>
 <a class="text-sm font-bold text-white underline" href="project-02.html">View project</a></div>
 </div>
 </div>
 <!-- Project 3 -->
-<div class="min-w-[320px] md:min-w-[600px] snap-center group cursor-pointer relative overflow-hidden">
+<div class="project-card snap-center group cursor-pointer relative overflow-hidden">
 <div class="relative overflow-hidden aspect-[16/9]">
-<img alt="CCTV Replacement in Financial Institutions" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-04.webp"/>
-<div class="absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<img alt="CCTV Replacement in Financial Institutions" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="assets/project-04.webp"/>
+<div class="project-caption absolute inset-0 bg-brand/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
 <span class="text-accent font-bold text-xs uppercase tracking-widest mb-2">Banking</span>
 <h3 class="text-3xl font-black text-white">CCTV Replacement in Financial Institutions</h3>
 <a class="text-sm font-bold text-white underline" href="project-04.html">View project</a></div>
@@ -684,22 +763,18 @@
         progressBar.style.width = scrollPercent + '%';
       });
 
-      btnLeft.addEventListener('click', () =>
+      function scrollProjects(direction)
       {
-        scroller.scrollBy(
-        {
-          left: -400,
-          behavior: 'smooth'
+        const cardWidth = scroller.firstElementChild.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(scroller).columnGap);
+        scroller.scrollBy({
+          left: direction * (cardWidth + gap),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
-      });
-      btnRight.addEventListener('click', () =>
-      {
-        scroller.scrollBy(
-        {
-          left: 400,
-          behavior: 'smooth'
-        });
-      });
+      }
+
+      btnLeft.addEventListener('click', () => scrollProjects(-1));
+      btnRight.addEventListener('click', () => scrollProjects(1));
 
       // Counter Logic
       const animateCounter = (el) =>

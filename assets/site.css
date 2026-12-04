@@ -6,6 +6,33 @@ html {
   scroll-padding-top: 6rem;
 }
 
+.lw-back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: #174b83;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(17, 42, 82, .26);
+  cursor: pointer;
+}
+
+.lw-back-to-top:is(:hover, :focus-visible) {
+  background: #112a52;
+}
+
+.lw-back-to-top:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #174b83;
+}
+
 .lw-header .lw-wordmark {
   flex-shrink: 0;
 }
@@ -304,6 +331,10 @@ body.dark :is(#svc-list .svc-row, .ledger-row, #job-list .job) {
 
   body:has(#quick-contact) footer {
     padding-bottom: 5.5rem;
+  }
+
+  body:has(#quick-contact) .lw-back-to-top {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
