@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>News &amp; Insights | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  .card img, .rel img { transition: transform 1s cubic-bezier(.2,1,.3,1); }
+  .card:hover img, .rel:hover img { transform: scale(1.06); }
+  .read i { transition: transform .3s ease; }
+  .card:hover .read i, .rel:hover .read i { transform: translateX(4px); }
+  .card.is-hidden { display: none; }
+  .chip[aria-pressed="true"] { background: #174b83; color: #fff; border-color: #174b83; }
+  .card:focus-visible, .chip:focus-visible, .rel:focus-visible, .fc-btn:focus-visible { outline: 3px solid #147844; outline-offset: 3px; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Meta row: category tag + date + time-to-read (same anatomy on every card, every viewport) */
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .tag { display: inline-block; padding: .2rem .55rem; border-radius: 2px; background: #147844; color: #fff; letter-spacing: .16em; font-size: 10px; }
+  .tag.tag-light { background: rgba(255,255,255,.18); }
+  .rt { display: inline-flex; align-items: center; gap: .35rem; }
+
+  /* Featured carousel */
+  .slide { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide img { transform: scale(1.04); transition: transform 6s ease-out; }
+  .slide.active img { transform: scale(1); }
+  /* keep slide copy clear of the bottom control row (overrides md:p-8) */
+  #featured .slide > div:last-child { padding-bottom: 6rem !important; }
+  .seg { flex: 1; height: 3px; background: rgba(255,255,255,.25); overflow: hidden; border-radius: 2px; }
+  .seg i { display: block; height: 100%; width: 0; background: #147844; }
+  .seg.done i { width: 100%; }
+  .seg.active i { animation: segFill 6s linear forwards; }
+  #featured:hover .seg.active i, #featured:focus-within .seg.active i { animation-play-state: paused; }
+  @keyframes segFill { to { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .seg.active i { animation: none; width: 100%; } .slide img { transition: none; } }
+
+  /* Scroll-triggered entrance */
+  @keyframes rise { from { opacity: 0; transform: translateY(36px) scale(.985); } to { opacity: 1; transform: none; } }
+  .reveal.in { animation: rise .85s cubic-bezier(.2,1,.3,1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .pop { animation: pop .45s ease both; }
+  @media (prefers-reduced-motion: reduce) { .reveal.in, .pop { animation: none; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Masthead -->
+<section class="pt-12 md:pt-16 pb-10 bg-white" id="masthead">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-5 border-l-4 border-accent pl-4">News &amp; Insights</span>
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-brand leading-[1.02]">Field notes from<br/>the <span class="text-accent italic">engineering</span> front.</h1>
+</div>
+<p class="text-ink/60 max-w-sm leading-relaxed">Project updates, certifications and perspectives from Loyal Well Engineering.</p>
+</div>
+</section>
+<!-- Lead story + latest -->
+<section class="pb-20 bg-white" id="lead">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+<a class="card group lg:col-span-8 relative h-[460px] md:h-[520px] rounded-sm overflow-hidden block" href="project-12.html" id="lead-story">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/project-12.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-brand-dark/5"></div>
+<span class="absolute top-6 left-6 bg-white text-brand text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">Lead Story</span>
+<div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+<div class="meta text-white/75"><span class="tag">Projects</span></div>
+<h2 class="text-2xl md:text-4xl font-black text-white mt-3 max-w-2xl leading-tight">Railway station AHU and PAU replacement</h2>
+<p class="hidden sm:block text-white/70 mt-4 max-w-xl leading-relaxed">Read more about Loyal Well's projects.</p>
+<span class="read inline-flex items-center gap-2 text-white font-bold text-sm mt-6">Read the story <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+<aside class="lg:col-span-4 bg-brand-light rounded-sm p-6 md:p-8 flex flex-col" id="latest">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xs font-black uppercase tracking-[0.3em] text-brand">Latest</h2>
+<span class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-ink/50"><span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>Company updates</span>
+</div>
+<ol class="divide-y divide-gray-200 flex-1">
+<li><a class="group flex gap-5 py-5" href="project-12.html"><span class="text-3xl font-black text-brand/15 group-hover:text-accent transition-colors leading-none">01</span><div><div class="meta text-ink/50"><span class="tag">Projects</span><span class="rt"><i class="fa-regular fa-clock"></i>Project profile</span></div><p class="font-bold text-brand mt-2 leading-snug group-hover:underline underline-offset-4">Railway station AHU and PAU replacement</p></div></a></li>
+<li><a class="group flex gap-5 py-5" href="certifications.html#certificates"><span class="text-3xl font-black text-brand/15 group-hover:text-accent transition-colors leading-none">02</span><div><div class="meta text-ink/50"><span class="tag">Certifications</span><span class="rt"><i class="fa-regular fa-clock"></i>ISO certificates</span></div><p class="font-bold text-brand mt-2 leading-snug group-hover:underline underline-offset-4">Loyal Well ISO certificates</p></div></a></li>
+<li><a class="group flex gap-5 py-5" href="leadership.html"><span class="text-3xl font-black text-brand/15 group-hover:text-accent transition-colors leading-none">03</span><div><div class="meta text-ink/50"><span class="tag">Company</span><span class="rt"><i class="fa-regular fa-clock"></i>Leadership profile</span></div><p class="font-bold text-brand mt-2 leading-snug group-hover:underline underline-offset-4">Meet our managing director, Chin Lam</p></div></a></li>
+</ol>
+<a class="mt-4 inline-flex items-center gap-3 text-brand font-black text-sm group" href="smart-site-iot.html">Explore Smart Site IoT <span class="w-10 h-[2px] bg-brand group-hover:w-16 transition-all"></span></a>
+</aside>
+</div>
+</section>
+<!-- Filter bar -->
+<section class="sticky top-[73px] z-40 bg-white/95 backdrop-blur border-y border-gray-100" id="filters">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div aria-label="Filter news by category" class="flex flex-nowrap md:flex-wrap gap-2 overflow-x-auto no-scrollbar -mx-6 px-6 md:mx-0 md:px-0" role="group">
+<button aria-pressed="true" class="chip shrink-0 px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="all">All</button>
+<button aria-pressed="false" class="chip shrink-0 px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="projects">Projects</button>
+<button aria-pressed="false" class="chip shrink-0 px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="certifications">Certifications</button>
+<button aria-pressed="false" class="chip shrink-0 px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="safety">Safety</button>
+<button aria-pressed="false" class="chip shrink-0 px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="company">Company</button>
+</div>
+<div class="flex items-center gap-4">
+<span aria-live="polite" class="text-xs font-bold text-ink/50 whitespace-nowrap" id="count">10 articles</span>
+<label class="relative flex-1 md:w-64 block">
+<span class="sr-only">Search news</span>
+<i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 text-xs"></i>
+<input class="w-full border border-brand/15 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-accent" id="search" placeholder="Search news" type="search"/>
+</label>
+</div>
+</div>
+</section>
+<!-- Newsroom bento -->
+<section class="py-16 bg-white" id="newsroom">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 grid-flow-dense" id="cards">
+<!-- Featured carousel (tall) -->
+<div aria-label="Featured updates" aria-roledescription="carousel" class="card reveal md:col-span-5 md:row-span-2 relative min-h-[480px] md:min-h-[560px] rounded-sm overflow-hidden bg-brand-dark" data-cat="featured" id="featured" role="region">
+<a aria-label="1 of 3" aria-roledescription="slide" class="slide active absolute inset-0 block" data-cat="company" data-text="inside our fo tan office" href="contact.html#offices">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/office-2.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 pb-20">
+<div class="flex gap-2 mb-4"><span class="bg-accent text-white text-[10px] font-bold px-2.5 py-1 rounded-sm">Grand Opening</span><span class="bg-brand-dark/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-sm border border-white/20">Fo Tan HQ</span></div>
+<div class="meta text-white/75"><span class="tag">Company</span></div>
+<h3 class="text-2xl md:text-3xl font-black text-white mt-3 leading-tight">Inside our Fo Tan office</h3>
+<p class="text-white/70 mt-3 text-sm leading-relaxed">Read more about Loyal Well's company.</p>
+</div>
+</a>
+<a aria-hidden="true" aria-label="2 of 3" aria-roledescription="slide" class="slide absolute inset-0 block" data-cat="company" data-text="construction waste management with oroko" href="sustainability.html#oroko" tabindex="-1">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/oroko-dashboard.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 pb-20">
+<div class="meta text-white/75"><span class="tag">Company</span></div>
+<h3 class="text-2xl md:text-3xl font-black text-white mt-3 leading-tight">Construction waste management with OROKO</h3>
+<p class="text-white/70 mt-3 text-sm leading-relaxed">Read more about Loyal Well's company.</p>
+</div>
+</a>
+<a aria-hidden="true" aria-label="3 of 3" aria-roledescription="slide" class="slide absolute inset-0 block" data-cat="projects" data-text="railway station ahu and pau replacement" href="project-12.html" tabindex="-1">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/project-12.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 pb-20">
+<div class="meta text-white/75"><span class="tag">Projects</span></div>
+<h3 class="text-2xl md:text-3xl font-black text-white mt-3 leading-tight">Railway station AHU and PAU replacement</h3>
+<p class="text-white/70 mt-3 text-sm leading-relaxed">Read more about Loyal Well's projects.</p>
+</div>
+</a>
+<!-- Carousel chrome -->
+<div class="absolute top-0 left-0 right-0 p-5 flex flex-col gap-4 z-10 pointer-events-none">
+<div class="flex gap-1.5" id="fc-segs"><span class="seg active"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span></div>
+<div class="flex items-center justify-between">
+<span class="bg-white text-brand text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-star text-accent mr-1.5"></i>Featured</span>
+<span aria-live="polite" class="text-xs font-bold text-white/80 tabular-nums" id="fc-count">01 / 03</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-6 md:left-8 right-6 md:right-8 flex items-center justify-between z-10">
+<span class="read inline-flex items-center gap-2 text-white font-bold text-sm pointer-events-none">Read more <i class="fa-solid fa-arrow-right text-accent"></i></span>
+<div class="flex gap-2">
+<button aria-label="Previous featured update" class="fc-btn w-11 h-11 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-accent hover:border-accent transition-colors" id="fc-prev"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+<button aria-label="Next featured update" class="fc-btn w-11 h-11 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-accent hover:border-accent transition-colors" id="fc-next"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+</div>
+</div>
+</div>
+<!-- Electrical renewal — typographic -->
+<a class="card reveal group md:col-span-4 min-h-[240px] md:min-h-[268px] rounded-sm bg-brand-dark p-7 md:p-8 flex flex-col justify-between" data-cat="certifications" data-text="loyal well iso certificates" href="certifications.html#certificates">
+<div class="flex items-start justify-between gap-4">
+<div class="meta text-white/60"><span class="tag">Certifications</span></div>
+<i class="fa-solid fa-bolt text-accent text-xl"></i>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Management systems</p>
+<p class="text-4xl font-black text-white tabular-nums">ISO</p>
+<h3 class="text-lg font-bold text-white mt-3 leading-snug">Loyal Well ISO certificates</h3>
+</div>
+</a>
+<!-- Stat -->
+<a class="card reveal group md:col-span-3 min-h-[240px] md:min-h-[268px] rounded-sm bg-accent p-7 md:p-8 flex flex-col justify-between text-white" data-cat="company" data-text="meet our managing director, chin lam" href="leadership.html">
+<div class="meta text-white/85"><span class="tag">Company</span></div>
+<div>
+<p class="text-6xl font-black leading-none">30<span class="text-3xl"> yrs</span></p>
+<h3 class="text-base font-bold mt-3 leading-snug">Meet our managing director, Chin Lam</h3>
+</div>
+</a>
+<!-- MTR — horizontal split -->
+<a class="card reveal group md:col-span-7 min-h-[268px] rounded-sm overflow-hidden bg-brand-light grid grid-cols-1 sm:grid-cols-5" data-cat="safety" data-text="explore connected site monitoring" href="smart-site-iot.html">
+<div class="sm:col-span-2 relative min-h-[200px] overflow-hidden">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/project-04.webp"/>
+</div>
+<div class="sm:col-span-3 p-7 md:p-8 flex flex-col justify-center">
+<div class="meta text-ink/50"><span class="tag">Safety</span></div>
+<h3 class="text-xl font-black text-brand mt-3 leading-snug">Explore connected site monitoring</h3>
+<p class="text-sm text-ink/60 mt-3 leading-relaxed">Explore our interactive Smart Site IoT demonstration.</p>
+<span class="read inline-flex items-center gap-2 text-brand font-bold text-sm mt-5">Read more <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+<!-- Safety — quote style -->
+<a class="card reveal group md:col-span-5 min-h-[280px] md:min-h-[300px] rounded-sm border-2 border-brand p-7 md:p-8 flex flex-col justify-between" data-cat="projects" data-text="ups replacement for data centres" href="project-02.html">
+<div class="flex items-center justify-between gap-4">
+<div class="meta text-ink/50"><span class="tag">Projects</span></div>
+<span class="w-10 h-10 shrink-0 rounded-full bg-brand-light flex items-center justify-center text-brand"><i class="fa-solid fa-helmet-safety"></i></span>
+</div>
+<div>
+<p class="text-2xl md:text-3xl font-black text-brand leading-tight">Read more about Loyal Well's projects.</p>
+<h3 class="text-sm font-bold text-ink/70 mt-4">UPS replacement for data centres</h3>
+</div>
+</a>
+<!-- Global Banking -->
+<a class="card reveal group md:col-span-7 min-h-[280px] md:min-h-[300px] relative rounded-sm overflow-hidden" data-cat="company" data-text="inside our fo tan office" href="contact.html#offices">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/office-2.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-7">
+<div class="meta text-white/75"><span class="tag">Company</span></div>
+<h3 class="text-xl font-black text-white mt-2 leading-snug">Inside our Fo Tan office</h3>
+</div>
+</a>
+<!-- Production line — wide -->
+<a class="card reveal group md:col-span-8 min-h-[300px] relative rounded-sm overflow-hidden" data-cat="company" data-text="construction waste management with oroko" href="sustainability.html#oroko">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" src="assets/oroko-dashboard.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/70 to-brand-dark/10"></div>
+<div class="absolute inset-y-0 left-0 p-7 md:p-10 flex flex-col justify-center max-w-md">
+<div class="meta text-white/75"><span class="tag">Company</span></div>
+<h3 class="text-2xl font-black text-white mt-3 leading-tight">Construction waste management with OROKO</h3>
+<p class="text-white/70 text-sm mt-3 leading-relaxed">Read more about Loyal Well's company.</p>
+<span class="read inline-flex items-center gap-2 text-white font-bold text-sm mt-5">Read more <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+<!-- GBA milestone — compact -->
+<a class="card reveal group md:col-span-4 min-h-[180px] rounded-sm bg-brand p-7 flex items-center gap-6" data-cat="projects" data-text="railway station ahu and pau replacement" href="project-12.html">
+<span class="text-5xl font-black text-accent leading-none">'13</span>
+<div>
+<div class="meta text-white/60"><span class="tag">Projects</span></div>
+<h3 class="font-bold text-white mt-2 leading-snug">Railway station AHU and PAU replacement</h3>
+</div>
+</a>
+</div>
+<p class="hidden text-center py-20 text-ink/50" id="empty">No articles match your filter. <button class="text-brand font-bold underline underline-offset-4" id="reset">Clear filters</button></p>
+<!-- Related articles widget -->
+<div class="mt-20 pt-12 border-t-2 border-brand" id="related">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Keep Reading</span>
+<h2 class="text-3xl font-black text-brand mt-2">Related articles</h2>
+</div>
+<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">Picked for: <span class="text-brand" id="rel-topic">All topics</span></p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="rel-wrap"></div>
+</div>
+</div>
+</section>
+<!-- Insights -->
+<section class="py-24 md:py-28 bg-brand-light" id="insights">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+<div class="lg:col-span-4 lg:sticky lg:top-40">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Insights</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Perspectives from our engineers.</h2>
+<p class="text-ink/60 mt-6 leading-relaxed">Explore our certifications, team and approach to connected site monitoring.</p>
+<span class="hidden lg:block text-[7rem] font-black leading-none text-outline-dark mt-8 select-none">03</span>
+</div>
+<div class="lg:col-span-8 space-y-6">
+<a class="card reveal group flex flex-col sm:flex-row gap-6 bg-white rounded-sm p-6 shadow-sm hover:shadow-xl transition-shadow" href="certifications.html#certificates">
+<div class="sm:w-56 h-44 shrink-0 rounded-sm overflow-hidden"><img alt="" class="w-full h-full object-cover" src="assets/iso-accreditation-marks.webp"/></div>
+<div class="flex flex-col justify-center">
+<div class="meta text-ink/50"><span class="tag">Certifications</span></div>
+<h3 class="text-xl font-black text-brand mt-2 leading-snug">Loyal Well ISO certificates</h3>
+<p class="text-sm text-ink/60 mt-2 leading-relaxed">Read more about Loyal Well's certifications.</p>
+<span class="read inline-flex items-center gap-2 text-brand font-bold text-sm mt-4">Read insight <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+<a class="card reveal group flex flex-col sm:flex-row gap-6 bg-brand rounded-sm p-6 md:ml-12 hover:shadow-xl transition-shadow" href="leadership.html">
+<div class="sm:w-56 h-44 shrink-0 rounded-sm overflow-hidden"><img alt="" class="w-full h-full object-cover" src="assets/chin-lam.webp"/></div>
+<div class="flex flex-col justify-center">
+<div class="meta text-white/60"><span class="tag">Company</span></div>
+<h3 class="text-xl font-black text-white mt-2 leading-snug">Meet our managing director, Chin Lam</h3>
+<span class="read inline-flex items-center gap-2 text-white font-bold text-sm mt-4">Read insight <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+<a class="card reveal group flex flex-col sm:flex-row gap-6 bg-white rounded-sm p-6 shadow-sm hover:shadow-xl transition-shadow md:mr-12" href="smart-site-iot.html">
+<div class="sm:w-56 h-44 shrink-0 rounded-sm overflow-hidden"><img alt="" class="w-full h-full object-cover" src="assets/project-04.webp"/></div>
+<div class="flex flex-col justify-center">
+<div class="meta text-ink/50"><span class="tag">Safety</span></div>
+<h3 class="text-xl font-black text-brand mt-2 leading-snug">Explore connected site monitoring</h3>
+<p class="text-sm text-ink/60 mt-2 leading-relaxed">Explore our interactive Smart Site IoT demonstration.</p>
+<span class="read inline-flex items-center gap-2 text-brand font-bold text-sm mt-4">Read insight <i class="fa-solid fa-arrow-right text-accent"></i></span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-20 bg-brand-dark text-white" id="newsletter">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-6">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Stay Informed</span>
+<h2 class="text-3xl md:text-4xl font-black mt-3 leading-tight">Get in touch for company updates.</h2>
+</div>
+<div class="lg:col-span-6 flex flex-col sm:flex-row flex-wrap gap-3" id="nl-form"><a class="inline-flex bg-white text-brand px-6 py-3 rounded-sm font-bold" href="mailto:info@loyalwell.com.hk">Email Loyal Well</a></div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8 border-t border-white/10" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  /* ---------- Featured carousel ---------- */
+  const featured = document.getElementById('featured');
+  const slides = Array.from(featured.querySelectorAll('.slide'));
+  const segs = Array.from(featured.querySelectorAll('.seg'));
+  const fcCount = document.getElementById('fc-count');
+  let pool = slides.map((_, i) => i);   // slide indexes allowed by the current filter
+  let cur = 0;
+  function show(i) {
+    cur = i;
+    slides.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.tabIndex = on ? 0 : -1;
+    });
+    const pos = pool.indexOf(i);
+    segs.forEach((sg, k) => {
+      sg.style.display = k < pool.length ? '' : 'none';
+      sg.classList.remove('active', 'done');
+      void sg.offsetWidth;                     // restart the fill animation
+      if (k < pos) sg.classList.add('done');
+      if (k === pos) sg.classList.add('active');
+    });
+    fcCount.textContent = String(pos + 1).padStart(2, '0') + ' / ' + String(pool.length).padStart(2, '0');
+  }
+  function step(dir) {
+    const pos = pool.indexOf(cur);
+    show(pool[(pos + dir + pool.length) % pool.length]);
+  }
+  document.getElementById('fc-prev').addEventListener('click', () => step(-1));
+  document.getElementById('fc-next').addEventListener('click', () => step(1));
+  segs.forEach(sg => sg.querySelector('i').addEventListener('animationend', () => { if (sg.classList.contains('active') && pool.length > 1) step(1); }));
+  featured.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  // swipe on touch devices
+  let sx = null;
+  featured.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  featured.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+
+  /* ---------- Filters + search ---------- */
+  const chips = document.querySelectorAll('.chip');
+  const cards = Array.from(document.querySelectorAll('#cards > .card')).filter(c => c !== featured);
+  const search = document.getElementById('search');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  let current = 'all';
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    const match = el => (current === 'all' || el.dataset.cat === current) && (!q || el.dataset.text.includes(q));
+    let n = 0;
+    cards.forEach(c => {
+      const ok = match(c);
+      const was = !c.classList.contains('is-hidden');
+      c.classList.toggle('is-hidden', !ok);
+      if (ok) { n++; if (!was || true) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } }
+    });
+    pool = slides.map((s, i) => match(s) ? i : -1).filter(i => i > -1);
+    featured.classList.toggle('is-hidden', pool.length === 0);
+    if (pool.length) { n += pool.length; show(pool.includes(cur) ? cur : pool[0]); }
+    count.textContent = n + (n === 1 ? ' article' : ' articles');
+    empty.classList.toggle('hidden', n > 0);
+    renderRelated();
+  }
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
+    ch.setAttribute('aria-pressed', 'true');
+    current = ch.dataset.filter;
+    apply();
+  }));
+  search.addEventListener('input', apply);
+  document.getElementById('reset').addEventListener('click', () => {
+    search.value = ''; current = 'all';
+    chips.forEach(x => x.setAttribute('aria-pressed', x.dataset.filter === 'all' ? 'true' : 'false'));
+    apply();
+  });
+
+  /* ---------- Related articles ---------- */
+  const IMG = 'assets/';
+  const related = [{"cat": "projects", "label": "Projects", "title": "Railway station AHU and PAU replacement", "time": 2, "img": "assets/project-12.webp", "excerpt": "", "url": "project-12.html"}, {"cat": "certifications", "label": "Certifications", "title": "Loyal Well ISO certificates", "time": 2, "img": "assets/iso-accreditation-marks.webp", "excerpt": "", "url": "certifications.html#certificates"}, {"cat": "company", "label": "Company", "title": "Meet our managing director, Chin Lam", "time": 2, "img": "assets/chin-lam.webp", "excerpt": "", "url": "leadership.html"}, {"cat": "safety", "label": "Safety", "title": "Explore connected site monitoring", "time": 2, "img": "assets/project-04.webp", "excerpt": "", "url": "smart-site-iot.html"}, {"cat": "projects", "label": "Projects", "title": "UPS replacement for data centres", "time": 2, "img": "assets/project-02.webp", "excerpt": "", "url": "project-02.html"}, {"cat": "company", "label": "Company", "title": "Inside our Fo Tan office", "time": 2, "img": "assets/office-2.webp", "excerpt": "", "url": "contact.html#offices"}, {"cat": "company", "label": "Company", "title": "Construction waste management with OROKO", "time": 2, "img": "assets/oroko-dashboard.webp", "excerpt": "", "url": "sustainability.html#oroko"}];
+  const topicNames = { all: 'All topics', projects: 'Projects', certifications: 'Certifications', safety: 'Safety', company: 'Company' };
+  function renderRelated() {
+    const picks = related.filter(r => current === 'all' || r.cat === current);
+    const rest = related.filter(r => !picks.includes(r));
+    const list = picks.concat(rest).slice(0, 4);
+    document.getElementById('rel-topic').textContent = topicNames[current];
+    const [lead, ...others] = list;
+    const meta = (r, light) => `<div class="meta ${light ? 'text-white/70' : 'text-ink/50'}"><span class="tag">${r.label}</span><span class="rt"><i class="fa-regular fa-clock"></i>${r.time} min read</span></div>`;
+    document.getElementById('rel-wrap').innerHTML =
+      `<a href="${lead.url}" class="rel pop group lg:col-span-5 relative min-h-[320px] rounded-sm overflow-hidden block">
+         <img src="${lead.img}" alt="" class="absolute inset-0 w-full h-full object-cover">
+         <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent"></div>
+         <div class="absolute bottom-0 left-0 right-0 p-7">${meta(lead, true)}
+           <h3 class="text-2xl font-black text-white mt-3 leading-tight">${lead.title}</h3>
+           ${lead.excerpt ? `<p class="text-white/70 text-sm mt-2 leading-relaxed">${lead.excerpt}</p>` : ''}
+           <span class="read inline-flex items-center gap-2 text-white font-bold text-sm mt-4">Read article <i class="fa-solid fa-arrow-right text-accent"></i></span>
+         </div>
+       </a>
+       <div class="lg:col-span-7 flex flex-col divide-y divide-gray-200 border-y border-gray-200">` +
+      others.map((r, i) =>
+        `<a href="${r.url}" class="rel pop group flex items-center gap-5 py-5 ${i === 1 ? 'lg:pl-10' : ''}" style="animation-delay:${(i + 1) * 80}ms">
+           <div class="w-24 h-20 sm:w-28 sm:h-24 shrink-0 rounded-sm overflow-hidden"><img src="${r.img}" alt="" class="w-full h-full object-cover"></div>
+           <div class="flex-1 min-w-0">${meta(r)}<h3 class="font-black text-brand mt-2 leading-snug group-hover:underline underline-offset-4">${r.title}</h3></div>
+           <span class="hidden sm:flex w-10 h-10 shrink-0 rounded-full border border-brand/20 items-center justify-center text-brand group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+         </a>`).join('') + `</div>`;
+  }
+
+  /* ---------- Scroll-triggered entrance ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+      el.style.animationDelay = (siblings.indexOf(el) % 3) * 90 + 'ms';
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  // Cards stay visible by default; only those below the fold animate in as they enter view
+  reveals.forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight) io.observe(el); });
+
+  show(0);
+  renderRelated();
+</script>
+</body>
+</html>

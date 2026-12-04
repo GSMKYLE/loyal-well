@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sustainability | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  .text-outline-light { -webkit-text-stroke: 1.5px rgba(255,255,255,0.18); color: transparent; }
+  .tab[aria-selected="true"] { background: #174b83; color: #fff; border-color: #174b83; }
+  .tab[aria-selected="true"] .tab-dot { background: #147844; }
+  .panel[hidden] { display: none; }
+  .panel { animation: fade .5s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tab:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #147844; outline-offset: 3px; }
+  .pillar img:not(.px-img) { transition: transform 1s cubic-bezier(.2,1,.3,1); }
+  .pillar:hover img:not(.px-img) { transform: scale(1.05); }
+
+  /* Parallax */
+  [data-px] { transform: translate3d(var(--tx,0px), var(--ty,0px), 0) scale(var(--sc,1)); will-change: transform; }
+  .px-img { --sc: 1.18; }
+
+  /* Impact calculator */
+  .opt span { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border: 1px solid rgba(15,53,87,.15); border-radius: 2px; font-size: .875rem; font-weight: 700; cursor: pointer; background: #fff; color: #174b83; transition: background .2s, color .2s, border-color .2s; }
+  .opt span i { color: #147844; width: 1rem; }
+  .opt input:checked + span { background: #174b83; color: #fff; border-color: #174b83; }
+  .opt input:focus-visible + span { outline: 3px solid #147844; outline-offset: 2px; }
+
+  /* Theme switch */
+  #theme-track { transition: background-color .3s; }
+  #theme-knob { transition: transform .3s cubic-bezier(.2,1,.3,1); }
+
+  /* ---------- Blueprint dark mode ---------- */
+  body, section, header { transition: background-color .4s ease, color .4s ease; }
+  body.dark {
+    background-color: #112a52;
+    background-image: linear-gradient(rgba(20,120,68,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,120,68,.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  body.dark #header { background-color: rgba(6,24,41,.94) !important; border-color: rgba(20,120,68,.25) !important; }
+  body.dark section.bg-white { background-color: transparent !important; }
+  body.dark section.bg-brand-light, body.dark section.bg-brand-dark { background-color: rgba(4,18,31,.55) !important; }
+  body.dark .bg-white:not(section) { background-color: #174b83 !important; }
+  body.dark .bg-brand-light:not(section) { background-color: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  body.dark .text-ink, body.dark .text-brand { color: #f5f8fb !important; }
+  body.dark .text-ink\/70, body.dark .text-ink\/60 { color: rgba(240,245,250,.82) !important; }
+  body.dark .text-ink\/50 { color: rgba(240,245,250,.62) !important; }
+  body.dark .border-gray-100, body.dark .border-gray-200 { border-color: rgba(255,255,255,.14) !important; }
+  body.dark .border-brand { border-color: #147844 !important; }
+  body.dark .border-brand\/20 { border-color: rgba(255,255,255,.3) !important; }
+  body.dark .text-outline-dark { -webkit-text-stroke-color: rgba(20,120,68,.45); }
+  body.dark .tab[aria-selected="true"] { background: #147844; border-color: #147844; }
+  body.dark #hero a.bg-white { background-color: #fff !important; }
+  body.dark #hero .text-brand { color: #174b83 !important; }
+  body.dark #footprint [id^="stat-"] { box-shadow: 0 0 0 1px rgba(20,120,68,.55), 0 24px 60px -24px rgba(20,120,68,.45); }
+  body.dark #footprint [id^="stat-"] .text-brand, body.dark #footprint .text-\[8rem\] { color: #fff !important; text-shadow: 0 0 28px rgba(20,120,68,.35); }
+  body.dark .opt span { background: rgba(255,255,255,.05); color: #f2f6fa; border-color: rgba(255,255,255,.18); }
+  body.dark .opt input:checked + span { background: #147844; border-color: #147844; }
+  body.dark .opt input:checked + span i { color: #fff; }
+  body.dark #calc-result { box-shadow: 0 0 0 1px rgba(20,120,68,.5); }
+  body.dark .uppercase.tracking-widest, body.dark [class*="tracking-[0.3em]"], body.dark .tabular-nums { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  body.dark #theme-track { background-color: #147844; }
+  body.dark #theme-knob { transform: translateX(20px); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden pb-20 lg:pb-0 selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative h-[700px] bg-brand-dark overflow-hidden" id="hero">
+<div class="absolute inset-y-0 right-0 w-full lg:w-[48%] overflow-hidden">
+<img alt="Close-up of a green leaf with water droplets" class="px-img w-full h-full object-cover opacity-40 lg:opacity-100" data-px="0.12" src="assets/design-23.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/30 to-transparent"></div>
+</div>
+<div aria-hidden="true" class="absolute left-6 lg:left-16 -bottom-20 text-[6rem] lg:text-[9rem] font-black leading-none text-outline-light select-none whitespace-nowrap" data-axis="x" data-px="-0.35">NET ZERO</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 h-full flex flex-col justify-center">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Sustainability</span>
+<h1 class="text-5xl md:text-7xl font-black text-white leading-[1.04] max-w-2xl">Building a more <span class="text-accent italic">liveable</span> future through climate action.</h1>
+<p class="text-lg text-white/70 max-w-lg mt-8 leading-relaxed">We focus on practical ways to reduce construction waste, improve building energy efficiency and plan for changing site conditions.</p>
+<div class="flex flex-wrap gap-4 mt-10">
+<a class="px-8 py-4 bg-white text-brand font-bold rounded-sm hover:bg-accent hover:text-white transition-colors" href="#pillars">Our Approach</a>
+<a class="px-8 py-4 border-2 border-white/30 text-white font-bold rounded-sm hover:bg-white/10 transition-colors inline-flex items-center gap-2" href="#governance"><i class="fa-solid fa-file-arrow-down"></i> ISO Report</a>
+</div>
+</div>
+</section>
+<!-- Commitment + dual strategy -->
+<section class="py-28 bg-white" id="commitment">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+<div class="lg:col-span-5">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Our Commitment</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Engineers of energy use carry a responsibility.</h2>
+<p class="text-ink/70 text-lg mt-6 leading-relaxed">As an HVAC and environmental control specialist, we consider how building systems use energy and how they respond to changing conditions.</p>
+</div>
+<div class="lg:col-span-6 lg:col-start-7 lg:mt-14">
+<div aria-label="Climate strategy" class="flex gap-2 mb-6" role="tablist">
+<button aria-controls="panel-mit" aria-selected="true" class="tab flex items-center gap-2 px-5 py-3 rounded-full border border-brand/20 text-sm font-bold transition-colors" id="tab-mit" role="tab"><span class="tab-dot w-2 h-2 rounded-full bg-brand/30"></span>Mitigate</button>
+<button aria-controls="panel-ada" aria-selected="false" class="tab flex items-center gap-2 px-5 py-3 rounded-full border border-brand/20 text-sm font-bold transition-colors" id="tab-ada" role="tab" tabindex="-1"><span class="tab-dot w-2 h-2 rounded-full bg-brand/30"></span>Adapt</button>
+</div>
+<div aria-labelledby="tab-mit" class="panel bg-brand-light rounded-sm p-8 md:p-10" id="panel-mit" role="tabpanel">
+<div class="flex items-start gap-5">
+<span class="w-12 h-12 shrink-0 rounded-sm bg-brand text-accent flex items-center justify-center text-xl"><i class="fa-solid fa-arrow-trend-down"></i></span>
+<div>
+<h3 class="text-2xl font-black text-brand">Cut emissions at the source</h3>
+<p class="text-ink/70 mt-3 leading-relaxed">Plan material use early, avoid unnecessary waste and look for opportunities to upgrade inefficient equipment.</p>
+</div>
+</div>
+<ul class="mt-8 grid sm:grid-cols-2 gap-3 text-sm font-semibold text-brand">
+<li class="flex items-center gap-3 bg-white rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Design-stage waste reduction</li>
+<li class="flex items-center gap-3 bg-white rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>High-efficiency plant retrofits</li>
+<li class="flex items-center gap-3 bg-white rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>LED-only offices &amp; sites</li>
+<li class="flex items-center gap-3 bg-white rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Shorter logistics miles</li>
+</ul>
+</div>
+<div aria-labelledby="tab-ada" class="panel bg-brand-dark text-white rounded-sm p-8 md:p-10" hidden="" id="panel-ada" role="tabpanel">
+<div class="flex items-start gap-5">
+<span class="w-12 h-12 shrink-0 rounded-sm bg-white/10 text-accent flex items-center justify-center text-xl"><i class="fa-solid fa-shield-heart"></i></span>
+<div>
+<h3 class="text-2xl font-black">Build resilience into every system</h3>
+<p class="text-white/70 mt-3 leading-relaxed">Prepare buildings and teams for hotter summers, heavier rainfall and extreme weather — without compromising safety.</p>
+</div>
+</div>
+<ul class="mt-8 grid sm:grid-cols-2 gap-3 text-sm font-semibold">
+<li class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Cooling capacity headroom</li>
+<li class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Typhoon-ready site protocols</li>
+<li class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Heat-stress work plans</li>
+<li class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-sm px-4 py-3"><i class="fa-solid fa-check text-accent"></i>Preventive maintenance cycles</li>
+</ul>
+</div>
+</div>
+</div>
+</section><section class="py-28 bg-brand-light" id="oroko"><div class="max-w-7xl mx-auto px-6 lg:px-16 grid lg:grid-cols-12 gap-14 items-center"><div class="lg:col-span-5"><img alt="OROKO" class="w-36 mb-6" src="assets/oroko-logo.webp"/><span class="text-accent font-black text-xs uppercase tracking-widest">Construction Waste Management</span><h2 class="text-4xl md:text-5xl font-black text-brand mt-4">Better visibility of site waste.</h2><p class="text-ink/70 text-lg mt-6 leading-relaxed">We use OROKO to capture, store, analyse and report construction waste data in one cloud-based repository. Site and office teams can access the same records from their devices.</p></div><figure class="lg:col-span-7 bg-white p-4 rounded-sm shadow-xl"><img alt="OROKO construction waste dashboard" class="w-full h-auto rounded-sm" loading="lazy" src="assets/oroko-dashboard.webp"/></figure></div></section>
+<!-- Pillars: offset asymmetric -->
+<section class="py-28 bg-brand-light overflow-hidden" id="pillars">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex items-end justify-between gap-6 mb-16">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Three Pillars</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">How we reduce our footprint.</h2>
+</div>
+<span aria-hidden="true" class="hidden md:block text-[6rem] font-black leading-none text-outline-dark select-none" data-px="0.2">03</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Pillar 1: large image + text -->
+<article class="pillar lg:col-span-7 lg:row-span-2 bg-white rounded-sm overflow-hidden shadow-sm flex flex-col" id="pillar-ems">
+<div class="relative h-72 lg:h-[340px] overflow-hidden">
+<img alt="United Nations Sustainable Development Goals" class="w-full h-full object-contain bg-white p-4" data-px="0.1" src="assets/un-sustainable-development-goals.webp"/>
+
+</div>
+<div class="p-8 md:p-10 flex-1 flex flex-col">
+<div class="flex items-center gap-4"><span class="text-sm font-black text-accent">01</span><span class="h-px flex-1 bg-gray-200"></span></div>
+<h3 class="text-3xl font-black text-brand mt-5">Sustainable Development Goals</h3>
+<p class="text-ink/70 mt-4 leading-relaxed max-w-xl">The United Nations Sustainable Development Goals provide a reference for our approach to resource efficiency, waste reduction and safer work. The graphic is provided for context and does not indicate participation in a campaign or endorsement by the United Nations.</p>
+<a class="mt-auto pt-8 inline-flex items-center gap-3 text-brand font-black text-sm group" href="#governance">See our certifications <span class="w-10 h-[2px] bg-brand group-hover:w-16 transition-all"></span></a>
+</div>
+</article>
+<!-- Pillar 2: dark, text-led -->
+<article class="pillar lg:col-span-5 bg-brand-dark text-white rounded-sm p-8 md:p-10 flex flex-col" id="pillar-ecs">
+<div class="flex items-center justify-between">
+<span class="text-sm font-black text-accent">02</span>
+<i class="fa-solid fa-temperature-arrow-down text-3xl text-accent"></i>
+</div>
+<h3 class="text-2xl font-black mt-6">Efficient Environmental Control Systems</h3>
+<p class="text-white/70 mt-4 leading-relaxed">Cooling tower replacements, pipework upgrades and HVAC maintenance can improve efficiency and extend equipment life.</p>
+<div class="mt-8 flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-white/10 rounded-sm text-xs font-bold">Cooling towers</span>
+<span class="px-3 py-1.5 bg-white/10 rounded-sm text-xs font-bold">Chilled water</span>
+<span class="px-3 py-1.5 bg-white/10 rounded-sm text-xs font-bold">VRV retrofits</span>
+</div>
+</article>
+<!-- Pillar 3: horizontal, offset -->
+<article class="pillar lg:col-span-5 bg-white rounded-sm overflow-hidden shadow-sm grid grid-cols-1 sm:grid-cols-5 lg:-ml-10 lg:mt-6 relative z-10" id="pillar-local">
+<div class="sm:col-span-2 relative min-h-[200px] overflow-hidden">
+<img alt="Durasteel assembly" class="absolute inset-0 w-full h-full object-cover" src="assets/project-07.webp"/>
+</div>
+<div class="sm:col-span-3 p-7">
+<span class="text-sm font-black text-accent">03</span>
+<h3 class="text-xl font-black text-brand mt-3">Materials and Waste Planning</h3>
+<p class="text-ink/70 text-sm mt-3 leading-relaxed">Planning material deliveries and minimising waste helps reduce the environmental impact of construction.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Footprint bento -->
+<section class="py-28 bg-white" id="footprint">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="max-w-xl mb-14">
+<span class="text-accent font-black text-xs uppercase tracking-widest">In Practice</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Environmental management in practice.</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-6">
+<div class="col-span-2 md:col-span-5 md:row-span-2 bg-brand rounded-sm p-8 md:p-10 text-white flex flex-col justify-between min-h-[320px]" id="stat-iso">
+<div class="flex items-center justify-between"><span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Certified systems</span><i class="fa-solid fa-certificate text-accent text-2xl"></i></div>
+<div>
+<p class="text-[8rem] font-black leading-none">3</p>
+<p class="text-lg font-bold mt-2">International ISO certifications</p>
+<p class="text-white/60 text-sm mt-1">Quality · Environment · Occupational Health &amp; Safety</p>
+</div>
+</div>
+<div class="col-span-2 md:col-span-7 bg-brand-light rounded-sm p-8 flex items-center justify-between gap-6 min-h-[150px]" id="stat-staff">
+<div>
+<p class="text-6xl font-black text-brand leading-none">SDG<span class="text-accent">s</span></p>
+<p class="text-sm font-bold text-ink/70 mt-2">Sustainability goals used as a reference</p>
+</div>
+<i class="fa-solid fa-people-group text-5xl text-brand/15 hidden sm:block"></i>
+</div>
+<div class="col-span-1 md:col-span-3 bg-accent rounded-sm p-7 text-white min-h-[150px] flex flex-col justify-between" id="stat-workshops">
+<i class="fa-solid fa-industry text-2xl text-white/70"></i>
+<div><p class="text-5xl font-black leading-none">01</p><p class="text-sm font-bold mt-2">Digital waste records</p></div>
+</div>
+<div class="col-span-1 md:col-span-4 border-2 border-brand rounded-sm p-7 min-h-[150px] flex flex-col justify-between" id="stat-zero">
+<i class="fa-solid fa-helmet-safety text-2xl text-accent"></i>
+<div><p class="text-5xl font-black text-brand leading-none">02</p><p class="text-sm font-bold text-ink/70 mt-2">Site risk management</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Retrofit impact calculator -->
+<section class="py-28 bg-white" id="calculator">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div class="max-w-2xl">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Retrofit Impact Calculator</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">See what an efficient retrofit could save.</h2>
+</div>
+<p class="text-ink/60 max-w-sm">Choose your building and the upgrades you're considering — results update instantly.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<form class="lg:col-span-5 bg-brand-light rounded-sm p-7 md:p-9 space-y-8" id="calc-form" onsubmit="return false">
+<fieldset>
+<legend class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/60 mb-3">1 · Building type</legend>
+<div class="grid grid-cols-2 gap-2">
+<label class="opt"><input checked="" class="sr-only" name="type" type="radio" value="230"/><span><i class="fa-solid fa-building"></i>Office</span></label>
+<label class="opt"><input class="sr-only" name="type" type="radio" value="320"/><span><i class="fa-solid fa-bag-shopping"></i>Retail</span></label>
+<label class="opt"><input class="sr-only" name="type" type="radio" value="280"/><span><i class="fa-solid fa-hotel"></i>Hotel</span></label>
+<label class="opt"><input class="sr-only" name="type" type="radio" value="260"/><span><i class="fa-solid fa-train-subway"></i>Transport hub</span></label>
+</div>
+</fieldset>
+<div>
+<div class="flex items-baseline justify-between mb-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/60" for="calc-area">2 · Floor area</label>
+<output class="text-lg font-black text-brand tabular-nums" for="calc-area" id="area-out">20,000 m²</output>
+</div>
+<input class="w-full accent-[#147844] cursor-pointer" id="calc-area" max="100000" min="1000" step="1000" type="range" value="20000"/>
+<div class="flex justify-between text-[10px] font-bold text-ink/50 mt-1 tabular-nums"><span>1,000</span><span>100,000 m²</span></div>
+</div>
+<fieldset>
+<legend class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/60 mb-3">3 · Retrofit measures</legend>
+<div class="space-y-2">
+<label class="flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-4 py-3 cursor-pointer hover:border-accent transition-colors"><input checked="" class="w-5 h-5 accent-[#147844]" name="measure" type="checkbox" value="0.18"/><span class="flex-1 text-sm font-bold text-brand">Chiller plant upgrade</span><span class="text-xs font-bold text-accent tabular-nums">−18%</span></label>
+<label class="flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-4 py-3 cursor-pointer hover:border-accent transition-colors"><input class="w-5 h-5 accent-[#147844]" name="measure" type="checkbox" value="0.08"/><span class="flex-1 text-sm font-bold text-brand">Variable-speed drives on AHUs &amp; pumps</span><span class="text-xs font-bold text-accent tabular-nums">−8%</span></label>
+<label class="flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-4 py-3 cursor-pointer hover:border-accent transition-colors"><input class="w-5 h-5 accent-[#147844]" name="measure" type="checkbox" value="0.07"/><span class="flex-1 text-sm font-bold text-brand">BMS optimisation</span><span class="text-xs font-bold text-accent tabular-nums">−7%</span></label>
+<label class="flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-4 py-3 cursor-pointer hover:border-accent transition-colors"><input checked="" class="w-5 h-5 accent-[#147844]" name="measure" type="checkbox" value="0.06"/><span class="flex-1 text-sm font-bold text-brand">LED lighting replacement</span><span class="text-xs font-bold text-accent tabular-nums">−6%</span></label>
+</div>
+</fieldset>
+</form>
+<div aria-live="polite" class="lg:col-span-7 lg:mt-12 bg-brand-dark text-white rounded-sm p-8 md:p-10 relative overflow-hidden" id="calc-result">
+<div aria-hidden="true" class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-accent/10"></div>
+<div class="relative">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Estimated carbon avoided</p>
+<p class="mt-3 flex flex-wrap items-end gap-x-4 gap-y-1"><span class="text-7xl md:text-8xl font-black tabular-nums leading-none" id="r-co2">411</span><span class="text-xl font-bold text-accent pb-2">tCO₂e / year</span></p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/10 mt-10 rounded-sm overflow-hidden">
+<div class="bg-brand-dark p-5"><p class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/50">Energy saved</p><p class="text-2xl font-black mt-1 tabular-nums" id="r-mwh">1,054</p><p class="text-xs text-white/50">MWh / year</p></div>
+<div class="bg-brand-dark p-5"><p class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/50">Bill savings</p><p class="text-2xl font-black mt-1 tabular-nums">HK$<span id="r-cost">1.48M</span></p><p class="text-xs text-white/50">per year</p></div>
+<div class="bg-brand-dark p-5"><p class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/50">Equivalent to</p><p class="text-2xl font-black mt-1 tabular-nums" id="r-trees">19,580</p><p class="text-xs text-white/50">trees' yearly CO₂ uptake</p></div>
+</div>
+<div class="mt-10 space-y-5">
+<div>
+<div class="flex justify-between text-xs font-bold mb-2"><span class="text-white/70">Current consumption</span><span class="tabular-nums" id="r-base">4,600 MWh</span></div>
+<div class="h-3 bg-white/10 rounded-sm"><div class="h-full w-full bg-white/35 rounded-sm"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2"><span class="text-white/70">After retrofit</span><span class="tabular-nums"><span id="r-after">3,546 MWh</span><span class="text-accent ml-3" id="r-pct">−23%</span></span></div>
+<div class="h-3 bg-white/10 rounded-sm"><div class="h-full bg-accent rounded-sm transition-all duration-700" id="r-bar" style="width:77%"></div></div>
+</div>
+</div>
+<div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+<p class="text-xs text-white/50 max-w-sm leading-relaxed">Indicative estimate using typical Hong Kong energy-use intensities, a grid factor of 0.39 kgCO₂e/kWh and HK$1.40/kWh. Project-specific savings depend on site conditions and operating data.</p>
+<a class="shrink-0 bg-accent text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors inline-flex items-center gap-2" href="contact.html">Book an energy survey <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Roadmap -->
+<section class="py-28 bg-brand-dark text-white overflow-hidden" id="roadmap">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Roadmap</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">Priorities for lower-impact work.</h2>
+</div>
+<p class="text-white/60 max-w-sm">Our certification, current work and areas for further assessment.</p>
+</div>
+<ol class="relative grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 items-start">
+<li aria-hidden="true" class="hidden md:block absolute left-0 right-0 top-[22px] h-px bg-white/15"></li>
+<li class="relative">
+<span class="relative z-10 w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mt-6">Achieved</p>
+<h3 class="text-xl font-bold mt-2">ISO 14001 certified</h3>
+<p class="text-white/60 text-sm mt-2 leading-relaxed">Environmental management system audited and in place.</p>
+</li>
+<li class="relative md:mt-12">
+<span class="relative z-10 w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mt-6">In practice</p>
+<h3 class="text-xl font-bold mt-2">Reduce site waste</h3>
+<p class="text-white/60 text-sm mt-2 leading-relaxed">Use OROKO records to identify opportunities to reduce waste and improve recovery.</p>
+</li>
+<li class="relative md:mt-24">
+<span class="relative z-10 w-11 h-11 rounded-full border-2 border-accent bg-brand-dark text-accent flex items-center justify-center"><i class="fa-solid fa-spinner"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 mt-6">Assessment</p>
+<h3 class="text-xl font-bold mt-2">Carbon footprint baseline</h3>
+<p class="text-white/60 text-sm mt-2 leading-relaxed">A baseline can help identify where operational emissions come from.</p>
+</li>
+<li class="relative md:mt-36 bg-white/5 border border-white/10 rounded-sm p-6">
+<span class="relative z-10 w-11 h-11 rounded-full border-2 border-white/30 text-white/60 flex items-center justify-center"><i class="fa-solid fa-flag"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 mt-6">Long-term outlook</p>
+<h3 class="text-xl font-bold mt-2">Lower operational emissions</h3>
+<p class="text-white/60 text-sm mt-2 leading-relaxed">Review ways to reduce energy use and emissions over time.</p>
+</li>
+</ol>
+</div>
+</section>
+<!-- Governance -->
+<section class="py-28 bg-white" id="governance">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+<div class="lg:col-span-6">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Governance</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Governed by international standards.</h2>
+<p class="text-ink/70 mt-6 leading-relaxed">Our ISO certificates cover quality, environmental, and occupational health and safety management. See the certificates for the scope of registration.</p>
+<ul class="mt-10 border-t-2 border-brand">
+<li class="flex items-center gap-6 py-5 border-b border-gray-200"><span class="text-2xl font-black text-brand w-24 shrink-0">9001</span><div><p class="font-bold text-brand">Quality Management</p><p class="text-xs text-ink/60 mt-0.5">ISO 9001:2015</p></div></li>
+<li class="flex items-center gap-6 py-5 border-b border-gray-200"><span class="text-2xl font-black text-accent w-24 shrink-0">14001</span><div><p class="font-bold text-brand">Environmental Management</p><p class="text-xs text-ink/60 mt-0.5">ISO 14001:2015</p></div></li>
+<li class="flex items-center gap-6 py-5 border-b border-gray-200"><span class="text-2xl font-black text-brand w-24 shrink-0">45001</span><div><p class="font-bold text-brand">Occupational Health &amp; Safety</p><p class="text-xs text-ink/60 mt-0.5">ISO 45001:2018</p></div></li>
+</ul>
+</div>
+<div class="lg:col-span-5 lg:col-start-8 relative">
+<div class="rounded-sm overflow-hidden shadow-2xl">
+<img alt="Loyal Well ISO accreditation marks" class="w-full h-auto p-6 bg-white" data-px="0.1" src="assets/iso-accreditation-marks.webp"/>
+</div>
+<a class="group absolute -bottom-10 -left-4 lg:-left-16 bg-brand text-white p-6 rounded-sm shadow-2xl flex items-center gap-5 max-w-[320px] hover:bg-brand-dark transition-colors" href="certifications.html#certificates" id="report-card">
+<span class="w-12 h-12 shrink-0 rounded-sm bg-accent flex items-center justify-center text-xl"><i class="fa-solid fa-file-pdf"></i></span>
+<div>
+<p class="font-bold leading-snug">View ISO Certificates</p>
+<p class="text-xs text-white/60 mt-1">PDF · Quality, environment &amp; safety</p>
+</div>
+<i class="fa-solid fa-download text-accent group-hover:translate-y-0.5 transition-transform"></i>
+</a>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="py-24 bg-brand-light mt-10" id="cta">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+<h2 class="text-4xl md:text-5xl font-black text-brand max-w-2xl leading-tight">Planning an energy-efficient retrofit? Let's talk.</h2>
+<div class="flex flex-wrap gap-4">
+<a class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20 inline-flex items-center gap-3" href="contact.html">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+<a class="border-2 border-brand text-brand px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand hover:text-white transition-all" href="projects.html">View Projects</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Mobile quick-contact bar -->
+<nav aria-label="Quick contact" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-brand-dark/95 backdrop-blur border-t border-white/10 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-2" id="quick-contact">
+
+
+<a class="flex-1 flex flex-col items-center gap-1 py-1 text-white text-[11px] font-bold" href="mailto:info@loyalwell.com.hk"><i class="fa-solid fa-envelope text-accent text-base"></i>Email</a>
+<a class="flex-[1.6] bg-accent text-white rounded-sm py-3 text-center text-sm font-bold" href="#calculator">Get an Estimate</a>
+</nav>
+<script>
+  // Accessible tabs for the mitigate / adapt strategy
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  /* ---------- Parallax ---------- */
+  const pxEls = Array.from(document.querySelectorAll('[data-px]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  function parallax() {
+    const vh = window.innerHeight;
+    pxEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const offset = r.top + r.height / 2 - vh / 2;
+      let v = -offset * parseFloat(el.dataset.px);
+      if (el.classList.contains('px-img')) {               // keep images inside their scaled headroom
+        const max = el.offsetHeight * 0.08;
+        v = Math.max(-max, Math.min(max, v));
+      }
+      el.style.setProperty(el.dataset.axis === 'x' ? '--tx' : '--ty', v.toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  if (!reduceMotion) {
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(parallax); ticking = true; } }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
+
+
+  /* ---------- Retrofit impact calculator ---------- */
+  const GRID = 0.39, TARIFF = 1.4, TREE = 21;            // kgCO2e/kWh, HK$/kWh, kgCO2/tree/yr
+  const form = document.getElementById('calc-form');
+  const area = document.getElementById('calc-area');
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  let shownCo2 = 411;
+  function tween(el, from, to) {
+    if (reduceMotion) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    (function frame(now) {
+      const p = Math.min((now - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(frame);
+    })(t0);
+  }
+  function calc() {
+    const eui = +form.querySelector('input[name="type"]:checked').value;
+    const a = +area.value;
+    const keep = Array.from(form.querySelectorAll('input[name="measure"]:checked')).reduce((k, c) => k * (1 - +c.value), 1);
+    const base = eui * a, saved = base * (1 - keep);
+    const co2 = saved * GRID / 1000, cost = saved * TARIFF;
+    $('area-out').textContent = fmt(a) + ' m²';
+    tween($('r-co2'), shownCo2, co2); shownCo2 = co2;
+    $('r-mwh').textContent = fmt(saved / 1000);
+    $('r-cost').textContent = cost >= 1e6 ? (cost / 1e6).toFixed(2) + 'M' : fmt(cost / 1000) + 'K';
+    $('r-trees').textContent = fmt(Math.round(saved * GRID / TREE / 10) * 10);
+    $('r-base').textContent = fmt(base / 1000) + ' MWh';
+    $('r-after').textContent = fmt(base * keep / 1000) + ' MWh';
+    $('r-pct').textContent = '−' + Math.round((1 - keep) * 100) + '%';
+    $('r-bar').style.width = (keep * 100).toFixed(1) + '%';
+  }
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  calc();
+
+</script>
+</body>
+</html>

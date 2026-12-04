@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Careers | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  html, body { overflow-x: clip; max-width: 100%; }
+  section, footer, header { max-width: 100vw; overflow-x: clip; }
+  body { font-family: 'Inter', sans-serif; }
+  .drop { position: relative; overflow: hidden; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  .chip[aria-pressed="true"] { background: #174b83; color: #fff; border-color: #174b83; }
+  .job.is-hidden { display: none; }
+  .job-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .job-panel > div { overflow: hidden; }
+  .job.open .job-panel { grid-template-rows: 1fr; }
+  .job.open { background: #f2f7f6; }
+  .job.open .job-toggle i { transform: rotate(45deg); }
+  .job.open .job-toggle { background: #147844; color: #fff; border-color: #147844; }
+  .job-toggle i { transition: transform .3s ease; }
+  .field input, .field select { width: 100%; background: #f2f7f6; border: 1px solid rgba(15,53,87,.12); border-radius: 2px; padding: .85rem 1rem; font-size: .875rem; color: #174b83; transition: border-color .2s, background .2s; }
+  .field input:focus, .field select:focus { outline: none; border-color: #147844; background: #fff; }
+  .field.invalid input, .field.invalid select, .field.invalid .drop { border-color: #c0392b; }
+  .field .err { display: none; color: #c0392b; font-size: .75rem; margin-top: .4rem; }
+  .field.invalid .err { display: block; }
+  .drop:hover { border-color: #147844; background: #fff; }
+  .drop.has-file { border-style: solid; border-color: #174b83; background: #fff; }
+  a:focus-visible, button:focus-visible, .drop:focus-within { outline: 3px solid #147844; outline-offset: 3px; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(20,120,68,.7); } 100% { box-shadow: 0 0 0 14px rgba(20,120,68,0); } }
+  .flash { animation: flash .9s ease-out; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a aria-current="page" class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative bg-white overflow-hidden" id="hero">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center h-auto lg:h-[680px] py-16 lg:py-0">
+<div class="lg:col-span-6 relative z-10">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Careers</span>
+<h1 class="text-5xl md:text-7xl font-black text-brand leading-[1.04]">Build the city.<br/><span class="text-accent italic">Build</span> your career.</h1>
+<p class="text-lg text-ink/70 max-w-lg mt-8 leading-relaxed">Explore careers in HVAC, A&amp;A and building services in Hong Kong. Tell us about your experience and the work that interests you.</p>
+<div class="flex flex-wrap items-center gap-4 mt-10">
+<a class="px-8 py-4 bg-brand text-white font-bold rounded-sm hover:bg-brand-dark transition-colors inline-flex items-center gap-3" href="#roles">Explore Career Paths <span class="bg-accent text-white text-xs font-black px-2 py-0.5 rounded-sm">7</span></a>
+<a class="px-8 py-4 border-2 border-brand text-brand font-bold rounded-sm hover:bg-brand hover:text-white transition-colors" href="#apply">Prepare a Career Enquiry</a>
+</div>
+</div>
+<div class="lg:col-span-6 relative h-[420px] lg:h-[560px]">
+<div class="absolute inset-0 lg:left-10 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Loyal Well's Fo Tan office" class="w-full h-full object-cover" src="assets/office-3.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent hero-blueprint"></div>
+</div>
+<div class="absolute -bottom-6 left-0 lg:-left-6 bg-brand-dark text-white p-6 rounded-sm shadow-2xl max-w-[260px]">
+<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-accent"><span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>Career enquiries</div>
+<p class="text-2xl font-black mt-2 leading-tight">Explore our engineering disciplines</p>
+</div>
+<div class="hidden lg:flex absolute top-8 -right-4 w-28 h-28 bg-accent rounded-full items-center justify-center text-center text-white shadow-2xl rotate-6">
+<div><i class="fa-solid fa-helmet-safety text-2xl"></i><p class="text-[10px] font-black uppercase tracking-widest mt-1 leading-tight">Site<br/>Safety</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why join -->
+<section class="py-28 bg-brand-light" id="why">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div class="max-w-2xl">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Why Loyal Well</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Engineering work with a practical purpose.</h2>
+</div>
+<span aria-hidden="true" class="hidden md:block text-[6rem] font-black leading-none text-outline-dark select-none">E&amp;M</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<article class="lg:col-span-7 lg:row-span-2 relative rounded-sm overflow-hidden min-h-[420px]" id="why-projects">
+<img alt="Overhead ductwork and building services" class="absolute inset-0 w-full h-full object-cover" src="assets/project-11.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-8 md:p-10 text-white">
+<span class="text-sm font-black text-accent">01</span>
+<h3 class="text-3xl font-black mt-3">Engineering across sectors</h3>
+<p class="text-white/75 mt-3 max-w-lg leading-relaxed">Explore work across commercial, infrastructure and building services projects.</p>
+</div>
+</article>
+<article class="lg:col-span-5 bg-brand-dark text-white rounded-sm p-8 md:p-10" id="why-safety">
+<div class="flex items-center justify-between"><span class="text-sm font-black text-accent">02</span><i class="fa-solid fa-shield-halved text-2xl text-accent"></i></div>
+<h3 class="text-2xl font-black mt-5">A focus on site safety</h3>
+<p class="text-white/70 mt-3 leading-relaxed">Our ISO 45001 certification covers occupational health and safety management.</p>
+</article>
+<div class="lg:col-span-5 grid grid-cols-2 gap-6">
+<article class="bg-white rounded-sm p-7 shadow-sm lg:-ml-10 relative z-10" id="why-growth">
+<span class="text-sm font-black text-accent">03</span>
+<h3 class="text-lg font-black text-brand mt-3">Different ways to contribute</h3>
+<p class="text-sm text-ink/70 mt-2 leading-relaxed">Explore paths in technical delivery, coordination and project management.</p>
+</article>
+<article class="bg-accent text-white rounded-sm p-7 flex flex-col justify-between" id="why-stat">
+<p class="text-5xl font-black leading-none">12<span class="text-2xl"></span></p>
+<p class="text-sm font-bold mt-4 leading-snug">Featured engineering projects</p>
+</article>
+</div>
+</div>
+<ul aria-label="Areas of work" class="mt-10 flex flex-wrap gap-3">
+<li class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-graduation-cap text-accent"></i>Technical skills</li>
+<li class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-heart-pulse text-accent"></i>Occupational health</li>
+<li class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-brain text-accent"></i>Team coordination</li>
+<li class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-umbrella-beach text-accent"></i>Workplace culture</li>
+</ul>
+</div>
+</section>
+<!-- Open roles -->
+<section class="py-28 bg-white" id="roles">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-4 lg:sticky lg:top-28">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Role Profiles</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Explore career paths.</h2>
+<p class="text-ink/70 mt-5 leading-relaxed">Browse examples of career paths. These profiles are not current vacancy listings; use the enquiry form to tell us what interests you.</p>
+<div aria-label="Filter by area of work" class="mt-8" role="group">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50 mb-3">Area of work</p>
+<div class="flex flex-wrap gap-2">
+<button aria-pressed="true" class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-loc="all">All <span class="opacity-60">7</span></button>
+<button aria-pressed="false" class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-loc="hk">Project delivery <span class="opacity-60">5</span></button>
+<button aria-pressed="false" class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-loc="gba">Commercial &amp; technical</button>
+</div>
+</div>
+<p aria-live="polite" class="text-xs font-bold text-ink/50 mt-6" id="role-count">Showing 7 profiles</p>
+</div>
+<div class="lg:col-span-8 border-t-2 border-brand" id="job-list">
+<!-- Job template: header row + expandable panel -->
+<div class="job open border-b border-gray-200 transition-colors" data-code="HK-001" data-loc="hk">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">HK-001</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Project Coordinator</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Project delivery</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-layer-group text-accent mr-1.5"></i>Coordination</span></p>
+</div>
+<button aria-controls="jp-1" aria-expanded="true" aria-label="Show details for Project Coordinator" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-1"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Project coordinators help organise MEP and fitting-out works, manage documentation and keep project teams informed.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="HK-001" data-title="Project Coordinator">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="HK-002" data-loc="hk">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">HK-002</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">HVAC Engineer</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Project delivery</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-layer-group text-accent mr-1.5"></i>Building services</span></p>
+</div>
+<button aria-controls="jp-2" aria-expanded="false" aria-label="Show details for HVAC Engineer" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-2"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">HVAC engineers coordinate design and installation, review site work and check the quality of air-conditioning and ventilation systems.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="HK-002" data-title="HVAC Engineer">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="HK-003" data-loc="hk">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">HK-003</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Safety Officer</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Project delivery</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-id-card text-accent mr-1.5"></i>Registered SO</span></p>
+</div>
+<button aria-controls="jp-3" aria-expanded="false" aria-label="Show details for Safety Officer" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-3"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Safety officers monitor site procedures, advise project teams on risk controls and support compliance with safety requirements.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="HK-003" data-title="Safety Officer">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="HK-004" data-loc="hk">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">HK-004</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Builder Works Supervisor</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Project delivery</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-hard-hat text-accent mr-1.5"></i>Site-based</span></p>
+</div>
+<button aria-controls="jp-4" aria-expanded="false" aria-label="Show details for Builder Works Supervisor" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-4"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Builder's works supervisors coordinate daily site activities and monitor progress and quality.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="HK-004" data-title="Builder Works Supervisor">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="HK-005" data-loc="hk">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">HK-005</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Safety Supervisor</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Project delivery</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-id-card text-accent mr-1.5"></i>Inspections</span></p>
+</div>
+<button aria-controls="jp-5" aria-expanded="false" aria-label="Show details for Safety Supervisor" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-5"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Safety supervisors support inspections, briefings and follow-up on site safety measures.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="HK-005" data-title="Safety Supervisor">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="GBA-006" data-loc="gba">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">GBA-006</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Quantity Surveyor</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Commercial &amp; technical</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-calculator text-accent mr-1.5"></i>Cost &amp; tender</span></p>
+</div>
+<button aria-controls="jp-6" aria-expanded="false" aria-label="Show details for Quantity Surveyor" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-6"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Quantity surveyors help manage project costs, prepare tender documents and review subcontractor quotations.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="GBA-006" data-title="Quantity Surveyor">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+<div class="job border-b border-gray-200 transition-colors" data-code="GBA-007" data-loc="gba">
+<div class="flex items-center gap-4 md:gap-6 px-4 md:px-6 py-6">
+<span class="hidden sm:block text-xs font-black text-accent w-16 shrink-0">GBA-007</span>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg md:text-xl font-black text-brand">Production Line Technician</h3>
+<p class="text-xs text-ink/60 mt-1 flex flex-wrap gap-x-4 gap-y-1"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>Commercial &amp; technical</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>Role profile</span><span><i class="fa-solid fa-industry text-accent mr-1.5"></i>Factory</span></p>
+</div>
+<button aria-controls="jp-7" aria-expanded="false" aria-label="Show details for Production Line Technician" class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-colors"><i class="fa-solid fa-plus"></i></button>
+</div>
+<div class="job-panel" id="jp-7"><div><div class="px-4 md:px-6 pb-7 sm:pl-[6.5rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+<p class="text-sm text-ink/70 leading-relaxed max-w-lg">Production line technicians work with fabrication equipment and help check the quality of ductwork and metal fittings.</p>
+<button class="apply-btn shrink-0 bg-brand text-white px-6 py-3 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center gap-2" data-code="GBA-007" data-title="Production Line Technician">Enquire about this profile <i class="fa-solid fa-arrow-right text-accent"></i></button>
+</div></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Disciplines -->
+<section class="py-24 bg-brand text-white overflow-hidden" id="disciplines">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-4">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Not seeing your role?</span>
+<h2 class="text-4xl font-black mt-4 leading-tight">Explore other areas of engineering work.</h2>
+<a class="mt-8 inline-flex items-center gap-3 text-white font-black text-sm group" href="#apply">Make a general career enquiry <span class="w-10 h-[2px] bg-accent group-hover:w-16 transition-all"></span></a>
+</div>
+<ul aria-label="Areas of work" class="lg:col-span-8 flex flex-wrap gap-3 items-center">
+<li class="px-6 py-4 bg-white/10 rounded-sm text-2xl font-black">Project Management</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Quantity Surveying</li>
+<li class="px-5 py-3 bg-accent rounded-sm text-lg font-black">MEP Engineering</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Procurement</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Site Supervision</li>
+<li class="px-6 py-4 bg-white/10 rounded-sm text-xl font-black">Safety &amp; Health</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">MEP Coordination</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Accounting &amp; Admin</li>
+<li class="px-5 py-3 bg-white text-brand rounded-sm text-lg font-black">Business Development</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Marketing</li>
+<li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">Fabrication</li>
+</ul>
+</div>
+</section>
+<!-- Process -->
+<section class="py-28 bg-white" id="process">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="max-w-xl mb-16">
+<span class="text-accent font-black text-xs uppercase tracking-widest">How to Get in Touch</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Prepare your career enquiry.</h2>
+</div>
+<ol class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+<li class="border-t-2 border-brand pt-6"><span class="text-5xl font-black text-brand/15">01</span><h3 class="text-lg font-bold text-brand mt-3">Choose a profile</h3><p class="text-sm text-ink/70 mt-2 leading-relaxed">Choose a profile that interests you or make a general enquiry.</p></li>
+<li class="border-t-2 border-brand pt-6 md:mt-12"><span class="text-5xl font-black text-brand/15">02</span><h3 class="text-lg font-bold text-brand mt-3">Add your details</h3><p class="text-sm text-ink/70 mt-2 leading-relaxed">Tell us how to contact you and what kind of work interests you.</p></li>
+<li class="border-t-2 border-brand pt-6 md:mt-24"><span class="text-5xl font-black text-brand/15">03</span><h3 class="text-lg font-bold text-brand mt-3">Open your draft</h3><p class="text-sm text-ink/70 mt-2 leading-relaxed">Open the email draft in your preferred email app.</p></li>
+<li class="border-t-2 border-accent pt-6 md:mt-36 bg-brand-light p-6 rounded-sm"><span class="text-5xl font-black text-accent">04</span><h3 class="text-lg font-bold text-brand mt-3">Attach your CV</h3><p class="text-sm text-ink/70 mt-2 leading-relaxed">Review the draft, attach your CV and send it from your email app.</p></li>
+</ol>
+</div>
+</section>
+<!-- Application form -->
+<section class="py-28 bg-brand-light" id="apply">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<aside class="lg:col-span-4 lg:sticky lg:top-28">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Career Enquiry</span>
+<h2 class="text-4xl font-black text-brand mt-4 leading-tight">Tell us about your experience.</h2>
+<div class="mt-8 bg-brand-dark text-white rounded-sm p-6" id="role-summary">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Use the form to prepare an email draft, then attach your CV and send it using your email app.</p>
+<p class="text-xl font-black mt-2" id="sum-title">General enquiry</p>
+<p class="text-sm text-accent font-bold mt-1" id="sum-code">Choose a profile or leave blank</p>
+</div>
+<ul class="mt-6 space-y-3 text-sm text-ink/70">
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-accent mt-0.5"></i>Attach your CV as a PDF or Word document</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-accent mt-0.5"></i>Check your details before sending</li>
+<li class="flex gap-3"><i class="fa-solid fa-lock text-accent mt-0.5"></i>Include only information relevant to your enquiry</li>
+</ul>
+</aside>
+<form class="lg:col-span-8 bg-white rounded-sm shadow-sm p-7 md:p-10 space-y-6" id="app-form" novalidate="">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="f-first">First name <span class="text-accent">*</span></label><input autocomplete="given-name" id="f-first" placeholder="e.g. Kelvin" required="" type="text"/><p class="err">Please enter your first name.</p></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="f-last">Last name <span class="text-accent">*</span></label><input autocomplete="family-name" id="f-last" placeholder="e.g. Chan" required="" type="text"/><p class="err">Please enter your last name.</p></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="f-email">Email <span class="text-accent">*</span></label><input autocomplete="email" id="f-email" placeholder="you@email.com" required="" type="email"/><p class="err">Please enter a valid email address.</p></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="f-phone">Phone <span class="text-accent">*</span></label><input autocomplete="tel" id="f-phone" placeholder="+852 ____ ____" required="" type="tel"/><p class="err">Please enter your phone number.</p></div>
+</div>
+<div class="field">
+<label class="block text-sm font-bold text-brand mb-2" for="f-role">Role profile</label>
+<select id="f-role">
+<option value="">General enquiry</option>
+<option value="HK-001">HK-001 · Project Coordinator</option>
+<option value="HK-002">HK-002 · HVAC Engineer</option>
+<option value="HK-003">HK-003 · Safety Officer</option>
+<option value="HK-004">HK-004 · Builder Works Supervisor</option>
+<option value="HK-005">HK-005 · Safety Supervisor</option>
+<option value="GBA-006">GBA-006 · Quantity Surveyor</option>
+<option value="GBA-007">GBA-007 · Production Line Technician</option>
+</select>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="field"><p class="text-sm text-ink/70">Add your CV and any supporting files in your email app.</p></div>
+<div class="field"></div>
+</div>
+<label class="flex items-start gap-3 text-sm text-ink/70 cursor-pointer"><input class="w-5 h-5 mt-0.5 accent-[#147844]" id="f-consent" type="checkbox"/>I agree that Loyal Well may use my details to consider this career enquiry.</label>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+<p class="text-xs text-ink/50"><span class="text-accent">*</span> Required fields</p>
+<button class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-3" type="submit">Open career enquiry email</button>
+</div>
+
+</form>
+</div>
+</section>
+<!-- Offices -->
+<section class="relative py-24 bg-brand-dark text-white overflow-hidden" id="offices">
+<img alt="Loyal Well office in Fo Tan" class="absolute inset-0 w-full h-full object-cover opacity-15" src="assets/office-1.webp"/>
+<div class="relative max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+<div class="lg:col-span-5">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Where We Work</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">Our Hong Kong office.</h2>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-5 gap-4">
+<div class="sm:col-span-3 bg-white/10 backdrop-blur border border-white/15 rounded-sm p-6">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">Head Office</p>
+<p class="text-2xl font-black mt-2">Hong Kong</p>
+<p class="text-sm text-white/70 mt-2 leading-relaxed">FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</p>
+</div>
+<div class="sm:col-span-2 flex flex-col gap-4">
+<div class="bg-white/5 border border-white/10 rounded-sm p-5"><p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Area of work</p><p class="text-lg font-black mt-1">Hong Kong</p></div>
+<div class="bg-white/5 border border-white/10 rounded-sm p-5"><p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Enquiries</p><p class="text-lg font-black mt-1">info@loyalwell.com.hk</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  /* Accordion */
+  document.querySelectorAll('.job-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const job = btn.closest('.job');
+      const open = !job.classList.contains('open');
+      job.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+
+  /* Location filter */
+  const chips = document.querySelectorAll('.chip');
+  const jobs = document.querySelectorAll('.job');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
+    c.setAttribute('aria-pressed', 'true');
+    let n = 0;
+    jobs.forEach(j => { const show = c.dataset.loc === 'all' || j.dataset.loc === c.dataset.loc; j.classList.toggle('is-hidden', !show); if (show) n++; });
+    document.getElementById('role-count').textContent = 'Showing ' + n + (n === 1 ? ' profile' : ' profiles');
+  }));
+
+  /* Apply → pre-fill form */
+  const roleSel = document.getElementById('f-role');
+  function updateSummary() {
+    const opt = roleSel.options[roleSel.selectedIndex];
+    document.getElementById('sum-title').textContent = roleSel.value ? opt.text.split(' · ')[1] : 'General enquiry';
+    document.getElementById('sum-code').textContent = roleSel.value ? 'Profile reference ' + roleSel.value : 'Choose a profile or leave blank';
+  }
+  roleSel.addEventListener('change', updateSummary);
+  document.querySelectorAll('.apply-btn').forEach(b => b.addEventListener('click', () => {
+    roleSel.value = b.dataset.code; updateSummary();
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    const s = document.getElementById('role-summary'); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash');
+    setTimeout(() => document.getElementById('f-first').focus({ preventScroll: true }), 600);
+  }));
+
+  /* File inputs */
+  document.querySelectorAll('[data-file]').forEach(inp => inp.addEventListener('change', () => {
+    const drop = inp.closest('.drop');
+    drop.querySelector('.drop-name').textContent = inp.files[0] ? inp.files[0].name : 'Choose file';
+    drop.classList.toggle('has-file', !!inp.files[0]);
+    inp.closest('.field').classList.remove('invalid');
+  }));
+
+  /* Validation */
+  const form = document.getElementById('app-form');
+  form.querySelectorAll('input').forEach(i => i.addEventListener('input', () => i.closest('.field') && i.closest('.field').classList.remove('invalid')));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    form.querySelectorAll('[required]').forEach(i => {
+      const bad = i.type === 'file' ? !i.files.length : !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value));
+      i.closest('.field').classList.toggle('invalid', bad);
+      if (bad && !first) first = i;
+    });
+    if (first) { (first.type === 'file' ? first.closest('.drop') : first).scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first.type !== 'file') first.focus({ preventScroll: true }); return; }
+    const draft = Array.from(form.querySelectorAll('input:not([type=file]), select, textarea')).filter(field => field.value)
+      .map(field => (field.labels?.[0]?.textContent.trim() || field.name || field.id) + ': ' + field.value).join('\n');
+    window.location.href = 'mailto:info@loyalwell.com.hk?subject=Career%20enquiry&body=' + encodeURIComponent(draft);
+  });
+</script>
+</body>
+</html>

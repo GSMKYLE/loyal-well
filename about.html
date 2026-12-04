@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+      window.FontAwesomeConfig = {
+        autoReplaceSvg: 'nest'
+      };
+    </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-1.css">
+
+
+<style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+      body
+      {
+        font-family: 'Inter', sans-serif;
+      }
+
+      .stagger-1
+      {
+        animation-delay: 0.1s;
+      }
+
+      .stagger-2
+      {
+        animation-delay: 0.2s;
+      }
+
+      .stagger-3
+      {
+        animation-delay: 0.3s;
+      }
+
+      .text-outline
+      {
+        -webkit-text-stroke: 1px rgba(15, 53, 87, 0.1);
+        color: transparent;
+      }
+
+      .asymmetric-grid
+      {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+
+      /* Hexagon for Values */
+      .hexagon
+      {
+        position: relative;
+        width: 100%;
+        padding-bottom: 115%;
+        background: #f2f7f6;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+      }
+
+      .hexagon:hover
+      {
+        background: #174b83;
+        color: white;
+        transform: translateY(-5px);
+      }
+
+      .milestone-year
+      {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+
+      /* Diagonal Transition */
+      .diagonal-bridge
+      {
+        height: 150px;
+        background: #112a52;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 30%);
+        margin-top: -1px;
+      }
+
+      /* Parallax Counter */
+      .parallax-counter-container
+      {
+        position: relative;
+        background: #174b83;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .bg-number
+      {
+        position: absolute;
+        font-size: clamp(10rem, 25vw, 25rem);
+        font-weight: 900;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.03);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+        transition: transform 0.5s ease-out;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      /* Horizontal Gallery */
+      .gallery-container::-webkit-scrollbar
+      {
+        display: none;
+      }
+
+      .gallery-container
+      {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        overflow-x: auto;
+        display: flex;
+        gap: 2rem;
+        width: 100%;
+      }
+
+      .label-overlap
+      {
+        position: absolute;
+        bottom: 2rem;
+        left: 0;
+        background: #147844;
+        color: white;
+        padding: 1rem 2rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        box-shadow: 10px 10px 0px #174b83;
+        z-index: 20;
+        white-space: nowrap;
+      }
+
+      /* Interactive Map Hotspots */
+      .hotspot
+      {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background: #147844;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10;
+      }
+
+      .hotspot::after
+      {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        right: -8px;
+        bottom: -8px;
+        border: 2px solid #147844;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse
+      {
+        0%
+        {
+          transform: scale(1);
+          opacity: 1;
+        }
+
+        100%
+        {
+          transform: scale(2.5);
+          opacity: 0;
+        }
+      }
+
+      .hotspot-info
+      {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        background: white;
+        color: #174b83;
+        padding: 1rem;
+        width: 200px;
+        border-radius: 2px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 20;
+      }
+
+      .hotspot:hover .hotspot-info
+      {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+      /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+      :root
+      {
+        --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      }
+
+      html,
+      body
+      {
+        font-family: var(--font-brand) !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+      /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+      :root
+      {
+        --font-hero: 'Maven Pro', var(--font-brand);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      #hero,
+      #masthead,
+      #lead-story,
+      #title-band,
+      #hero-gallery
+      {
+        font-family: var(--font-hero);
+      }
+
+      h1,
+      h2
+      {
+        font-weight: 600 !important;
+        letter-spacing: -0.02em;
+      }
+
+      h3,
+      h4
+      {
+        font-weight: 600 !important;
+      }
+
+      /* Hero headlines: refined Medium weight instead of Black */
+      #hero :is(h1, h2),
+      #masthead h1,
+      #lead-story h2,
+      #title-band h1,
+      #hero-gallery :is(h1, h2)
+      {
+        font-weight: 500 !important;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+      }
+
+      #hero p,
+      #masthead p,
+      #lead-story p,
+      #title-band p,
+      #hero-gallery p
+      {
+        font-weight: 400;
+      }
+    </style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a aria-current="page" class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Page Hero: Cinematic & Bold -->
+<section class="relative h-[614.4px] flex items-center pt-24 overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<img alt="Fo Tan office interior" class="w-full h-full object-cover scale-105" src="assets/office-1.webp"/>
+<div class="absolute inset-0 about-hero-shade">
+</div>
+</div>
+<div class="container mx-auto px-6 lg:px-16 relative z-10 text-center animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="opacity-0 animate-fadeInUp">
+<h1 class="text-6xl md:text-8xl font-black text-white mb-6 tracking-tighter">About <span class="about-hero-accent italic">Us</span></h1>
+<div class="flex items-center justify-center gap-4">
+<span class="h-[1px] w-12 bg-accent/50"></span>
+<span class="text-white font-bold uppercase tracking-[0.4em] text-xs">Excellence in Engineering</span>
+<span class="h-[1px] w-12 bg-accent/50"></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Identity: Asymmetrical Split -->
+<section class="py-24 bg-white relative" id="about">
+<div class="container mx-auto px-6 lg:px-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<div class="lg:col-span-5">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Identity</span>
+<h2 class="text-4xl md:text-5xl font-extrabold text-brand mb-8 leading-tight">We are Loyal Well Engineering</h2>
+<p class="text-ink/70 text-lg mb-8 leading-relaxed">
+              Loyal Well Engineering Limited specialises in electrical and mechanical (E&amp;M) services, HVAC, builder's works, alteration and addition (A&amp;A) works, and fitting out. We are registered with BD, CIC, EMSD and EPD in Hong Kong. Our portfolio spans commercial buildings, data centres, healthcare and transport.
+            </p>
+<div class="space-y-6">
+<div class="flex items-start gap-5 p-6 bg-brand-light rounded-sm border-l-4 border-brand">
+<i class="text-accent text-xl mt-1" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-gear" data-fa-i2svg="" data-icon="gear" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z" fill="currentColor">
+</path>
+</svg></i>
+<div>
+<h4 class="font-bold text-brand mb-1">
+                    Hong Kong Expertise</h4>
+<p class="text-sm text-ink/60">
+                    Building services and engineering support for Hong Kong buildings and infrastructure.</p>
+</div>
+</div>
+<div class="flex items-start gap-5 p-6 bg-brand-light rounded-sm border-l-4 border-brand">
+<i class="text-accent text-xl mt-1" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-users-gear" data-fa-i2svg="" data-icon="users-gear" data-prefix="fas" focusable="false" role="img" viewbox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM0 298.7C0 310.4 9.6 320 21.3 320H234.7c.2 0 .4 0 .7 0c-26.6-23.5-43.3-57.8-43.3-96c0-7.6 .7-15 1.9-22.3c-13.6-6.3-28.7-9.7-44.6-9.7H106.7C47.8 192 0 239.8 0 298.7zM320 320c24 0 45.9-8.8 62.7-23.3c2.5-3.7 5.2-7.3 8-10.7c2.7-3.3 5.7-6.1 9-8.3C410 262.3 416 243.9 416 224c0-53-43-96-96-96s-96 43-96 96s43 96 96 96zm65.4 60.2c-10.3-5.9-18.1-16.2-20.8-28.2H261.3C187.7 352 128 411.7 128 485.3c0 14.7 11.9 26.7 26.7 26.7H455.2c-2.1-5.2-3.2-10.9-3.2-16.4v-3c-1.3-.7-2.7-1.5-4-2.3l-2.6 1.5c-16.8 9.7-40.5 8-54.7-9.7c-4.5-5.6-8.6-11.5-12.4-17.6l-.1-.2-.1-.2-2.4-4.1-.1-.2-.1-.2c-3.4-6.2-6.4-12.6-9-19.3c-8.2-21.2 2.2-42.6 19-52.3l2.7-1.5c0-.8 0-1.5 0-2.3s0-1.5 0-2.3l-2.7-1.5zM533.3 192H490.7c-15.9 0-31 3.5-44.6 9.7c1.3 7.2 1.9 14.7 1.9 22.3c0 17.4-3.5 33.9-9.7 49c2.5 .9 4.9 2 7.1 3.3l2.6 1.5c1.3-.8 2.6-1.6 4-2.3v-3c0-19.4 13.3-39.1 35.8-42.6c7.9-1.2 16-1.9 24.2-1.9s16.3 .6 24.2 1.9c22.5 3.5 35.8 23.2 35.8 42.6v3c1.3 .7 2.7 1.5 4 2.3l2.6-1.5c16.8-9.7 40.5-8 54.7 9.7c2.3 2.8 4.5 5.8 6.6 8.7c-2.1-57.1-49-102.7-106.6-102.7zm91.3 163.9c6.3-3.6 9.5-11.1 6.8-18c-2.1-5.5-4.6-10.8-7.4-15.9l-2.3-4c-3.1-5.1-6.5-9.9-10.2-14.5c-4.6-5.7-12.7-6.7-19-3L574.4 311c-8.9-7.6-19.1-13.6-30.4-17.6v-21c0-7.3-4.9-13.8-12.1-14.9c-6.5-1-13.1-1.5-19.9-1.5s-13.4 .5-19.9 1.5c-7.2 1.1-12.1 7.6-12.1 14.9v21c-11.2 4-21.5 10-30.4 17.6l-18.2-10.5c-6.3-3.6-14.4-2.6-19 3c-3.7 4.6-7.1 9.5-10.2 14.6l-2.3 3.9c-2.8 5.1-5.3 10.4-7.4 15.9c-2.6 6.8 .5 14.3 6.8 17.9l18.2 10.5c-1 5.7-1.6 11.6-1.6 17.6s.6 11.9 1.6 17.5l-18.2 10.5c-6.3 3.6-9.5 11.1-6.8 17.9c2.1 5.5 4.6 10.7 7.4 15.8l2.4 4.1c3 5.1 6.4 9.9 10.1 14.5c4.6 5.7 12.7 6.7 19 3L449.6 457c8.9 7.6 19.2 13.6 30.4 17.6v21c0 7.3 4.9 13.8 12.1 14.9c6.5 1 13.1 1.5 19.9 1.5s13.4-.5 19.9-1.5c7.2-1.1 12.1-7.6 12.1-14.9v-21c11.2-4 21.5-10 30.4-17.6l18.2 10.5c6.3 3.6 14.4 2.6 19-3c3.7-4.6 7.1-9.4 10.1-14.5l2.4-4.2c2.8-5.1 5.3-10.3 7.4-15.8c2.6-6.8-.5-14.3-6.8-17.9l-18.2-10.5c1-5.7 1.6-11.6 1.6-17.5s-.6-11.9-1.6-17.6l18.2-10.5zM472 384a40 40 0 1 1 80 0 40 40 0 1 1 -80 0z" fill="currentColor">
+</path>
+</svg></i>
+<div>
+<h4 class="font-bold text-brand mb-1">
+                    Professional Team</h4>
+<p class="text-sm text-ink/60">A
+                    multi-disciplinary workforce dedicated to safety and
+                    precision.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 relative pt-12 lg:pt-0">
+<div class="asymmetric-grid">
+<div class="col-span-8 row-span-2 rounded-sm overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-700">
+<img alt="Fo Tan office meeting room" class="w-full h-full object-cover" src="assets/office-2.webp"/>
+</div>
+<div class="col-span-4 rounded-sm overflow-hidden shadow-xl mt-12 transform -translate-x-12 relative z-10 border-4 border-white">
+<img alt="Data centre equipment" class="w-full aspect-square object-cover" src="assets/project-02.webp"/>
+</div>
+</div>
+<!-- Large Background Text -->
+<div class="absolute -bottom-10 right-0 text-[10rem] font-black text-brand/5 select-none z-0 uppercase">Legacy</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Regional Reach: Interactive Hotspots -->
+<section class="py-24 bg-brand-light relative" id="reach">
+<div class="container mx-auto px-6 lg:px-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-4">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Our Reach</span>
+<h2 class="text-4xl font-extrabold text-brand mb-6">Our Hong Kong office.</h2>
+<p class="text-ink/60 mb-8">Our team coordinates engineering and project delivery from Fo Tan, Hong Kong.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-accent"></div>
+<span class="text-sm font-bold">Hong
+                  Kong Head Office</span>
+</div>
+
+
+</div>
+</div>
+<div class="lg:col-span-8">
+<div class="relative w-full aspect-[16/9] bg-brand-dark rounded-sm overflow-hidden border border-brand/20 shadow-2xl">
+<!-- Abstract Map Visual -->
+<img alt="Fo Tan office interior" class="w-full h-full object-cover opacity-20 grayscale" src="assets/office-2.webp"/>
+<!-- Hotspots -->
+<div class="hotspot" style="top: 60%; left: 75%;">
+<div class="hotspot-info">
+<h4 class="font-bold border-b border-gray-100 pb-2 mb-2">Hong Kong</h4>
+<p class="text-[10px] opacity-70">Fo Tan office and project coordination.</p>
+</div>
+</div>
+
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Values: Engineering Blueprint Cluster -->
+<section class="py-32 bg-brand-dark relative overflow-hidden" id="values">
+<!-- Blueprint Watermark Background -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none select-none animate-fadeInUp" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0px); background-size: 40px 40px; opacity: 1; transition: opacity 0.8s ease-out;">
+</div>
+<div class="container mx-auto px-6 lg:px-16 relative z-10 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="flex flex-col lg:flex-row justify-between items-start mb-24 gap-12">
+<div class="max-w-2xl">
+<span class="text-accent font-black tracking-[0.4em] uppercase text-xs border-l-4 border-accent pl-4 mb-6 block">Foundation</span>
+<h2 class="text-5xl md:text-7xl font-black text-white leading-none">Our Core <br/><span class="text-accent italic">Values</span>
+</h2>
+</div>
+<div class="lg:w-1/3 pt-4">
+<p class="text-white/40 text-lg leading-relaxed">The principles that guide how we plan, coordinate and deliver engineering work.</p>
+</div>
+</div>
+<!-- Asymmetrical Value Cluster -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-0">
+<!-- Large Primary Value -->
+<div class="md:col-span-6 lg:col-span-5 relative z-20">
+<div class="bg-brand p-12 lg:p-16 border border-white/10 shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+<div class="text-accent text-5xl font-black mb-8 opacity-20">01</div>
+<i class="text-5xl text-accent mb-8" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-shield-halved" data-fa-i2svg="" data-icon="shield-halved" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8V444.8C394 378 431.1 230.1 432 141.4L256 66.8l0 0z" fill="currentColor">
+</path>
+</svg></i>
+<h3 class="text-3xl font-black text-white mb-6 uppercase tracking-tighter">Safety Integrity</h3>
+<p class="text-white/60 text-lg">We focus on identifying hazards early and planning work to reduce risk on site.</p>
+</div>
+</div>
+<!-- Secondary Cluster -->
+<div class="md:col-span-6 lg:col-span-7 flex flex-col justify-center">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:ml-12">
+<!-- Quality -->
+<div class="bg-white/5 backdrop-blur-sm p-10 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="text-accent font-black mb-4">02</div>
+<h4 class="text-white font-bold uppercase tracking-widest text-sm mb-4">Quality First</h4>
+<p class="text-white/40 text-xs leading-relaxed">Excellence in E&amp;M precision, from
+                  meticulous welding to advanced smart system integration.</p>
+</div>
+<!-- Honesty -->
+<div class="bg-white/5 backdrop-blur-sm p-10 border border-white/5 hover:bg-white/10 transition-colors md:mt-12">
+<div class="text-accent font-black mb-4">03</div>
+<h4 class="text-white font-bold uppercase tracking-widest text-sm mb-4">Honesty</h4>
+<p class="text-white/40 text-xs leading-relaxed">Transparent communication and
+                  commercial integrity in every tender and project milestone.
+                </p>
+</div>
+<!-- Collaboration -->
+<div class="bg-white/5 backdrop-blur-sm p-10 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="text-accent font-black mb-4">04</div>
+<h4 class="text-white font-bold uppercase tracking-widest text-sm mb-4">Collaboration</h4>
+<p class="text-white/40 text-xs leading-relaxed">Fostering a culture of synergy between
+                  project management and onsite specialized technicians.</p>
+</div>
+<!-- Innovation -->
+<div class="bg-white/5 backdrop-blur-sm p-10 border border-white/5 hover:bg-white/10 transition-colors md:mt-12">
+<div class="text-accent font-black mb-4">05</div>
+<h4 class="text-white font-bold uppercase tracking-widest text-sm mb-4">Innovation</h4>
+<p class="text-white/40 text-xs leading-relaxed">Embracing new engineering technologies
+                  and sustainable BIM-driven methodologies.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Extra Floating Values (Non-formulaic placement) -->
+<div class="hidden lg:flex justify-between items-center mt-24 px-12">
+<div class="flex items-center gap-6 opacity-30 hover:opacity-100 transition-opacity">
+<span class="text-4xl font-black text-white">06</span>
+<div class="h-1 w-12 bg-accent"></div>
+<span class="text-white uppercase font-bold tracking-[0.3em] text-sm">Professionalism</span>
+</div>
+<div class="flex items-center gap-6 opacity-30 hover:opacity-100 transition-opacity">
+<span class="text-4xl font-black text-white">07</span>
+<div class="h-1 w-12 bg-accent"></div>
+<span class="text-white uppercase font-bold tracking-[0.3em] text-sm">Continuous Improvement</span>
+</div>
+</div>
+</div>
+<!-- Large Decorative Text -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20rem] font-black text-white/[0.02] pointer-events-none select-none animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">PILLARS</div>
+</section>
+<!-- Operational Excellence: Parallax Counters -->
+<section class="py-32 parallax-counter-container overflow-hidden" id="operational">
+<div class="container mx-auto px-6 lg:px-16 relative z-10 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Stat 1 -->
+<div class="relative group">
+<div class="bg-number" style="top: -20%; left: 0;">30</div>
+<div class="bg-white/10 backdrop-blur-md p-10 border border-white/5 rounded-sm transform group-hover:-translate-y-2 transition-transform relative z-10">
+<div class="text-6xl font-black text-accent mb-2 counter" data-target="30">30</div>
+<div class="text-xs font-bold text-white/50 tracking-widest uppercase">Director's Years of Experience</div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="relative group">
+<div class="bg-number" style="top: 10%; left: 0;">3</div>
+<div class="bg-white/10 backdrop-blur-md p-10 border border-white/5 rounded-sm transform group-hover:-translate-y-2 transition-transform md:mt-12 relative z-10">
+<div class="text-6xl font-black text-accent mb-2 counter" data-target="3">3</div>
+<div class="text-xs font-bold text-white/50 tracking-widest uppercase">ISO Management Systems</div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="relative group">
+<div class="bg-number" style="top: -10%; left: 0;">12</div>
+<div class="bg-white/10 backdrop-blur-md p-10 border border-white/5 rounded-sm transform group-hover:-translate-y-2 transition-transform relative z-10">
+<div class="text-6xl font-black text-accent mb-2 counter" data-target="12">12</div>
+<div class="text-xs font-bold text-white/50 tracking-widest uppercase">Featured Projects</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Corporate Journey: Sophisticated Timeline -->
+<section class="py-24 bg-brand-light overflow-hidden" id="milestones">
+<div class="container mx-auto px-6 lg:px-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="flex items-center gap-6 mb-20">
+<h2 class="text-4xl md:text-6xl font-black text-brand">The <span class="text-accent italic">Journey.</span></h2>
+<div class="h-[2px] flex-grow bg-brand/10"></div>
+</div>
+<div class="space-y-32">
+<!-- 2013 -->
+<div class="flex flex-col lg:flex-row items-center gap-16 relative">
+<div class="lg:w-1/3 flex items-center justify-end">
+<div class="text-right">
+<div class="text-8xl font-black text-brand/10 mb-[-2rem]">2023</div>
+<h3 class="text-2xl font-black text-brand relative z-10">ISO Management Systems</h3>
+<p class="text-ink/50 mt-4">ISO 9001, ISO 14001 and ISO 45001 registration began on 27 July 2023.</p>
+</div>
+</div>
+<div class="w-full lg:w-2/3 h-64 md:h-96 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Loyal Well ISO accreditation marks" class="w-full h-full object-cover" src="assets/iso-accreditation-marks.webp"/>
+</div>
+</div>
+<!-- 2016 -->
+<div class="flex flex-col lg:flex-row-reverse items-center gap-16 relative">
+<div class="lg:w-1/3 flex items-center justify-start">
+<div class="text-left">
+<div class="text-8xl font-black text-brand/10 mb-[-2rem]">2026</div>
+<h3 class="text-2xl font-black text-brand relative z-10">ISO Certificates Issued</h3>
+<p class="text-ink/50 mt-4">Updated certificates were issued for quality, environmental and occupational health and safety management.</p>
+</div>
+</div>
+<div class="w-full lg:w-2/3 h-64 md:h-96 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Loyal Well ISO 9001, 14001 and 45001 certificates" class="w-full h-full object-cover" src="assets/iso-certificate-gallery.webp"/>
+</div>
+</div>
+<!-- 2021 -->
+<div class="flex flex-col lg:flex-row items-center gap-16 relative">
+<div class="lg:w-1/3 flex items-center justify-end">
+<div class="text-right">
+<div class="text-8xl font-black text-brand/10 mb-[-2rem]">Today</div>
+<h3 class="text-2xl font-black text-brand relative z-10">Engineering and Smart Sites</h3>
+<p class="text-ink/50 mt-4">Our engineering portfolio includes commercial, data centre, transport and healthcare work, with Smart Site IoT and digital waste management.</p>
+</div>
+</div>
+<div class="w-full lg:w-2/3 h-64 md:h-96 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Electrical switchgear" class="w-full h-full object-cover" src="assets/project-03-photo-1.webp"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- On-Site Perspectives: Horizontal Scroll Gallery -->
+<section class="py-24 bg-white overflow-hidden" id="gallery">
+<div class="container mx-auto px-6 lg:px-16 mb-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<span class="text-accent font-black tracking-widest uppercase text-xs">Work Environment</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">On-Site Perspective</h2>
+</div>
+<div class="gallery-container snap-x animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="flex gap-8 px-6 lg:px-16 pb-12">
+<!-- Image 1 -->
+<div class="min-w-[400px] md:min-w-[700px] snap-center relative">
+<div class="aspect-[16/9] overflow-hidden rounded-sm">
+<img alt="Ceiling-mounted security camera installation" class="w-full h-full object-cover" src="assets/project-04-photo-2.webp"/>
+</div>
+<div class="label-overlap">Precision
+              Installation</div>
+</div>
+<!-- Image 2 -->
+<div class="min-w-[400px] md:min-w-[700px] snap-center relative pt-12">
+<div class="aspect-[16/9] overflow-hidden rounded-sm">
+<img alt="Air handling equipment" class="w-full h-full object-cover" src="assets/project-12.webp"/>
+</div>
+<div class="label-overlap" style="bottom: 0;">Smart Systems</div>
+</div>
+<!-- Image 3 -->
+<div class="min-w-[400px] md:min-w-[700px] snap-center relative">
+<div class="aspect-[16/9] overflow-hidden rounded-sm">
+<img alt="Durasteel assembly" class="w-full h-full object-cover" src="assets/project-07.webp"/>
+</div>
+<div class="label-overlap">Structural Rigor
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leadership: Minimalist & Personal -->
+<section class="py-24 bg-white" id="leadership">
+<div class="container mx-auto px-6 lg:px-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative order-2 lg:order-1">
+<div class="rounded-sm overflow-hidden shadow-2xl">
+<img alt="Chin Lam" class="w-full aspect-[3/4] object-cover transition-transform duration-700 hover:scale-105" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-10 -right-10 bg-accent text-white p-8 rounded-sm shadow-xl hidden md:block">
+<div class="text-sm font-black tracking-widest uppercase">Chin Lam</div>
+<div class="text-[10px] font-bold opacity-70">Managing Director</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Leadership</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mb-8 italic">Chin Lam, Managing Director</h2>
+<div class="space-y-6 text-ink/70 leading-relaxed">
+<p>Chin Lam brings 30 years of building services experience, specialising in HVAC systems for large-scale commercial, hospitality and critical infrastructure projects.</p>
+<p>He oversees installation, detailed design and project delivery, coordinating with clients, consultants, contractors and subcontractors.</p>
+</div>
+<div class="mt-12 flex gap-12">
+<div>
+<div class="text-4xl font-black text-brand mb-1">30 Years</div>
+<div class="text-xs font-bold text-accent uppercase tracking-widest">Building Services Experience</div>
+</div>
+<div><a class="font-black text-brand hover:underline" href="leadership.html">Meet the team →</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats & Certs: Quick Grid -->
+<section class="py-24 bg-brand-light">
+<div class="container mx-auto px-6 lg:px-16 animate-fadeInUp" style="opacity: 1; transition: opacity 0.8s ease-out;">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="p-10 bg-white border-t-4 border-accent shadow-sm">
+<h3 class="text-xl font-black text-brand mb-4">ISO 9001:2015</h3>
+<p class="text-sm text-ink/60">An international standard for quality management.</p>
+</div>
+<div class="p-10 bg-white border-t-4 border-accent shadow-sm">
+<h3 class="text-xl font-black text-brand mb-4">ISO 14001:2015</h3>
+<p class="text-sm text-ink/60">Our
+              commitment to environmental management and sustainable engineering
+              practices.</p>
+</div>
+<div class="p-10 bg-white border-t-4 border-accent shadow-sm">
+<h3 class="text-xl font-black text-brand mb-4">ISO 45001:2018</h3>
+<p class="text-sm text-ink/60">Excellence in
+              occupational health and safety, protecting our most valuable
+              asset—our people.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer: Layered Deep Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="text-accent mt-1 w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-location-dot" data-fa-i2svg="" data-icon="location-dot" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z" fill="currentColor">
+</path>
+</svg></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="text-accent w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited.
+            All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+      // Counter Logic
+      const animateCounter = (el) =>
+      {
+        const target = parseInt(el.getAttribute('data-target'));
+        if (isNaN(target)) return;
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() =>
+        {
+          current += step;
+          if (current >= target)
+          {
+            el.innerText = target + (el.innerText.includes('+') ? '+' :
+              '');
+            clearInterval(timer);
+          }
+          else
+          {
+            el.innerText = Math.floor(current);
+          }
+        }, 16);
+      };
+
+      // Intersection Observer for fade-in & counters
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) =>
+      {
+        entries.forEach(entry =>
+        {
+          if (entry.isIntersecting)
+          {
+            entry.target.style.opacity = "1";
+            entry.target.classList.add('animate-fadeInUp');
+
+            // Trigger counters if present in this container
+            const counters = entry.target.querySelectorAll('.counter');
+            counters.forEach(c => animateCounter(c));
+
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('section > div').forEach(el =>
+      {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.8s ease-out";
+        observer.observe(el);
+      });
+
+      // Parallax Effect for oversized background numbers
+      window.addEventListener('scroll', () =>
+      {
+        const numbers = document.querySelectorAll('.bg-number');
+        const scrolled = window.pageYOffset;
+        numbers.forEach((num, index) =>
+        {
+          const speed = 0.05 * (index + 1);
+          const section = num.closest('section');
+          if (section)
+          {
+            const rect = section.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0)
+            {
+              const offset = (window.innerHeight - rect.top) * speed;
+              num.style.transform = `translateY(${offset}px)`;
+            }
+          }
+        });
+      });
+    </script>
+</body>
+</html>

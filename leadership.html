@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+      window.FontAwesomeConfig = {
+        autoReplaceSvg: 'nest'
+      };
+    </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leadership | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+      body
+      {
+        font-family: 'Inter', sans-serif;
+      }
+
+      .editorial-text
+      {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+
+      .stagger-item:nth-child(even)
+      {
+        transform: translateY(40px);
+      }
+
+      @media (max-width: 768px)
+      {
+        .stagger-item:nth-child(even)
+        {
+          transform: translateY(0);
+        }
+      }
+
+      /* Content is visible by default; the rise animation plays when an item scrolls into view */
+      @keyframes revealRise
+      {
+        from
+        {
+          opacity: 0;
+          translate: 0 30px;
+        }
+
+        to
+        {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      .reveal-on-scroll.active
+      {
+        animation: revealRise 0.8s cubic-bezier(0.2, 1, 0.3, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce)
+      {
+        .reveal-on-scroll.active
+        {
+          animation: none;
+        }
+      }
+
+      .custom-dashed-line
+      {
+        background-image: linear-gradient(to bottom, #147844 40%, rgba(255, 255, 255, 0) 0%);
+        background-position: right;
+        background-size: 2px 12px;
+        background-repeat: repeat-y;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+      /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+      :root
+      {
+        --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      }
+
+      html,
+      body
+      {
+        font-family: var(--font-brand) !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+      /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+      :root
+      {
+        --font-hero: 'Maven Pro', var(--font-brand);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      #hero,
+      #masthead,
+      #lead-story,
+      #title-band,
+      #hero-gallery
+      {
+        font-family: var(--font-hero);
+      }
+
+      h1,
+      h2
+      {
+        font-weight: 600 !important;
+        letter-spacing: -0.02em;
+      }
+
+      h3,
+      h4
+      {
+        font-weight: 600 !important;
+      }
+
+      /* Hero headlines: refined Medium weight instead of Black */
+      #hero :is(h1, h2),
+      #masthead h1,
+      #lead-story h2,
+      #title-band h1,
+      #hero-gallery :is(h1, h2)
+      {
+        font-weight: 500 !important;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+      }
+
+      #hero p,
+      #masthead p,
+      #lead-story p,
+      #title-band p,
+      #hero-gallery p
+      {
+        font-weight: 400;
+      }
+    </style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Navigation (Consistent with DS) -->
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a aria-current="location" class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Editorial Hero -->
+<section class="relative h-[600px] flex items-center pt-20 bg-brand overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-30 grayscale brightness-50" src="assets/office-2.webp"/>
+</div>
+<div class="container mx-auto px-6 lg:px-16 relative z-10 flex flex-col md:flex-row items-end justify-between">
+<div class="max-w-3xl">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">The Visionaries</span>
+<h1 class="text-6xl md:text-8xl font-black text-white leading-none mb-8">
+            Vision <br/>
+<span class="text-accent">Architects.</span>
+</h1>
+<p class="text-lg md:text-xl text-white/60 max-w-xl leading-relaxed">
+            Meet the people who lead our engineering, project management and site safety work in Hong Kong.
+          </p>
+</div>
+<div class="hidden md:block editorial-text text-white/5 font-black text-9xl select-none">
+          LEADERSHIP
+        </div>
+</div>
+</section>
+<!-- Featured Leaders (Split Editorial Layout) -->
+<section class="py-32 bg-white" id="visionaries">
+<div class="container mx-auto px-6 lg:px-16 space-y-36">
+<!-- Leader 1: Chin Lam -->
+<div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-28">
+<div class="lg:w-1/2 relative">
+<div class="absolute -top-10 -left-10 text-[12rem] font-black text-brand/5 select-none z-0">01</div>
+<div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Chin Lam" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 -z-10">
+</div>
+</div>
+<div class="lg:w-1/2">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Managing Director</span>
+<h2 class="text-5xl font-black text-brand mb-8 leading-tight">Chin Lam</h2>
+<p class="text-ink/70 text-lg mb-8 leading-relaxed">Chin Lam brings 30 years of building services experience, specialising in HVAC systems for commercial, hospitality and infrastructure projects. His expertise covers airside and waterside installations, detailed design and construction site management. He coordinates project delivery with clients, consultants, main contractors and subcontractors.</p>
+<div class="flex gap-4">
+
+<a aria-label="Email Loyal Well Engineering" class="w-10 h-10 border border-brand/20 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition-all" href="mailto:info@loyalwell.com.hk"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i></a>
+</div>
+</div>
+</div>
+<!-- Leader 2: Kan Leung -->
+<div class="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-28">
+<div class="lg:w-5/12 relative">
+<div class="absolute -top-10 -right-10 text-[12rem] font-black text-brand/5 select-none z-0">02</div>
+<div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Kan Leung" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" src="assets/design-06.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/10 -z-10">
+</div>
+</div>
+<div class="lg:w-7/12">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Project Manager</span>
+<h2 class="text-5xl font-black text-brand mb-3 leading-tight">Kan Leung</h2>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">MHKIS</span>
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RPS</span>
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">Chartered Building Surveyor</span>
+</div>
+<p class="text-ink/70 text-lg mb-8 leading-relaxed">
+              Mr. Kan Leung is a Chartered Building Surveyor (MHKIS, RPS) with
+              years of comprehensive experience delivering high-quality built
+              environment projects. Possesses a proven track record in
+              successfully managing the full project lifecycle of both minor
+              alteration and addition (A&amp;A) works and large-scale new
+              development projects. Combines strong technical expertise in
+              building pathology and construction with advanced project
+              management acumen. Expertly navigates the complexities of
+              statutory regulations, securing necessary approvals and licenses.
+              A strategic thinker skilled in balancing the needs of diverse
+              stakeholders, from clients and design teams to contractors and
+              regulatory bodies, ensuring projects are completed on time, within
+              budget, and to the highest standards.
+            </p>
+<div class="flex gap-4">
+
+<a aria-label="Email Loyal Well Engineering" class="w-10 h-10 border border-brand/20 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition-all" href="mailto:info@loyalwell.com.hk"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i></a>
+</div>
+</div>
+</div>
+<!-- Leader 3: Keith Chow -->
+<div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-28">
+<div class="lg:w-5/12 relative">
+<div class="absolute -top-10 -left-10 text-[12rem] font-black text-brand/5 select-none z-0">03</div>
+<div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
+<img alt="Keith Chow" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 -z-10">
+</div>
+</div>
+<div class="lg:w-7/12">
+<span class="text-accent font-black text-xs uppercase tracking-widest mb-4 block">Registered Safety Officer</span>
+<h2 class="text-5xl font-black text-brand mb-3 leading-tight">Keith Chow</h2>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RSO</span>
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">Environmental Officer</span>
+<span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">BEAM Pro</span>
+</div>
+<p class="text-ink/70 text-lg mb-8 leading-relaxed">
+              Mr. Keith Chow is an all-rounded registered safety practitioner
+              (RSO) with expertise in engineering safety as well as management.
+              Well versed with health, safety and environmental legal
+              requirements and regulations. His competencies include
+              underground utilities detection, supervision of metal scaffold
+              construction, confined spaces operation, environmental management,
+              rehabilitation management and fire safety. He is also an
+              environmental management professional with Environmental Officer
+              competency and a BEAM Professional (BEAM PRO) for New Building,
+              Existing Building and Data Center.
+            </p>
+<div class="flex gap-4">
+
+<a aria-label="Email Loyal Well Engineering" class="w-10 h-10 border border-brand/20 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition-all" href="mailto:info@loyalwell.com.hk"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Staggered Team Layout (Avoids 3x3 Grid) -->
+<section class="py-32 bg-brand-light" id="core-team">
+<div class="container mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<div class="max-w-2xl">
+<span class="text-accent font-black tracking-widest uppercase text-xs">The Engine Room</span>
+<h2 class="text-5xl font-black text-brand mt-4">Department Leadership</h2>
+<p class="text-ink/60 mt-4">Our core team is
+              composed of seasoned professionals specializing in project
+              management, quantity surveying, and site safety.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-24 gap-x-12">
+<!-- Person 1 -->
+<div class="stagger-item reveal-on-scroll">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-gray-200 rounded-sm overflow-hidden shadow-xl">
+<img alt="Bobo Li" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/design-04.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-accent flex items-center justify-center text-white text-xl shadow-lg">
+<i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-calculator" data-fa-i2svg="" data-icon="calculator" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM96 64H288c17.7 0 32 14.3 32 32v32c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V96c0-17.7 14.3-32 32-32zm32 160a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM96 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM64 416c0-17.7 14.3-32 32-32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H96c-17.7 0-32-14.3-32-32zM192 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm64-64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM288 448a32 32 0 1 1 0-64 32 32 0 1 1 0 64z" fill="currentColor">
+</path>
+</svg></i>
+</div>
+</div>
+<div class="border-l-4 border-accent pl-6">
+<h4 class="text-2xl font-black text-brand">Bobo Li</h4>
+<p class="text-accent font-bold text-xs uppercase tracking-widest mt-1">Senior Quantity Surveyor</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Precision in cost estimation and
+                resource optimization for large-scale infrastructure.</p>
+</div>
+</div>
+<!-- Person 2 -->
+<div class="stagger-item reveal-on-scroll" style="transition-delay: 0.1s;">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-gray-200 rounded-sm overflow-hidden shadow-xl">
+<img alt="Kan Leung" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/design-06.webp"/>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand flex items-center justify-center text-white text-xl shadow-lg">
+<i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-gear" data-fa-i2svg="" data-icon="gear" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z" fill="currentColor">
+</path>
+</svg></i>
+</div>
+</div>
+<div class="border-l-4 border-brand pl-6">
+<h4 class="text-2xl font-black text-brand">Kan Leung</h4>
+<p class="text-brand-dark font-bold text-xs uppercase tracking-widest mt-1">Project Manager</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Managing the full project lifecycle of
+                A&amp;A works and new development projects.</p>
+</div>
+</div>
+<!-- Person 3 -->
+<div class="stagger-item reveal-on-scroll" style="transition-delay: 0.2s;">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-gray-200 rounded-sm overflow-hidden shadow-xl">
+<img alt="Keith Chow" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/chin-lam.webp" style="object-fit: cover;"/>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand-dark flex items-center justify-center text-white text-xl shadow-lg">
+<i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-helmet-safety" data-fa-i2svg="" data-icon="helmet-safety" data-prefix="fas" focusable="false" role="img" viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M256 32c-17.7 0-32 14.3-32 32v2.3 99.6c0 5.6-4.5 10.1-10.1 10.1c-3.6 0-7-1.9-8.8-5.1L157.1 87C83 123.5 32 199.8 32 288v64H544l0-66.4c-.9-87.2-51.7-162.4-125.1-198.6l-48 83.9c-1.8 3.2-5.2 5.1-8.8 5.1c-5.6 0-10.1-4.5-10.1-10.1V66.3 64c0-17.7-14.3-32-32-32H256zM16.6 384C7.4 384 0 391.4 0 400.6c0 4.7 2 9.2 5.8 11.9C27.5 428.4 111.8 480 288 480s260.5-51.6 282.2-67.5c3.8-2.8 5.8-7.2 5.8-11.9c0-9.2-7.4-16.6-16.6-16.6H16.6z" fill="currentColor">
+</path>
+</svg></i>
+</div>
+</div>
+<div class="border-l-4 border-brand-dark pl-6">
+<h4 class="text-2xl font-black text-brand">Keith Chow</h4>
+<p class="text-ink/40 font-bold text-xs uppercase tracking-widest mt-1">Registered Safety Officer</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Overseeing site safety procedures and helping teams manage risks on site.</p>
+</div>
+</div>
+<!-- Person 4 -->
+<div class="stagger-item reveal-on-scroll">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">AM</span>
+<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-accent flex items-center justify-center text-white text-xl shadow-lg">
+<i class="fa-solid fa-fan"></i>
+</div>
+</div>
+<div class="border-l-4 border-accent pl-6">
+<h4 class="text-2xl font-black text-brand">Angus Ma</h4>
+<p class="text-accent font-bold text-xs uppercase tracking-widest mt-1">Senior BS Engineer</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Building services engineering across
+                HVAC and E&amp;M systems, from design coordination to
+                installation.</p>
+</div>
+</div>
+<!-- Person 5 -->
+<div class="stagger-item reveal-on-scroll" style="transition-delay: 0.1s;">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">EL</span>
+<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand flex items-center justify-center text-white text-xl shadow-lg">
+<i class="fa-solid fa-bolt"></i>
+</div>
+</div>
+<div class="border-l-4 border-brand pl-6">
+<h4 class="text-2xl font-black text-brand">Erika Lui</h4>
+<p class="text-brand-dark font-bold text-xs uppercase tracking-widest mt-1">Senior BS Engineer</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">Coordinating building services from
+                design review through testing and commissioning.</p>
+</div>
+</div>
+<!-- Person 6 -->
+<div class="stagger-item reveal-on-scroll" style="transition-delay: 0.2s;">
+<div class="relative mb-8 group">
+<div class="aspect-square bg-brand rounded-sm overflow-hidden shadow-xl relative flex items-center justify-center">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<span class="relative text-8xl text-accent tracking-tight transition-transform duration-700 group-hover:scale-110" style="font-family: var(--font-hero); font-weight: 600;">SS</span>
+<span class="absolute bottom-5 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Photo coming soon</span>
+</div>
+<div class="absolute -bottom-4 -right-4 w-16 h-16 bg-brand-dark flex items-center justify-center text-white text-xl shadow-lg">
+<i class="fa-solid fa-screwdriver-wrench"></i>
+</div>
+</div>
+<div class="border-l-4 border-brand-dark pl-6">
+<h4 class="text-2xl font-black text-brand">Sam Sin</h4>
+<p class="text-ink/40 font-bold text-xs uppercase tracking-widest mt-1">Site Engineer</p>
+<p class="text-sm text-ink/60 mt-4 leading-relaxed">On-site supervision ensuring every
+                installation meets drawings, specifications and safety
+                standards.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Organizational Ecosystem (Dynamic Layout) -->
+<section class="py-32 bg-white" id="ecosystem">
+<div class="container mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<div class="lg:col-span-4 sticky top-32">
+<h2 class="text-4xl font-black text-brand mb-6">Our Talent <br/>Ecosystem.</h2>
+<p class="text-ink/60 mb-10 leading-relaxed">
+              We don't just follow a hierarchy; we operate as a highly
+              synchronized ecosystem of specialized teams. Each node in our
+              network is critical to the delivery of engineering excellence.
+            </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 bg-accent"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-brand">60+ Specialists</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 bg-brand"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-brand">4 Project Divisions</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 bg-brand-dark"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-brand">Integrated Safety Unit</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Card 1 -->
+<div class="bg-brand-light p-10 rounded-sm border border-gray-100 reveal-on-scroll">
+<span class="text-brand/40 font-black text-4xl block mb-6">01</span>
+<h4 class="text-xl font-bold text-brand mb-4 uppercase tracking-tighter">Project Management A-D</h4>
+<p class="text-sm text-ink/70 leading-relaxed">
+                  Led by Kan Leung, Angus Ma, and Ben Cheung. Specialized teams
+                  handling everything from major installation to long-term
+                  maintenance.
+                </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-10 rounded-sm border border-gray-200 shadow-sm reveal-on-scroll" style="transition-delay: 0.1s;">
+<span class="text-brand/40 font-black text-4xl block mb-6">02</span>
+<h4 class="text-xl font-bold text-brand mb-4 uppercase tracking-tighter">Cost &amp; Quantity Surveying</h4>
+<p class="text-sm text-ink/70 leading-relaxed">
+                  Managed by Mark Lam and Joyce Liang. Focused on commercial
+                  viability, rigorous resource allocation, and value
+                  engineering.
+                </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-10 rounded-sm border border-gray-200 shadow-sm reveal-on-scroll" style="transition-delay: 0.2s;">
+<span class="text-brand/40 font-black text-4xl block mb-6">03</span>
+<h4 class="text-xl font-bold text-brand mb-4 uppercase tracking-tighter">Site Engineering &amp; Safety</h4>
+<p class="text-sm text-ink/70 leading-relaxed">
+                  A dynamic group including Sam Sin, Pang Ho, and Rebecca Tse.
+                  Supporting technical compliance and site safety.
+                </p>
+</div>
+<!-- Card 4 -->
+<div class="bg-brand text-white p-10 rounded-sm reveal-on-scroll" style="transition-delay: 0.3s;">
+<h4 class="text-xl font-bold text-accent mb-4 uppercase tracking-tighter">Future Growth</h4>
+<p class="text-sm text-white/60 leading-relaxed">
+                  Our disciplines work together on design coordination, project delivery and site safety.
+                </p>
+<a class="inline-flex items-center gap-2 mt-8 text-accent font-bold text-xs uppercase tracking-widest hover:gap-4 transition-all" href="leadership.html">
+                  Join the team <i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-arrow-right" data-fa-i2svg="" data-icon="arrow-right" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" fill="currentColor">
+</path>
+</svg></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="text-accent mt-1 w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-location-dot" data-fa-i2svg="" data-icon="location-dot" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z" fill="currentColor">
+</path>
+</svg></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="text-accent w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited.
+            All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+      // Scroll Reveal Logic
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) =>
+      {
+        entries.forEach(entry =>
+        {
+          if (entry.isIntersecting)
+          {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el =>
+      {
+        if (el.getBoundingClientRect().top > window.innerHeight) observer
+          .observe(el);
+      });
+
+    </script>
+</body>
+</html>

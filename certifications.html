@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Certifications &amp; Registrations | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline { -webkit-text-stroke: 1.5px rgba(20,120,68,0.55); color: transparent; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.15); color: transparent; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee { animation: marquee 32s linear infinite; }
+  .cs-track { scrollbar-width: none; }
+  .cs-track::-webkit-scrollbar { display: none; }
+  .cs-track:focus-visible, .cert-open:focus-visible { outline: 3px solid #147844; outline-offset: 4px; }
+  .ledger-row:hover .ledger-num { color: #147844; }
+  .ledger-row:hover .ledger-arrow { transform: translateX(6px) rotate(-45deg); background:#147844; color:#fff; border-color:#147844; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a aria-current="location" class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative h-[640px] bg-brand-dark overflow-hidden" id="hero">
+<img alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" src="assets/office-7.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand/40"></div>
+<div class="absolute right-6 lg:right-16 top-16 text-[12rem] lg:text-[18rem] font-black leading-none text-outline select-none hidden md:block">ISO</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 h-full flex flex-col justify-center">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Certifications &amp; Registrations</span>
+<h1 class="text-5xl md:text-7xl font-black text-white leading-[1.05] max-w-3xl">Standards we <span class="text-accent italic">earn</span>,<br/>not just meet.</h1>
+<p class="text-lg text-white/60 max-w-xl mt-8 leading-relaxed">View Loyal Well's ISO certificates for quality, environmental, and occupational health and safety management, along with our Hong Kong registrations.</p>
+<div class="flex flex-wrap gap-x-14 gap-y-6 mt-14 border-t border-white/10 pt-8 max-w-3xl" id="hero-stats"><div><div class="text-4xl font-black">3<span class="text-accent">×</span></div><div class="text-xs font-bold uppercase tracking-widest text-white/60 mt-1">ISO management systems</div></div><div><div class="text-4xl font-black">4</div><div class="text-xs font-bold uppercase tracking-widest text-white/60 mt-1">Registered bodies</div></div></div>
+</div>
+</section>
+<!-- ISO Ledger -->
+<section class="py-28 bg-white" id="iso-ledger">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-16">
+<div class="lg:col-span-4">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Chapter 01</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">The Integrated Management Trio.</h2>
+<p class="text-ink/60 mt-6 leading-relaxed">The three standards cover how we manage quality, environmental impacts and occupational health and safety.</p>
+<div class="mt-10 inline-flex items-center gap-3 bg-brand-light px-5 py-3 rounded-sm">
+<i class="fa-solid fa-rotate text-accent"></i>
+<span class="text-xs font-bold uppercase tracking-widest text-brand">Annual surveillance audits</span>
+</div>
+</div>
+<div class="lg:col-span-8 border-t-2 border-brand">
+<a class="ledger-row group grid grid-cols-12 items-center gap-6 py-10 border-b border-gray-200" href="assets/iso-9001.pdf">
+<div class="col-span-12 md:col-span-4 ledger-num text-6xl font-black text-brand tracking-tighter transition-colors">9001</div>
+<div class="col-span-10 md:col-span-6">
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 9001:2015</div>
+<h3 class="text-xl font-bold text-brand">Quality Management System</h3>
+<p class="text-sm text-ink/60 mt-2 leading-relaxed">A framework for defining quality requirements, checking work and improving processes.</p>
+</div>
+<div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+<a class="ledger-row group grid grid-cols-12 items-center gap-6 py-10 border-b border-gray-200 md:pl-12" href="assets/iso-14001.pdf">
+<div class="col-span-12 md:col-span-4 ledger-num text-6xl font-black text-brand tracking-tighter transition-colors">14001</div>
+<div class="col-span-10 md:col-span-6">
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 14001:2015</div>
+<h3 class="text-xl font-bold text-brand">Environmental Management System</h3>
+<p class="text-sm text-ink/60 mt-2 leading-relaxed">A framework for managing environmental impacts such as waste, noise and emissions.</p>
+</div>
+<div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+<a class="ledger-row group grid grid-cols-12 items-center gap-6 py-10 border-b border-gray-200 md:pl-20" href="assets/iso-45001.pdf">
+<div class="col-span-12 md:col-span-4 ledger-num text-6xl font-black text-brand tracking-tighter transition-colors">45001</div>
+<div class="col-span-10 md:col-span-6">
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 45001:2018</div>
+<h3 class="text-xl font-bold text-brand">Occupational Health &amp; Safety</h3>
+<p class="text-sm text-ink/60 mt-2 leading-relaxed">A framework for identifying hazards, managing risks and improving occupational health and safety.</p>
+</div>
+<div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+</div>
+</div>
+</section>
+
+
+
+
+<!-- Wellbeing -->
+
+<!-- Certificates Slider -->
+<section class="py-24 bg-brand-light overflow-hidden" id="certificates">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">ISO Certificates</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">The paperwork behind the promise.</h2>
+<p class="text-ink/60 mt-4 max-w-xl">Open a certificate to preview it, or download the original PDF. The certificates show the address recorded at issue; our current contact address is listed on the Contact page.</p>
+</div>
+<div class="flex items-center gap-4">
+<span aria-live="polite" class="text-sm font-bold text-ink/50 tabular-nums" id="cs-count">01 / 03</span>
+<button aria-label="Previous certificate" class="w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" id="cs-prev"><i class="fa-solid fa-arrow-left"></i></button>
+<button aria-label="Next certificate" class="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" id="cs-next"><i class="fa-solid fa-arrow-right"></i></button>
+</div>
+</div>
+</div>
+<div aria-label="Certificates slider" class="cs-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth px-6 lg:px-[max(4rem,calc((100vw-80rem)/2+4rem))] pb-6" id="cs-track" tabindex="0"><article class="cs-slide snap-start shrink-0 w-[260px] md:w-[290px]"><button class="cert-open group block w-full text-left" data-pdf="assets/iso-9001.pdf" data-src="assets/iso-9001.webp" data-title="ISO 9001 certificate" type="button"><span class="block h-[400px] bg-white rounded-sm shadow-lg overflow-hidden p-3 relative"><img alt="ISO 9001 certificate" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" src="assets/iso-9001.webp"/></span><span class="block mt-5 text-xs font-black text-accent">ISO 9001</span><span class="block font-black text-brand text-lg mt-1">Quality Management</span></button><a class="mt-3 inline-block text-sm font-bold text-brand hover:underline" download="" href="assets/iso-9001.pdf">Download ISO 9001 PDF</a></article><article class="cs-slide snap-start shrink-0 w-[260px] md:w-[290px]"><button class="cert-open group block w-full text-left" data-pdf="assets/iso-14001.pdf" data-src="assets/iso-14001.webp" data-title="ISO 14001 certificate" type="button"><span class="block h-[400px] bg-white rounded-sm shadow-lg overflow-hidden p-3 relative"><img alt="ISO 14001 certificate" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" src="assets/iso-14001.webp"/></span><span class="block mt-5 text-xs font-black text-accent">ISO 14001</span><span class="block font-black text-brand text-lg mt-1">Environmental Management</span></button><a class="mt-3 inline-block text-sm font-bold text-brand hover:underline" download="" href="assets/iso-14001.pdf">Download ISO 14001 PDF</a></article><article class="cs-slide snap-start shrink-0 w-[260px] md:w-[290px]"><button class="cert-open group block w-full text-left" data-pdf="assets/iso-45001.pdf" data-src="assets/iso-45001.webp" data-title="ISO 45001 certificate" type="button"><span class="block h-[400px] bg-white rounded-sm shadow-lg overflow-hidden p-3 relative"><img alt="ISO 45001 certificate" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" src="assets/iso-45001.webp"/></span><span class="block mt-5 text-xs font-black text-accent">ISO 45001</span><span class="block font-black text-brand text-lg mt-1">Occupational Health and Safety</span></button><a class="mt-3 inline-block text-sm font-bold text-brand hover:underline" download="" href="assets/iso-45001.pdf">Download ISO 45001 PDF</a></article></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-16 mt-6">
+<div class="h-[2px] bg-brand/10 rounded-full overflow-hidden"><div class="h-full bg-accent transition-[width] duration-300" id="cs-bar" style="width:33.3%"></div></div>
+</div>
+</section>
+<!-- Certificate lightbox -->
+<div aria-label="Certificate preview" aria-modal="true" class="fixed inset-0 z-[80] bg-brand-dark/95 backdrop-blur-sm hidden items-center justify-center p-6" id="cert-lightbox" role="dialog">
+<button aria-label="Close" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-colors" id="cl-close"><i class="fa-solid fa-xmark"></i></button>
+<figure class="max-w-5xl w-full flex flex-col items-center">
+<img alt="" class="max-h-[80vh] w-auto object-contain rounded-sm shadow-2xl bg-white" id="cl-img" src="assets/iso-9001.webp"/>
+<figcaption class="mt-5 text-white font-bold" id="cl-title">ISO 9001 certificate</figcaption>
+</figure>
+</div>
+<!-- Accrediting Bodies Marquee -->
+<section class="py-16 bg-white"><div class="max-w-7xl mx-auto px-6 lg:px-16"><h2 class="text-3xl font-black text-brand mb-7">ISO accreditation marks</h2><img alt="Loyal Well ISO accreditation marks" class="w-full max-w-2xl h-auto" src="assets/iso-accreditation-marks.webp"/></div></section><section class="py-16 bg-white border-b border-gray-100 overflow-hidden" id="bodies">
+<p class="text-center text-xs font-bold text-ink/40 tracking-[0.4em] uppercase mb-10">Registered Bodies</p>
+<div class="flex w-max marquee">
+<div class="flex items-center gap-16 pr-16 text-3xl md:text-4xl font-black text-brand/15 whitespace-nowrap"><span>BD</span><span aria-hidden="true">·</span><span>CIC</span><span aria-hidden="true">·</span><span>EMSD</span><span aria-hidden="true">·</span><span>EPD</span><span aria-hidden="true">·</span></div>
+<div aria-hidden="true" class="flex items-center gap-16 pr-16 text-3xl md:text-4xl font-black text-brand/15 whitespace-nowrap"><span>BD</span><span aria-hidden="true">·</span><span>CIC</span><span aria-hidden="true">·</span><span>EMSD</span><span aria-hidden="true">·</span><span>EPD</span><span aria-hidden="true">·</span></div>
+</div>
+</section>
+<!-- CTA -->
+<section class="py-24 bg-brand-light" id="cta">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+<h2 class="text-4xl md:text-5xl font-black text-brand max-w-2xl leading-tight">Need our certificates for a tender submission?</h2>
+<div class="flex flex-wrap gap-4">
+<a class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20 inline-flex items-center gap-3" href="mailto:info@loyalwell.com.hk?subject=ISO%20certificate%20enquiry"><i class="fa-solid fa-file-arrow-down"></i> Request Documents</a>
+<a class="border-2 border-brand text-brand px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand hover:text-white transition-all" href="contact.html">Contact Us</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  /* Certificates slider */
+  const track = document.getElementById('cs-track');
+  const slides = Array.from(track.querySelectorAll('.cs-slide'));
+  const countEl = document.getElementById('cs-count');
+  const bar = document.getElementById('cs-bar');
+  const pad2 = n => String(n).padStart(2, '0');
+  function currentIndex() {
+    const left = track.scrollLeft;
+    let idx = 0, best = Infinity;
+    slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) - left); if (d < best) { best = d; idx = i; } });
+    return idx;
+  }
+  function update() {
+    const max = track.scrollWidth - track.clientWidth;
+    const atEnd = max > 0 && track.scrollLeft >= max - 4;
+    const i = atEnd ? slides.length - 1 : currentIndex();
+    countEl.textContent = pad2(i + 1) + ' / ' + pad2(slides.length);
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+  function go(dir) {
+    const i = Math.max(0, Math.min(slides.length - 1, currentIndex() + dir));
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+  }
+  document.getElementById('cs-prev').addEventListener('click', () => go(-1));
+  document.getElementById('cs-next').addEventListener('click', () => go(1));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  update();
+
+  /* Certificate lightbox */
+  const lb = document.getElementById('cert-lightbox');
+  const lbImg = document.getElementById('cl-img');
+  const lbTitle = document.getElementById('cl-title');
+  let lastFocus = null;
+  function openCert(btn) {
+    lastFocus = btn;
+    lbImg.src = btn.dataset.src; lbImg.alt = btn.dataset.title; lbTitle.textContent = btn.dataset.title;
+    lb.classList.remove('hidden'); lb.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('cl-close').focus();
+  }
+  function closeCert() {
+    lb.classList.add('hidden'); lb.classList.remove('flex');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.cert-open').forEach(b => b.addEventListener('click', () => openCert(b)));
+  document.getElementById('cl-close').addEventListener('click', closeCert);
+  lb.addEventListener('click', e => { if (e.target === lb) closeCert(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.classList.contains('hidden')) closeCert(); });
+</script>
+</body>
+</html>

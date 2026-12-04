@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Projects | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+<script src="assets/gsap.min.js"></script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-light { -webkit-text-stroke: 1.5px rgba(255,255,255,0.2); color: transparent; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee { animation: marquee 36s linear infinite; }
+  .tile img { transition: transform 1s cubic-bezier(.2,1,.3,1); }
+  .tile:hover img { transform: scale(1.07); }
+  .tile .tile-more { opacity: 0; transform: translateY(8px); transition: all .4s ease; }
+  .tile:hover .tile-more { opacity: 1; transform: none; }
+  .tile.is-hidden { display: none; }
+  /* Hover preview (video if data-video is set, otherwise a cinematic pan) */
+  .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .tile.playing video { opacity: 1; }
+  @keyframes previewPan { from { transform: scale(1.07) translate(0,0); } to { transform: scale(1.2) translate(-4%,-3%); } }
+  .tile.previewing img { animation: previewPan 6s ease-out forwards; }
+  .pv-badge { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 5; opacity: 0; transform: translateY(-6px); transition: all .35s ease; }
+  .tile:hover .pv-badge { opacity: 1; transform: none; }
+  .pv-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #147844; z-index: 5; }
+  .tile.previewing .pv-progress { width: 100%; transition: width 6s linear; }
+  .chip.active { background: #174b83; color: #fff; border-color: #174b83; }
+  .ledger-row:hover { background: #f2f7f6; }
+  .ledger-row:hover .ledger-arrow { background: #147844; color: #fff; border-color: #147844; transform: rotate(-45deg); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a aria-current="page" class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero: featured project -->
+<section class="relative h-[720px] bg-brand-dark overflow-hidden" id="hero">
+<img alt="AHU and PAU Replacement in Railway Stations" class="absolute inset-0 w-full h-full object-cover opacity-60" src="assets/project-12.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-brand-dark/20"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-transparent to-transparent hero-blueprint"></div>
+<div class="absolute right-6 lg:right-16 top-16 text-right hidden md:block">
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Featured Project</div>
+<div class="text-7xl font-black text-outline-light leading-none mt-2">12</div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 h-full flex flex-col justify-end pb-16">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Our Projects · Rail</span>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[1.02] max-w-4xl">Engineering the city's <span class="text-accent italic">gateways</span>.</h1>
+<div class="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-white/15 pt-8">
+<div class="max-w-md">
+<p class="text-white font-bold text-lg">AHU and PAU Replacement in Railway Stations</p>
+<p class="text-white/60 text-sm mt-2 leading-relaxed">Air handling unit and primary air unit replacement as part of building services works in railway stations.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2.5 bg-white/10 backdrop-blur border border-white/15 text-white text-xs font-bold uppercase tracking-widest rounded-sm"><i class="fa-solid fa-fan text-accent mr-2"></i>HVAC</span>
+<span class="px-4 py-2.5 bg-white/10 backdrop-blur border border-white/15 text-white text-xs font-bold uppercase tracking-widest rounded-sm">Hong Kong</span>
+<a class="px-5 py-2.5 bg-accent text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-white hover:text-brand transition-colors" href="#spotlight">View Case <i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Intro + stats -->
+<section class="py-24 bg-white" id="intro">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-end">
+<div class="lg:col-span-7">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Project Experience</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Engineering for critical buildings and infrastructure.</h2>
+<p class="text-ink/60 text-lg mt-6 leading-relaxed max-w-2xl">Explore our building services, electrical and A&amp;A work across commercial buildings, data centres, healthcare and railway environments.</p>
+</div>
+<div class="lg:col-span-5 grid grid-cols-2 gap-px bg-gray-200 border border-gray-200 rounded-sm overflow-hidden">
+<div class="bg-white p-7"><div class="text-5xl font-black text-brand">20<span class="text-accent">+</span></div><div class="text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50 mt-2">Major Projects</div></div>
+<div class="bg-white p-7"><div class="text-5xl font-black text-brand">5</div><div class="text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50 mt-2">Disciplines</div></div>
+<div class="bg-brand p-7 col-span-2 flex items-center justify-between"><div><div class="text-[10px] font-bold uppercase tracking-[0.25em] text-accent">Zero</div><div class="text-white font-bold mt-1">Lost-time incidents target on every site</div></div><i class="fa-solid fa-helmet-safety text-3xl text-accent"></i></div>
+</div>
+</div>
+</section>
+<!-- Filter bar -->
+<section class="sticky top-[73px] z-40 bg-white/95 backdrop-blur border-y border-gray-100" id="filters">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-wrap gap-2" id="chips">
+<button class="chip active px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="all">All <span class="opacity-50 ml-1">09</span></button>
+<button class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="rail">Rail &amp; Infrastructure</button>
+<button class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="data">Data Centres</button>
+<button class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="commercial">Banking &amp; Commercial</button>
+<button class="chip px-4 py-2 rounded-full border border-brand/15 text-xs font-bold uppercase tracking-widest transition-colors" data-filter="health">Healthcare</button>
+</div>
+<div class="relative md:w-64">
+<i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 text-xs"></i>
+<input class="w-full border border-brand/15 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-accent" id="search" placeholder="Search projects" type="text"/>
+</div>
+</div>
+</section>
+<!-- Mosaic -->
+<section class="py-16 bg-white" id="mosaic">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-5 grid-flow-dense" id="tiles"><a class="tile group relative md:col-span-7 h-[460px] rounded-sm overflow-hidden" data-cat="rail" data-name="ahu and pau replacement in railway stations hvac" href="project-12.html">
+<img alt="AHU and PAU Replacement in Railway Stations" class="absolute inset-0 w-full h-full object-cover" src="assets/project-12.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+<span class="absolute top-6 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">12 / Project</span>
+<div class="absolute bottom-0 left-0 right-0 p-8">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">HVAC</span>
+<h3 class="text-3xl font-black text-white">AHU and PAU Replacement in Railway Stations</h3>
+<p class="text-white/70 text-sm mt-1">HVAC</p>
+<span class="tile-more inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mt-4">View project <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+</a><a class="tile group relative md:col-span-5 h-[460px] rounded-sm overflow-hidden" data-cat="data" data-name="ups replacement for data centres electrical" href="project-02.html">
+<img alt="UPS Replacement for Data Centres" class="absolute inset-0 w-full h-full object-cover" src="assets/project-02.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<span class="absolute top-6 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">02 / Project</span>
+<div class="absolute bottom-0 left-0 right-0 p-8">
+<span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Electrical</span>
+<h3 class="text-2xl font-black text-white">UPS Replacement for Data Centres</h3>
+<p class="text-white/70 text-sm mt-1">Electrical</p>
+<span class="tile-more inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mt-4">View project <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+</a><a class="tile group relative md:col-span-4 h-[360px] rounded-sm overflow-hidden" data-cat="commercial" data-name="banking facilities maintenance and a&amp;a works maintenance / a&amp;a" href="project-01.html">
+<img alt="Banking Facilities Maintenance and A&amp;A Works" class="absolute inset-0 w-full h-full object-cover" src="assets/project-01.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Maintenance / A&amp;A</span>
+<h3 class="text-xl font-black text-white">Banking Facilities Maintenance and A&amp;A Works</h3>
+<p class="text-white/70 text-sm mt-1">Maintenance / A&amp;A</p>
+</div>
+</a><div class="tile md:col-span-3 h-[360px] rounded-sm bg-accent p-8 flex flex-col justify-between text-white" data-cat="all" data-name="">
+<i class="fa-solid fa-quote-left text-3xl text-white/40"></i>
+<p class="text-xl font-extrabold leading-snug">Planning work around occupied buildings and operating infrastructure.</p>
+<span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">Live-site specialists</span>
+</div><a class="tile group relative md:col-span-5 h-[360px] rounded-sm overflow-hidden" data-cat="commercial" data-name="cctv replacement in financial institutions security systems" href="project-04.html">
+<img alt="CCTV Replacement in Financial Institutions" class="absolute inset-0 w-full h-full object-cover" src="assets/project-04.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Security Systems</span>
+<h3 class="text-xl font-black text-white">CCTV Replacement in Financial Institutions</h3>
+<p class="text-white/70 text-sm mt-1">Security Systems</p>
+</div>
+</a><a class="tile group relative md:col-span-5 h-[420px] rounded-sm overflow-hidden" data-cat="commercial" data-name="backup generator upgrade and high-voltage cabling electrical" href="project-05.html">
+<img alt="Backup Generator Upgrade and High-Voltage Cabling" class="absolute inset-0 w-full h-full object-cover" src="assets/project-05.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-7">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Electrical</span>
+<h3 class="text-2xl font-black text-white">Backup Generator Upgrade and High-Voltage Cabling</h3>
+<p class="text-white/70 text-sm mt-1">Electrical</p>
+</div>
+</a><a class="tile group relative md:col-span-7 h-[420px] rounded-sm overflow-hidden" data-cat="data" data-name="permanent busduct for temporary ups electrical" href="project-03.html">
+<img alt="Permanent Busduct for Temporary UPS" class="absolute inset-0 w-full h-full object-cover" src="assets/project-03.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/30 to-transparent"></div>
+<div class="absolute top-0 bottom-0 left-0 p-8 flex flex-col justify-center max-w-sm">
+<span class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">Electrical</span>
+<h3 class="text-3xl font-black text-white mt-3">Permanent Busduct for Temporary UPS</h3>
+<p class="text-white/70 text-sm mt-3 leading-relaxed">Electrical</p>
+<span class="tile-more inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mt-5">View project <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+</a><a class="tile group relative md:col-span-5 h-[320px] rounded-sm overflow-hidden" data-cat="rail" data-name="durasteel and e&amp;m works for a tunnel builders' lift e&amp;m / structural" href="project-07.html">
+<img alt="Durasteel and E&amp;M Works for a Tunnel Builders' Lift" class="absolute inset-0 w-full h-full object-cover" src="assets/project-07.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<span class="absolute top-6 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">07 / Project</span>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">E&amp;M / Structural</span>
+<h3 class="text-xl font-black text-white">Durasteel and E&amp;M Works for a Tunnel Builders' Lift</h3>
+<p class="text-white/70 text-sm mt-1">E&amp;M / Structural</p>
+</div>
+</a><a class="tile group relative md:col-span-4 h-[320px] rounded-sm overflow-hidden" data-cat="commercial" data-name="escalator replacement in financial institutions building services" href="project-08.html">
+<img alt="Escalator Replacement in Financial Institutions" class="absolute inset-0 w-full h-full object-cover" src="assets/project-08.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Building Services</span>
+<h3 class="text-xl font-black text-white">Escalator Replacement in Financial Institutions</h3>
+<p class="text-white/70 text-sm mt-1">Building Services</p>
+</div>
+</a><a class="tile group relative md:col-span-3 h-[320px] rounded-sm overflow-hidden" data-cat="commercial" data-name="typhoon shutter replacement building services" href="project-09.html">
+<img alt="Typhoon Shutter Replacement" class="absolute inset-0 w-full h-full object-cover" src="assets/project-09.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Building Services</span>
+<h3 class="text-xl font-black text-white">Typhoon Shutter Replacement</h3>
+<p class="text-white/70 text-sm mt-1">Building Services</p>
+</div>
+</a><a class="tile group relative md:col-span-7 h-[460px] rounded-sm overflow-hidden" data-cat="commercial" data-name="main switchboard replacement in bank branches electrical" href="project-10.html">
+<img alt="Main Switchboard Replacement in Bank Branches" class="absolute inset-0 w-full h-full object-cover" src="assets/project-10.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+<span class="absolute top-6 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">10 / Project</span>
+<div class="absolute bottom-0 left-0 right-0 p-8">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Electrical</span>
+<h3 class="text-3xl font-black text-white">Main Switchboard Replacement in Bank Branches</h3>
+<p class="text-white/70 text-sm mt-1">Electrical</p>
+<span class="tile-more inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mt-4">View project <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+</a><a class="tile group relative md:col-span-5 h-[460px] rounded-sm overflow-hidden" data-cat="health" data-name="hospital superstructure and refurbishment e&amp;m works e&amp;m" href="project-11.html">
+<img alt="Hospital Superstructure and Refurbishment E&amp;M Works" class="absolute inset-0 w-full h-full object-cover" src="assets/project-11.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<span class="absolute top-6 left-6 text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">11 / Project</span>
+<div class="absolute bottom-0 left-0 right-0 p-8">
+<span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">E&amp;M</span>
+<h3 class="text-2xl font-black text-white">Hospital Superstructure and Refurbishment E&amp;M Works</h3>
+<p class="text-white/70 text-sm mt-1">E&amp;M</p>
+<span class="tile-more inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mt-4">View project <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+</a><a class="tile group relative md:col-span-4 h-[360px] rounded-sm overflow-hidden" data-cat="commercial" data-name="emergency lighting for commercial buildings electrical" href="project-06.html">
+<img alt="Emergency Lighting for Commercial Buildings" class="absolute inset-0 w-full h-full object-cover" src="assets/project-06.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/10 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="inline-block bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-3">Electrical</span>
+<h3 class="text-xl font-black text-white">Emergency Lighting for Commercial Buildings</h3>
+<p class="text-white/70 text-sm mt-1">Electrical</p>
+</div>
+</a></div>
+<p class="hidden text-center text-ink/50 py-20" id="no-results">No projects match this filter yet.</p>
+</div>
+</section>
+<!-- Spotlight case study -->
+<section class="py-28 bg-brand text-white overflow-hidden" id="spotlight">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+<div class="lg:col-span-6 relative">
+<div class="rounded-sm overflow-hidden shadow-2xl">
+<img alt="AHU and PAU Replacement in Railway Stations" class="w-full aspect-[4/5] object-cover" src="assets/project-12.webp"/>
+</div>
+<div class="absolute -bottom-8 -right-4 lg:-right-10 bg-white text-brand p-7 rounded-sm shadow-2xl max-w-[240px]">Building Services · HVAC</div>
+</div>
+<div class="lg:col-span-6">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Case Spotlight</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">AHU and PAU Replacement in Railway Stations</h2>
+<p class="text-white/60 mt-3">Railway building services</p>
+<div class="mt-10 space-y-8">
+<div class="flex gap-6"><span class="text-sm font-black text-accent w-10 shrink-0 pt-1">01</span><div><h3 class="font-bold text-lg">Scope</h3><p class="text-white/60 text-sm mt-2 leading-relaxed">Replacement of air handling units and primary air units serving railway stations.</p></div></div>
+<div class="flex gap-6"><span class="text-sm font-black text-accent w-10 shrink-0 pt-1">02</span><div><h3 class="font-bold text-lg">Equipment</h3><p class="text-white/60 text-sm mt-2 leading-relaxed">The scope covered two types of ventilation equipment: AHUs and PAUs.</p></div></div>
+<div class="flex gap-6"><span class="text-sm font-black text-accent w-10 shrink-0 pt-1">03</span><div><h3 class="font-bold text-lg">Project profile</h3><p class="text-white/60 text-sm mt-2 leading-relaxed">Browse the project photo and related portfolio entries.</p></div></div>
+</div>
+<a class="inline-flex items-center gap-3 mt-10 bg-accent text-white px-7 py-4 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors" href="project-12.html">Read the full case study <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div>
+</section>
+<!-- Project register -->
+<section class="py-28 bg-white" id="register">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex items-end justify-between gap-6 mb-12">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Full Register</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">Project index.</h2>
+</div>
+<span class="hidden md:block text-[6rem] font-black leading-none text-outline-dark select-none">12</span>
+</div>
+<div class="border-t-2 border-brand">
+<div class="hidden md:grid grid-cols-12 gap-6 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-ink/40 border-b border-gray-200">
+<span class="col-span-1">No.</span><span class="col-span-5">Project</span><span class="col-span-2">Client</span><span class="col-span-3">Discipline</span><span class="col-span-1"></span>
+</div>
+
+
+
+
+
+
+
+
+
+<a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-01.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">01</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Banking Facilities Maintenance and A&amp;A Works</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Maintenance / A&amp;A</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-02.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">02</span><span class="col-span-10 md:col-span-5 font-bold text-brand">UPS Replacement for Data Centres</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Electrical</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-03.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">03</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Permanent Busduct for Temporary UPS</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Electrical</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-04.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">04</span><span class="col-span-10 md:col-span-5 font-bold text-brand">CCTV Replacement in Financial Institutions</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Security Systems</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-05.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">05</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Backup Generator Upgrade and High-Voltage Cabling</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Electrical</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-06.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">06</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Emergency Lighting for Commercial Buildings</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Electrical</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-07.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">07</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Durasteel and E&amp;M Works for a Tunnel Builders' Lift</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">E&amp;M / Structural</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-08.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">08</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Escalator Replacement in Financial Institutions</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Building Services</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-09.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">09</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Typhoon Shutter Replacement</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Building Services</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-10.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">10</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Main Switchboard Replacement in Bank Branches</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">Electrical</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-11.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">11</span><span class="col-span-10 md:col-span-5 font-bold text-brand">Hospital Superstructure and Refurbishment E&amp;M Works</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">E&amp;M</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a><a class="ledger-row grid grid-cols-12 gap-6 items-center py-5 border-b border-gray-200 transition-colors" href="project-12.html"><span class="col-span-2 md:col-span-1 text-sm font-black text-accent">12</span><span class="col-span-10 md:col-span-5 font-bold text-brand">AHU and PAU Replacement in Railway Stations</span><span class="hidden md:block md:col-span-2 text-sm text-ink/60">Project portfolio</span><span class="hidden md:block md:col-span-3 text-sm text-ink/70">HVAC</span><span class="hidden md:block text-accent"><i class="fa-solid fa-arrow-right"></i></span></a></div>
+</div>
+</section>
+<!-- Downloads: white papers & certifications -->
+<section class="py-28 bg-brand-light" id="downloads">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Resource Library</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Project and tender information.</h2>
+</div>
+<p class="text-ink/60 max-w-sm">Ask about project documentation or open an ISO certificate.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Featured white paper -->
+<a class="group lg:col-span-5 relative bg-brand-dark text-white rounded-sm p-10 overflow-hidden min-h-[440px] flex flex-col justify-between" href="mailto:info@loyalwell.com.hk?subject=Project%20documentation%20enquiry" id="dl-featured">
+<div class="absolute -right-10 -bottom-10 w-64 h-80 bg-white/5 border border-white/10 rounded-sm rotate-6 group-hover:rotate-3 transition-transform duration-700"></div>
+<div class="absolute right-10 bottom-8 w-52 h-72 bg-white rounded-sm shadow-2xl -rotate-3 group-hover:rotate-0 transition-transform duration-700 p-6 flex flex-col">
+<div class="h-1.5 w-10 bg-accent"></div>
+<div class="text-brand font-black text-sm mt-4 leading-tight">Railway Ventilation Replacement</div>
+<div class="space-y-1.5 mt-4"><div class="h-1 bg-gray-200 w-full"></div><div class="h-1 bg-gray-200 w-5/6"></div><div class="h-1 bg-gray-200 w-4/6"></div><div class="h-1 bg-gray-200 w-full"></div><div class="h-1 bg-gray-200 w-3/6"></div></div>
+<div class="mt-auto text-[9px] font-bold uppercase tracking-widest text-ink/40">Loyal Well · Project Enquiry</div>
+</div>
+<div class="relative z-10 max-w-[220px]">
+<span class="inline-block bg-accent text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm">Featured Project</span>
+<h3 class="text-2xl font-black mt-6 leading-tight">Ventilation replacement in railway stations</h3>
+<p class="text-white/60 text-sm mt-4 leading-relaxed">Ask us about air handling and primary air unit replacement in railway stations.</p>
+</div>
+<span class="relative z-10 inline-flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-file-pdf text-accent text-xl"></i>Request project documentation<i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i></span>
+</a>
+<!-- List -->
+<div class="lg:col-span-7 bg-white rounded-sm shadow-sm">
+<div class="px-8 pt-7 pb-3 flex gap-6 border-b border-gray-100 text-[10px] font-bold uppercase tracking-[0.3em]">
+<span class="text-brand pb-3 border-b-2 border-accent">Technical Enquiries</span>
+<span class="text-ink/40 pb-3">Certificates</span>
+</div>
+<a class="group flex items-center gap-5 px-8 py-5 border-b border-gray-100 hover:bg-brand-light transition-colors" href="mailto:info@loyalwell.com.hk?subject=Project%20documentation%20enquiry"><span class="w-11 h-11 rounded-sm bg-brand-light group-hover:bg-white flex items-center justify-center text-brand shrink-0"><i class="fa-solid fa-file-lines"></i></span><span class="flex-1 min-w-0"><span class="block font-bold text-brand">Pipework Replacement and Installation</span><span class="text-xs text-ink/50">Enquire by email</span></span><i class="fa-solid fa-download text-ink/30 group-hover:text-accent"></i></a>
+<a class="group flex items-center gap-5 px-8 py-5 border-b border-gray-100 hover:bg-brand-light transition-colors" href="mailto:info@loyalwell.com.hk?subject=Project%20documentation%20enquiry"><span class="w-11 h-11 rounded-sm bg-brand-light group-hover:bg-white flex items-center justify-center text-brand shrink-0"><i class="fa-solid fa-file-lines"></i></span><span class="flex-1 min-w-0"><span class="block font-bold text-brand">Building Services Retrofit and Coordination</span><span class="text-xs text-ink/50">Enquire by email</span></span><i class="fa-solid fa-download text-ink/30 group-hover:text-accent"></i></a>
+<a class="group flex items-center gap-5 px-8 py-5 border-b border-gray-100 hover:bg-brand-light transition-colors" href="assets/iso-9001.pdf"><span class="w-11 h-11 rounded-sm bg-accent/10 group-hover:bg-white flex items-center justify-center text-accent shrink-0"><i class="fa-solid fa-shield-halved"></i></span><span class="flex-1 min-w-0"><span class="block font-bold text-brand">ISO 9001 Quality Management Certificate</span><span class="text-xs text-ink/50">Original certificate · PDF</span></span><i class="fa-solid fa-download text-ink/30 group-hover:text-accent"></i></a>
+<a class="group flex items-center gap-5 px-8 py-5 border-b border-gray-100 hover:bg-brand-light transition-colors" href="mailto:info@loyalwell.com.hk?subject=Project%20documentation%20enquiry"><span class="w-11 h-11 rounded-sm bg-accent/10 group-hover:bg-white flex items-center justify-center text-accent shrink-0"><i class="fa-solid fa-helmet-safety"></i></span><span class="flex-1 min-w-0"><span class="block font-bold text-brand">Site Safety Management Plan (Summary)</span><span class="text-xs text-ink/50">Safety document · PDF · 940 KB</span></span><i class="fa-solid fa-download text-ink/30 group-hover:text-accent"></i></a>
+
+<div class="px-8 py-5 bg-brand text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-b-sm">
+<span class="text-sm"><i class="fa-solid fa-box-archive text-accent mr-2"></i>Need the full pre-qualification pack?</span>
+<a class="text-xs font-bold uppercase tracking-widest text-accent hover:text-white" href="contact.html">Request it <i class="fa-solid fa-arrow-right ml-1"></i></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="py-24 bg-white" id="cta">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+<h2 class="text-4xl md:text-5xl font-black text-brand max-w-2xl leading-tight">Let's discuss your next project.</h2>
+<div class="flex flex-wrap gap-4">
+<a class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20 inline-flex items-center gap-3" href="contact.html">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
+<a class="border-2 border-brand text-brand px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand hover:text-white transition-all" href="services.html">Our Services</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const tiles = document.querySelectorAll('.tile');
+  const search = document.getElementById('search');
+  const noResults = document.getElementById('no-results');
+  let current = 'all';
+  const hasGsap = typeof gsap !== 'undefined';
+  function applyFilter() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    const entering = [];
+    const leaving = [];
+    tiles.forEach(t => {
+      const cat = t.dataset.cat;
+      const isText = cat === 'all';
+      const okCat = current === 'all' || cat === current;
+      const okQ = !q || (t.dataset.name || '').includes(q);
+      const show = isText ? (current === 'all' && !q) : (okCat && okQ);
+      if (show && !isText) shown++;
+      if (show) entering.push(t); else if (!t.classList.contains('is-hidden')) leaving.push(t);
+    });
+    const reveal = () => {
+      leaving.forEach(t => t.classList.add('is-hidden'));
+      entering.forEach(t => t.classList.remove('is-hidden'));
+      noResults.classList.toggle('hidden', shown > 0);
+      if (hasGsap) gsap.fromTo(entering, { opacity: 0, y: 28, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'power3.out', stagger: .07, clearProps: 'transform,opacity' });
+    };
+    if (hasGsap && leaving.length) gsap.to(leaving, { opacity: 0, y: -12, duration: .22, ease: 'power1.in', onComplete: reveal });
+    else reveal();
+  }
+
+  // Hover previews: plays a clip when data-video is set, otherwise a slow cinematic pan
+  document.querySelectorAll('a.tile').forEach(tile => {
+    tile.insertAdjacentHTML('beforeend', '<span class="pv-badge inline-flex items-center gap-2 bg-brand-dark/70 backdrop-blur text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"><i class="fa-solid fa-play text-accent text-[8px]"></i>Preview</span><span class="pv-progress"></span>');
+    let video = null;
+    tile.addEventListener('mouseenter', () => {
+      tile.classList.add('previewing');
+      if (tile.dataset.video) {
+        if (!video) {
+          video = document.createElement('video');
+          video.muted = true; video.loop = true; video.playsInline = true; video.src = tile.dataset.video;
+          tile.querySelector('img').after(video);
+        }
+        video.play().then(() => tile.classList.add('playing')).catch(() => {});
+      }
+    });
+    tile.addEventListener('mouseleave', () => {
+      tile.classList.remove('previewing', 'playing');
+      if (video) { video.pause(); video.currentTime = 0; }
+    });
+  });
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    current = c.dataset.filter;
+    applyFilter();
+  }));
+  search.addEventListener('input', applyFilter);
+</script>
+</body>
+</html>

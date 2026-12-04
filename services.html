@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Services | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-light { -webkit-text-stroke: 1.5px rgba(255,255,255,0.18); color: transparent; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee { animation: marquee 36s linear infinite; }
+  .svc-row .svc-body { max-height: 0; opacity: 0; transition: max-height .5s ease, opacity .4s ease, margin .4s ease; overflow: hidden; }
+  .svc-row.active .svc-body { max-height: 220px; opacity: 1; margin-top: 1rem; }
+  .svc-row.active .svc-num { color: #147844; }
+  .svc-row.active .svc-icon { background: #147844; color: #fff; transform: rotate(45deg); }
+  .svc-row.active { border-color: #174b83; }
+  .svc-img { transition: opacity .6s ease, transform 1.2s ease; }
+  .svc-img:not(.show) { opacity: 0; transform: scale(1.06); }
+
+  /* Mini case studies */
+  .case-group { display: none; }
+  .case-group.show { display: grid; animation: caseIn .5s cubic-bezier(.2,1,.3,1) both; }
+  @media (min-width: 640px) { #svc-cases .case-group { grid-template-columns: 1fr !important; gap: .5rem; } }
+  #svc-cases .case-group a img { width: 3.5rem; height: 3.5rem; }
+  @keyframes caseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Process steps entrance */
+  .step { position: relative; }
+  .step::before { content: ''; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: #147844; transform: scaleX(0); transform-origin: left; }
+  @keyframes stepRise { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+  @keyframes lineDraw { to { transform: scaleX(1); } }
+  .step.play { animation: stepRise .9s cubic-bezier(.2,1,.3,1) both; }
+  .step.play::before { animation: lineDraw .9s ease-out both; animation-delay: inherit; }
+  #step-2.play { animation-delay: .2s; }
+  #step-3.play { animation-delay: .4s; }
+  #step-4.play { animation-delay: .6s; }
+
+  /* ---------- High-contrast industrial dark mode ---------- */
+  body { transition: background-color .4s ease, color .4s ease; }
+  section, header, .bg-white, .bg-brand-light { transition: background-color .4s ease, border-color .4s ease; }
+  body.dark {
+    background-color: #112a52;
+    background-image: linear-gradient(rgba(20,120,68,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(20,120,68,.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  body.dark section.bg-white { background-color: transparent !important; }
+  body.dark section.bg-brand-light { background-color: rgba(4,18,31,.6) !important; }
+  body.dark .bg-white:not(section) { background-color: #174b83 !important; }
+  body.dark .bg-brand-light:not(section) { background-color: rgba(255,255,255,.07) !important; }
+  body.dark #header { background-color: rgba(6,24,41,.94) !important; border-color: rgba(20,120,68,.25) !important; }
+  body.dark .text-ink, body.dark .text-brand { color: #f5f8fb !important; }
+  body.dark .text-ink\/70, body.dark .text-ink\/60 { color: rgba(240,245,250,.82) !important; }
+  body.dark .text-ink\/40 { color: rgba(240,245,250,.62) !important; }
+  body.dark .text-brand\/30, body.dark .text-brand\/15 { color: rgba(240,245,250,.32) !important; }
+  body.dark .bg-brand\/15 { background-color: rgba(255,255,255,.18) !important; }
+  body.dark .border-gray-100, body.dark .border-gray-200 { border-color: rgba(255,255,255,.14) !important; }
+  body.dark .border-brand, body.dark .svc-row.active { border-color: #147844 !important; }
+  body.dark .border-brand\/20 { border-color: rgba(255,255,255,.3) !important; }
+  body.dark .text-outline-dark { -webkit-text-stroke-color: rgba(20,120,68,.4); }
+  body.dark #hero .text-brand { color: #174b83 !important; }
+  body.dark #hero a.bg-white { background-color: #fff !important; }
+  body.dark .uppercase.tracking-widest, body.dark [class*="tracking-[0.3em]"], body.dark [class*="tracking-[0.4em]"] { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  body.dark .svc-row h3, body.dark #model-compare td { letter-spacing: .005em; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a aria-current="page" class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative h-[680px] bg-brand-dark overflow-hidden" id="hero">
+<div class="absolute inset-y-0 right-0 w-full lg:w-[52%]">
+<img alt="Electrical switchboards" class="w-full h-full object-cover opacity-40 lg:opacity-90" src="assets/project-10.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/40 to-transparent hero-blueprint"></div>
+</div>
+<div class="absolute left-6 lg:left-16 -bottom-10 text-[6rem] lg:text-[9rem] font-black leading-none text-outline-light select-none">HVAC</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 h-full flex flex-col justify-center">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Our Services</span>
+<h1 class="text-5xl md:text-7xl font-black text-white leading-[1.05] max-w-2xl">From blueprint<br/>to <span class="text-accent italic">handover</span>.</h1>
+<p class="text-lg text-white/60 max-w-lg mt-8 leading-relaxed">HVAC, environmental control, A&amp;A and building services, from design and installation to maintenance.</p>
+<div class="flex flex-wrap gap-4 mt-10">
+<a class="group relative px-8 py-4 bg-white text-brand font-bold overflow-hidden rounded-sm" href="#service-index">
+<span class="relative z-10 transition-colors group-hover:text-white">Explore Services</span>
+<span class="absolute inset-0 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+</a>
+<a class="px-8 py-4 border-2 border-white/30 text-white font-bold hover:bg-white/10 transition-colors rounded-sm" href="contact.html">Request a Quote</a>
+</div>
+</div>
+<div class="hidden lg:block absolute right-16 bottom-16 z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-7 rounded-sm" id="hero-stat">
+<div class="flex items-center gap-5">
+<div class="text-5xl font-black text-accent">6</div>
+<div class="text-[10px] font-bold text-white/60 tracking-[0.25em] uppercase leading-relaxed">Engineering<br/>Disciplines</div>
+</div>
+</div>
+</section>
+<!-- Intro -->
+<section class="py-28 bg-white" id="intro">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+<div class="lg:col-span-5 relative">
+<div class="rounded-sm overflow-hidden shadow-2xl lg:-rotate-2 hover:rotate-0 transition-transform duration-700">
+<img alt="Building services equipment and ductwork" class="w-full aspect-[4/5] object-cover" src="assets/project-02-photo-2.webp"/>
+</div>
+<div class="absolute -bottom-10 -right-6 lg:-right-12 bg-accent text-white p-8 rounded-sm shadow-2xl">
+<div class="text-5xl font-black leading-none">3</div>
+<div class="text-[10px] font-bold uppercase tracking-[0.25em] mt-2 text-white/80">Technical Staff<br/>ISO management systems</div>
+</div>
+</div>
+<div class="lg:col-span-6 lg:col-start-7">
+<span class="text-accent font-black text-xs uppercase tracking-widest">The Right Service Mix</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Engineering for Hong Kong buildings and infrastructure.</h2>
+<p class="text-ink/70 text-lg mt-8 leading-relaxed">We deliver HVAC, environmental control, maintenance and A&amp;A services for commercial buildings and infrastructure in Hong Kong.</p>
+<p class="text-ink/60 mt-5 leading-relaxed">Our services cover design, supply, installation and maintenance, with a scope agreed for each project.</p>
+</div>
+</div>
+</section>
+<!-- Contract Models: stacked bands -->
+<section class="py-24 bg-brand-light overflow-hidden" id="contract-models">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">How We Engage</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">Flexible contract models.</h2>
+</div>
+<p class="text-ink/60 max-w-sm">We adapt to how you want to procure — from full turnkey responsibility to collaborative management.</p>
+</div>
+<div class="space-y-4">
+<a class="group flex flex-col md:flex-row md:items-center gap-6 bg-brand text-white rounded-sm p-8 md:p-10 w-full hover:shadow-2xl transition-shadow" href="#" id="model-mep">
+<span class="text-6xl font-black text-white/15 md:w-28 shrink-0">A</span>
+<div class="flex-1">
+<h3 class="text-2xl md:text-3xl font-black">MEP Main Contracting</h3>
+<p class="text-white/60 mt-2 max-w-xl">Single-point responsibility for the full building services package — programme, cost and quality under one contract.</p>
+</div>
+<span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all"><i class="fa-solid fa-arrow-right"></i></span>
+</a>
+<a class="group flex flex-col md:flex-row md:items-center gap-6 bg-brand-dark text-white rounded-sm p-8 md:p-10 w-full lg:w-[86%] lg:ml-auto hover:shadow-2xl transition-shadow" href="#" id="model-cm">
+<span class="text-6xl font-black text-white/15 md:w-28 shrink-0">B</span>
+<div class="flex-1">
+<h3 class="text-2xl md:text-3xl font-black">Construction Management</h3>
+<p class="text-white/60 mt-2 max-w-xl">We coordinate trades, sequencing and site safety on your behalf, giving you transparency on every package.</p>
+</div>
+<span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all"><i class="fa-solid fa-arrow-right"></i></span>
+</a>
+<a class="group flex flex-col md:flex-row md:items-center gap-6 bg-accent text-white rounded-sm p-8 md:p-10 w-full lg:w-[72%] lg:ml-auto hover:shadow-2xl transition-shadow" href="leadership.html" id="model-db">
+<span class="text-6xl font-black text-white/25 md:w-28 shrink-0">C</span>
+<div class="flex-1">
+<h3 class="text-2xl md:text-3xl font-black">Design &amp; Build</h3>
+<p class="text-white/80 mt-2 max-w-xl">Engineering design, BIM coordination and installation delivered by one integrated team.</p>
+</div>
+<span class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white group-hover:text-accent transition-all"><i class="fa-solid fa-arrow-right"></i></span>
+</a>
+</div>
+<!-- Comparison: MEP Main Contracting vs Construction Management -->
+<div class="mt-24" id="model-compare">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Side by Side</span>
+<h3 class="text-3xl md:text-4xl font-black text-brand mt-3 leading-tight">Main Contracting <span class="text-ink/40 font-light">vs.</span> Construction Management</h3>
+</div>
+<p class="text-sm text-ink/60 max-w-xs">Not sure which fits your project? Our estimators can advise at tender stage.</p>
+</div>
+<div class="overflow-x-auto bg-white rounded-sm shadow-xl">
+<table class="w-full min-w-[760px] text-left">
+<thead>
+<tr>
+<th class="p-6 w-[26%] align-bottom text-[10px] uppercase tracking-[0.3em] text-ink/40 font-bold border-b-2 border-brand">Criteria</th>
+<th class="p-6 bg-brand text-white align-bottom">
+<span class="text-[10px] uppercase tracking-[0.3em] text-accent font-bold">Model A</span>
+<div class="text-xl font-black mt-1">MEP Main Contracting</div>
+</th>
+<th class="p-6 bg-brand-dark text-white align-bottom">
+<span class="text-[10px] uppercase tracking-[0.3em] text-accent font-bold">Model B</span>
+<div class="text-xl font-black mt-1">Construction Management</div>
+</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-gray-100">
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-file-signature text-accent mr-3 w-4"></i>Contract structure</td>
+<td class="p-6 text-ink/70">One contract with Loyal Well covering the full MEP package.</td>
+<td class="p-6 text-ink/70">Separate trade contracts held by the client — we manage and coordinate them.</td>
+</tr>
+<tr class="border-b border-gray-100">
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-sack-dollar text-accent mr-3 w-4"></i>Cost certainty</td>
+<td class="p-6 text-ink/70">
+<div class="flex gap-1 mb-2"><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span></div>
+                Lump sum agreed upfront.
+              </td>
+<td class="p-6 text-ink/70">
+<div class="flex gap-1 mb-2"><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-brand/15"></span><span class="w-7 h-1.5 bg-brand/15"></span></div>
+                Cost builds package by package on an open-book basis.
+              </td>
+</tr>
+<tr class="border-b border-gray-100">
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-gauge-high text-accent mr-3 w-4"></i>Programme speed</td>
+<td class="p-6 text-ink/70">
+<div class="flex gap-1 mb-2"><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-brand/15"></span></div>
+                Works start once the scope is fully defined.
+              </td>
+<td class="p-6 text-ink/70">
+<div class="flex gap-1 mb-2"><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span><span class="w-7 h-1.5 bg-accent"></span></div>
+                Fast-track — each trade starts as soon as its package is ready.
+              </td>
+</tr>
+<tr class="border-b border-gray-100">
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-shield-halved text-accent mr-3 w-4"></i>Risk to client</td>
+<td class="p-6 text-ink/70"><span class="inline-block px-2.5 py-1 bg-brand-light text-brand text-[11px] font-bold rounded-sm mb-2">Low</span><br/>We carry delivery and interface risk between trades.</td>
+<td class="p-6 text-ink/70"><span class="inline-block px-2.5 py-1 bg-brand-light text-brand text-[11px] font-bold rounded-sm mb-2">Shared</span><br/>Client holds trade contracts; we manage risk on their behalf.</td>
+</tr>
+<tr class="border-b border-gray-100">
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-sliders text-accent mr-3 w-4"></i>Client control</td>
+<td class="p-6 text-ink/70">Moderate — agreed specification, single point of contact.</td>
+<td class="p-6 text-ink/70">High — direct say in every trade selection and package.</td>
+</tr>
+<tr>
+<td class="p-6 font-bold text-brand"><i class="fa-solid fa-bullseye text-accent mr-3 w-4"></i>Best suited for</td>
+<td class="p-6 text-ink/70">Defined scopes and fixed budgets — plant replacements, office fit-outs.</td>
+<td class="p-6 text-ink/70">Complex, phased or live works — operating airport terminals, MTR stations.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Index: sticky image + expandable list -->
+<section class="py-28 bg-white" id="service-index">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex items-end justify-between gap-6 mb-16">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Core Disciplines</span>
+<h2 class="text-4xl md:text-6xl font-black text-brand mt-4">What we engineer.</h2>
+</div>
+<span class="hidden md:block text-[6rem] font-black leading-none text-outline-dark select-none">06</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Sticky visual -->
+<div class="lg:col-span-5 lg:sticky lg:top-28">
+<div class="relative h-[340px] lg:h-[400px] rounded-sm overflow-hidden bg-brand shadow-2xl" id="svc-visual">
+<img alt="Air handling equipment" class="svc-img show absolute inset-0 w-full h-full object-cover" data-svc="0" src="assets/project-12.webp"/>
+<img alt="Overhead ductwork and building services" class="svc-img absolute inset-0 w-full h-full object-cover" data-svc="1" src="assets/project-11.webp"/>
+<img alt="Durasteel assembly" class="svc-img absolute inset-0 w-full h-full object-cover" data-svc="2" src="assets/project-07.webp"/>
+<img alt="Electrical switchboards" class="svc-img absolute inset-0 w-full h-full object-cover" data-svc="3" src="assets/project-10.webp"/>
+<img alt="Illustration of a twin-head emergency luminaire" class="svc-img absolute inset-0 w-full h-full object-cover" data-svc="4" src="assets/project-06.webp"/>
+<img alt="Building services equipment and ductwork" class="svc-img absolute inset-0 w-full h-full object-cover" data-svc="5" src="assets/project-02-photo-2.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between">
+<div>
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent" id="svc-visual-tag">Core Competency</div>
+<div class="text-2xl font-black text-white mt-2" id="svc-visual-title">HVAC Engineering</div>
+</div>
+<div class="text-6xl font-black text-white/20 leading-none" id="svc-visual-num">01</div>
+</div>
+</div>
+<!-- Mini case studies (swap with active service) -->
+<div class="mt-5" id="svc-cases">
+<div class="flex items-center justify-between mb-3">
+<span class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent"><i class="fa-solid fa-folder-open mr-2"></i>Related Projects</span>
+<a class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/40 hover:text-accent transition-colors" href="projects.html">All Projects <i class="fa-solid fa-arrow-right ml-1"></i></a>
+</div>
+<div class="case-group show grid-cols-1 sm:grid-cols-2 gap-3" data-cases="0">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-12.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-12.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">HVAC</p><p class="text-sm font-bold text-brand truncate">AHU and PAU Replacement in Railway Stations</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-11.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-11.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">E&amp;M</p><p class="text-sm font-bold text-brand truncate">Hospital Superstructure and Refurbishment E&amp;M Works</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+<div class="case-group grid-cols-1 sm:grid-cols-2 gap-3" data-cases="1">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-12.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-12.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">HVAC</p><p class="text-sm font-bold text-brand truncate">AHU and PAU Replacement in Railway Stations</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-11.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-11.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">E&amp;M</p><p class="text-sm font-bold text-brand truncate">Hospital Superstructure and Refurbishment E&amp;M Works</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+<div class="case-group grid-cols-1 sm:grid-cols-2 gap-3" data-cases="2">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-01.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-01.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">Maintenance / A&amp;A</p><p class="text-sm font-bold text-brand truncate">Banking Facilities Maintenance and A&amp;A Works</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-07.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-07.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">E&amp;M / Structural</p><p class="text-sm font-bold text-brand truncate">Durasteel and E&amp;M Works for a Tunnel Builders' Lift</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+<div class="case-group grid-cols-1 sm:grid-cols-2 gap-3" data-cases="3">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-02.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-02.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">Electrical</p><p class="text-sm font-bold text-brand truncate">UPS Replacement for Data Centres</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-10.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-10.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">Electrical</p><p class="text-sm font-bold text-brand truncate">Main Switchboard Replacement in Bank Branches</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+<div class="case-group grid-cols-1 sm:grid-cols-2 gap-3" data-cases="4">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-06.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-06.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">Electrical</p><p class="text-sm font-bold text-brand truncate">Emergency Lighting for Commercial Buildings</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-11.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-11.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">E&amp;M</p><p class="text-sm font-bold text-brand truncate">Hospital Superstructure and Refurbishment E&amp;M Works</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+<div class="case-group grid-cols-1 sm:grid-cols-2 gap-3" data-cases="5">
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-11.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-11.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">E&amp;M</p><p class="text-sm font-bold text-brand truncate">Hospital Superstructure and Refurbishment E&amp;M Works</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+<a class="group flex gap-3 bg-brand-light rounded-sm p-3 hover:shadow-lg transition-shadow" href="project-12.html"><img alt="" class="w-16 h-16 rounded-sm object-cover shrink-0" src="assets/project-12.webp"/><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-accent">HVAC</p><p class="text-sm font-bold text-brand truncate">AHU and PAU Replacement in Railway Stations</p><p class="text-xs text-ink/60 mt-0.5 leading-snug">Loyal Well project portfolio</p></div></a>
+</div>
+</div>
+</div>
+<!-- List -->
+<div class="lg:col-span-7 border-t-2 border-brand" id="svc-list">
+<div class="svc-row active border-b border-gray-200 py-7 cursor-pointer" data-idx="0" data-tag="Core Competency" data-title="HVAC Engineering">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">01</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">HVAC Engineering</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">Design, installation, maintenance and repair of air-conditioning and ventilation systems for commercial towers, airports and transport infrastructure.</p>
+<div class="flex flex-wrap gap-2 mt-4"><span class="px-3 py-1.5 bg-brand-light text-xs font-bold text-brand rounded-sm">Chillers</span><span class="px-3 py-1.5 bg-brand-light text-xs font-bold text-brand rounded-sm">AHUs</span><span class="px-3 py-1.5 bg-brand-light text-xs font-bold text-brand rounded-sm">Ductwork</span></div>
+</div>
+</div>
+<div class="svc-row border-b border-gray-200 py-7 cursor-pointer" data-idx="1" data-tag="Indoor Quality" data-title="Environmental Control Systems">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">02</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">Environmental Control Systems</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">Engineering and installation of systems that keep indoor air quality, temperature and humidity at optimal levels.</p>
+</div>
+</div>
+<div class="svc-row border-b border-gray-200 py-7 cursor-pointer" data-idx="2" data-tag="Building Works" data-title="Alteration &amp; Addition Works">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">03</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">Alteration &amp; Addition (A&amp;A)</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">Renovation, structural alterations, metal framing and finishing, with scope and statutory requirements agreed for each project.</p>
+</div>
+</div>
+<div class="svc-row border-b border-gray-200 py-7 cursor-pointer" data-idx="3" data-tag="Registered Contractor" data-title="Electrical Installation">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">04</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">Electrical Installation</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">As a registered electrical contractor, we install and replace wiring, distribution equipment and lighting systems.</p>
+</div>
+</div>
+<div class="svc-row border-b border-gray-200 py-7 cursor-pointer" data-idx="4" data-tag="Life Safety" data-title="Fire Services Installation">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">05</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">Fire Services Installation</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">Upgrades, repairs and modifications to fire services systems, planned around applicable building requirements.</p>
+</div>
+</div>
+<div class="svc-row border-b border-gray-200 py-7 cursor-pointer" data-idx="5" data-tag="Water Systems" data-title="Plumbing &amp; Drainage">
+<div class="flex items-center gap-6">
+<span class="svc-num text-sm font-black text-brand/30 w-8 transition-colors">06</span>
+<h3 class="flex-1 text-2xl md:text-3xl font-black text-brand">Plumbing &amp; Drainage</h3>
+<span class="svc-icon w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-all"><i class="fa-solid fa-plus"></i></span>
+</div>
+<div class="svc-body pl-14">
+<p class="text-ink/60 leading-relaxed max-w-xl">Installation, replacement and repair of condenser water, chilled water piping and water tanks for reliable supply and cooling.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process: staircase -->
+<section class="py-28 bg-brand text-white overflow-hidden" id="process">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="max-w-xl mb-16">
+<span class="text-accent font-black text-xs uppercase tracking-widest">How We Work</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">Four steps, one accountable team.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+<div class="step border-t-2 border-white/20 pt-6" id="step-1">
+<div class="text-6xl font-black text-white/10">01</div>
+<h3 class="text-xl font-bold mt-4">Consultation</h3>
+<p class="text-white/60 text-sm mt-3 leading-relaxed">We study your requirements and site conditions, then propose an initial engineering approach.</p>
+</div>
+<div class="step border-t-2 border-white/20 pt-6 md:mt-16" id="step-2">
+<div class="text-6xl font-black text-white/10">02</div>
+<h3 class="text-xl font-bold mt-4">Design &amp; Pricing</h3>
+<p class="text-white/60 text-sm mt-3 leading-relaxed">Our design team prepares drawings and BIM models with a transparent, itemised quotation.</p>
+</div>
+<div class="step border-t-2 border-white/20 pt-6 md:mt-32" id="step-3">
+<div class="text-6xl font-black text-white/10">03</div>
+<h3 class="text-xl font-bold mt-4">Construction</h3>
+<p class="text-white/60 text-sm mt-3 leading-relaxed">We coordinate site works and monitor quality, programme and safety throughout construction.</p>
+</div>
+<div class="step border-t-2 border-accent pt-6 md:mt-48 bg-white/5 p-6 rounded-sm" id="step-4">
+<div class="text-6xl font-black text-accent">04</div>
+<h3 class="text-xl font-bold mt-4">Handover &amp; Care</h3>
+<p class="text-white/60 text-sm mt-3 leading-relaxed">Testing, commissioning support and ongoing maintenance to keep systems running for years.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="py-24 bg-brand-light" id="cta">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+<h2 class="text-4xl md:text-5xl font-black text-brand max-w-2xl leading-tight">Have a project in mind? Let's scope it together.</h2>
+<div class="flex flex-wrap gap-4">
+<a class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20 inline-flex items-center gap-3" href="contact.html">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+<a class="border-2 border-brand text-brand px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand hover:text-white transition-all" href="projects.html">View Projects</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  // Service index: hover/click swaps the sticky image and expands the row
+  const rows = document.querySelectorAll('.svc-row');
+  const imgs = document.querySelectorAll('.svc-img');
+  const vTag = document.getElementById('svc-visual-tag');
+  const vTitle = document.getElementById('svc-visual-title');
+  const vNum = document.getElementById('svc-visual-num');
+  function activate(row) {
+    rows.forEach(r => r.classList.remove('active'));
+    row.classList.add('active');
+    const idx = row.dataset.idx;
+    imgs.forEach(img => img.classList.toggle('show', img.dataset.svc === idx));
+    vTag.textContent = row.dataset.tag;
+    vTitle.innerHTML = row.dataset.title;
+    vNum.textContent = String(+idx + 1).padStart(2, '0');
+    document.querySelectorAll('.case-group').forEach(g => g.classList.toggle('show', g.dataset.cases === idx));
+  }
+  rows.forEach(row => {
+    row.addEventListener('mouseenter', () => activate(row));
+    row.addEventListener('click', () => activate(row));
+  });
+
+  // Process steps: staggered rise + gold line draw as the section scrolls in
+  const steps = document.querySelectorAll('.step');
+  const processSection = document.getElementById('process');
+  const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        steps.forEach(s => s.classList.add('play'));
+        stepObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  // Steps stay visible by default; the animation only plays when the section enters from below
+  if (processSection.getBoundingClientRect().top > window.innerHeight) stepObserver.observe(processSection);
+
+</script>
+</body>
+</html>

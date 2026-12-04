@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  html, body { overflow-x: clip; }
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-light { -webkit-text-stroke: 1.5px rgba(255,255,255,0.16); color: transparent; }
+  .channel { transition: transform .3s ease, box-shadow .3s ease; }
+  .channel:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -20px rgba(17,42,82,.45); }
+  .type input:checked + span { background: #174b83; color: #fff; border-color: #174b83; }
+  .type input:checked + span i { color: #147844; }
+  .type input:focus-visible + span { outline: 3px solid #147844; outline-offset: 2px; }
+  .field input, .field textarea { width: 100%; background: #f2f7f6; border: 1px solid rgba(15,53,87,.12); border-radius: 2px; padding: .85rem 1rem; font-size: .875rem; color: #174b83; transition: border-color .2s, background .2s; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: #147844; background: #fff; }
+  .field.invalid input, .field.invalid textarea { border-color: #c0392b; }
+  .field .err { display: none; color: #c0392b; font-size: .75rem; margin-top: .4rem; }
+  .field.invalid .err { display: block; }
+  .office-btn[aria-selected="true"] { background: #174b83; color: #fff; border-color: #174b83; }
+  .office-btn[aria-selected="true"] .o-sub { color: rgba(255,255,255,.6); }
+  .office-btn[aria-selected="true"] .o-num { color: #147844; }
+  .pin { transition: transform .3s ease, background .3s ease; }
+  .pin.active { transform: scale(1.25); background: #147844; }
+  .pin.active::after { content: ''; position: absolute; inset: -8px; border-radius: 9999px; border: 2px solid rgba(20,120,68,.6); animation: ping 1.8s ease-out infinite; }
+  @keyframes ping { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+  .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .faq-panel > div { overflow: hidden; }
+  .faq.open .faq-panel { grid-template-rows: 1fr; }
+  .faq.open .faq-icon { transform: rotate(45deg); background: #147844; color: #fff; border-color: #147844; }
+  .faq-icon { transition: all .3s ease; }
+  #office-detail { animation: fade .4s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  a:focus-visible, button:focus-visible { outline: 3px solid #147844; outline-offset: 3px; }
+
+  /* Parallax (uses the independent `translate` property so hover transforms still work) */
+  [data-px] { translate: 0 var(--ty, 0px); will-change: translate; }
+  .px-img { scale: 1.15; }
+
+  /* Office thumbnails */
+  .o-thumb { width: 0; opacity: 0; transition: width .35s cubic-bezier(.2,1,.3,1), opacity .25s ease, margin .35s ease; }
+  .office-btn:hover .o-thumb, .office-btn:focus-visible .o-thumb, .office-btn[aria-selected="true"] .o-thumb { width: 84px; opacity: 1; margin-right: .25rem; }
+  .office-btn:hover .o-thumb img { transform: scale(1.08); }
+  .o-thumb img { transition: transform .6s ease; }
+
+  /* Progress rail */
+  .step-dot { transition: background .3s, border-color .3s, color .3s; }
+  .step.done .step-dot { background: #147844; border-color: #147844; color: #fff; }
+  .step.current .step-dot { border-color: #147844; color: #147844; }
+  .step.done .step-label, .step.current .step-label { color: #fff; }
+  .step:hover .step-label { color: #147844; }
+  .step .step-ico-done { display: none; }
+  .step.done .step-ico-done { display: inline; }
+  .step.done .step-num { display: none; }
+  #prog-bar { transition: width .5s cubic-bezier(.2,1,.3,1); }
+
+  /* Submit states */
+  .spinner { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); border-top-color: #147844; border-radius: 9999px; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes load { from { width: 0; } to { width: 100%; } }
+  .loading-bar { animation: load 1.4s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes popIn { 0% { opacity: 0; transform: translateY(16px) scale(.96); } 100% { opacity: 1; transform: none; } }
+  .pop-in { animation: popIn .5s cubic-bezier(.2,1,.3,1) both; }
+  .chk-circle { stroke-dasharray: 166; stroke-dashoffset: 166; animation: draw .6s cubic-bezier(.65,0,.45,1) .15s forwards; }
+  .chk-path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: draw .35s cubic-bezier(.65,0,.45,1) .7s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .chk-wrap { animation: chkScale .4s ease-in-out 1s both; }
+  @keyframes chkScale { 50% { transform: scale(1.12); } }
+  .burst i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: #147844; opacity: 0; animation: burst .8s ease-out 1s forwards; }
+  @keyframes burst { 0% { opacity: 1; transform: translate(-50%,-50%) rotate(var(--a)) translateY(0); } 100% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--a)) translateY(-38px); } }
+  .s-line { opacity: 0; animation: popIn .45s ease forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin.active::after, .spinner { animation: none; }
+    .chk-circle, .chk-path { animation: none; stroke-dashoffset: 0; }
+    .chk-wrap, .burst i, .pop-in, .s-line, .loading-bar { animation: none; opacity: 1; }
+    .burst { display: none; }
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink pb-20 lg:pb-0 selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a aria-current="page" class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative bg-brand-dark overflow-hidden" id="hero">
+<img alt="" class="px-img absolute inset-0 w-full h-full object-cover opacity-25" data-max="80" data-px="0.25" src="assets/office-3.webp"/>
+<div class="absolute inset-0 bg-brand-dark/75"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(17,42,82,0)_0%,rgba(17,42,82,0.85)_75%)]"></div>
+<div aria-hidden="true" class="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 text-[9rem] md:text-[14rem] lg:text-[18rem] font-black leading-none text-outline-light select-none whitespace-nowrap pointer-events-none" data-max="50" data-px="0.12">HELLO</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 flex flex-col items-center justify-center text-center py-20 lg:py-0 lg:h-[680px]">
+<nav aria-label="Breadcrumb" class="mb-8 text-xs font-semibold text-white/50"><ol class="flex items-center justify-center gap-2"><li><a class="hover:text-white transition-colors" href="index.html">Home</a></li><li aria-hidden="true"><i class="fa-solid fa-chevron-right text-[9px]"></i></li><li aria-current="page" class="text-white">Contact Us</li></ol></nav>
+<span class="flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6"><span class="w-10 h-px bg-accent"></span>Contact Us<span class="w-10 h-px bg-accent"></span></span>
+<h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-black text-white leading-[1.02] max-w-4xl">Let's talk about your <span class="text-accent italic">next</span> project.</h1>
+<p class="text-lg text-white/70 max-w-2xl mt-7 leading-relaxed">Talk to us about HVAC maintenance, A&amp;A works, or Smart Site IoT. Tell us what you need and where the work will take place.</p>
+<div class="flex flex-wrap justify-center gap-3 mt-7">
+<span class="inline-flex items-center gap-2 px-3 py-2 bg-white/10 border border-white/15 rounded-sm text-xs font-bold text-white"><i class="fa-regular fa-clock text-accent"></i>Project enquiries</span>
+<span class="inline-flex items-center gap-2 px-3 py-2 bg-white/10 border border-white/15 rounded-sm text-xs font-bold text-white"><i class="fa-solid fa-language text-accent"></i>English · 粵語 · 普通話</span>
+</div>
+<!-- Contact channels: one horizontal bar -->
+<div class="w-full max-w-5xl mt-12 bg-white rounded-sm shadow-2xl shadow-black/30 grid grid-cols-1 divide-y md:divide-y-0 md:divide-x divide-gray-200 overflow-hidden text-left md:grid-cols-3" data-max="24" data-px="-0.05" id="contact-bar">
+<a class="group flex items-center gap-4 px-6 py-5 hover:bg-brand-light transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=FLAT%208%2C%2016/F%2C%20BLOCK%20A%2CVERISTRONG%20INDUSTRIAL%20CENTRE%2C34-36%20AU%20PUI%20WAN%20STREET%2C%20FO%20TAN%2C%20N.T%2C%20Hong%20Kong" id="ch-call">
+<span class="w-11 h-11 rounded-sm bg-brand text-accent flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+<span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">Fo Tan Office</span><span class="block text-base font-black text-brand mt-0.5">Get directions</span></span>
+</a>
+<a class="group flex items-center gap-4 px-6 py-5 hover:bg-brand-light transition-colors" href="mailto:info@loyalwell.com.hk" id="ch-email">
+<span class="w-11 h-11 rounded-sm bg-brand text-accent flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></span>
+<span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">Email</span><span class="block text-base font-black text-brand mt-0.5 truncate">info@loyalwell.com.hk</span></span>
+</a>
+
+<a class="group flex items-center justify-between gap-3 px-6 py-5 bg-accent text-white hover:bg-brand-dark transition-colors" href="#enquiry" id="ch-form">
+<span><span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-white/80">Online</span><span class="block text-base font-black mt-0.5">Enquiry form</span></span>
+<i class="fa-solid fa-arrow-down group-hover:translate-y-0.5 transition-transform"></i>
+</a>
+</div>
+</div>
+</section>
+<!-- Urgent breakdown strip -->
+<section class="bg-accent text-white" id="urgent">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="w-11 h-11 rounded-sm bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></span>
+<div>
+<p class="font-black">Planning a site visit?</p>
+<p class="text-sm text-white/85">Office meetings and site visits are available by appointment.</p>
+</div>
+</div>
+
+<a class="bg-brand-dark text-white px-6 py-3 rounded-sm font-bold" href="mailto:info@loyalwell.com.hk">Email us</a></div>
+</section>
+<!-- Enquiry -->
+<section class="py-28 bg-white" id="enquiry">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-7">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Send an Enquiry</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Tell us what you need.</h2>
+<p class="text-ink/70 mt-4 max-w-xl leading-relaxed">Complete the form to prepare a draft in your email app. Your enquiry is sent only when you send that email.</p>
+<form class="mt-10 space-y-8" id="contact-form" novalidate="">
+<fieldset class="scroll-mt-32" id="sec-type">
+<legend class="text-sm font-bold text-brand mb-3">What's your enquiry about?</legend>
+<div class="flex flex-wrap gap-2">
+<label class="type"><input checked="" class="sr-only" name="type" type="radio" value="MEP Engineering"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-bolt text-accent"></i>MEP Engineering</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="HVAC"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-fan text-accent"></i>HVAC Systems</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="A&amp;A Works"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-trowel-bricks text-accent"></i>A&amp;A Works</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="Maintenance"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-screwdriver-wrench text-accent"></i>Maintenance</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="Smart Site"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-microchip text-accent"></i>Smart Site</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="Sustainability"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-leaf text-accent"></i>Sustainability</span></label>
+<label class="type"><input class="sr-only" name="type" type="radio" value="Other"/><span class="flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors hover:border-accent"><i class="fa-solid fa-ellipsis text-accent"></i>Other</span></label>
+</div>
+</fieldset>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-32" id="sec-details">
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="c-name">Full name <span class="text-accent">*</span></label><input autocomplete="name" id="c-name" placeholder="e.g. Kelvin Chan" required="" type="text"/><p class="err">Please enter your name.</p></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="c-company">Company <span class="text-ink/40 font-normal">(optional)</span></label><input autocomplete="organization" id="c-company" placeholder="Company name" type="text"/></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="c-email">Email <span class="text-accent">*</span></label><input autocomplete="email" id="c-email" placeholder="you@company.com" required="" type="email"/><p class="err">Please enter a valid email address.</p></div>
+<div class="field"><label class="block text-sm font-bold text-brand mb-2" for="c-phone">Phone <span class="text-ink/40 font-normal">(optional)</span></label><input autocomplete="tel" id="c-phone" placeholder="+852 ____ ____" type="tel"/></div>
+<fieldset class="md:col-span-2">
+<legend class="block text-sm font-bold text-brand mb-2">How should we reply?</legend>
+<div class="inline-flex flex-wrap bg-brand-light rounded-sm p-1 gap-1">
+<label class="type"><input checked="" class="sr-only" name="reply" type="radio" value="Email"/><span class="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-bold text-brand cursor-pointer transition-colors"><i class="fa-solid fa-envelope text-accent"></i>Email</span></label>
+
+
+</div>
+</fieldset>
+</div>
+<div class="field scroll-mt-32" id="sec-msg">
+<div class="flex items-baseline justify-between mb-2"><label class="text-sm font-bold text-brand" for="c-msg">Message <span class="text-accent">*</span></label><span class="text-xs text-ink/50 tabular-nums" id="c-count">0 / 800</span></div>
+<textarea class="resize-none" id="c-msg" maxlength="800" placeholder="Tell us about the site, scope and timeline…" required="" rows="6"></textarea>
+<p class="err">Please add a short message.</p>
+</div>
+<div>
+<span class="block text-sm font-bold text-brand mb-2">Drawings or photos <span class="text-ink/40 font-normal">(optional)</span></span>
+<label class="flex items-center gap-4 border-2 border-dashed border-brand/20 rounded-sm px-5 py-4 cursor-pointer hover:border-accent hover:bg-brand-light transition-colors" id="c-drop">
+<span class="w-11 h-11 rounded-sm bg-brand-light text-brand flex items-center justify-center shrink-0"><i class="fa-solid fa-paperclip"></i></span>
+<span class="min-w-0"><span class="block text-sm font-bold text-brand truncate" id="c-file-name">Add attachments in your email app</span><span class="block text-xs text-ink/50">For example, drawings or site photos</span></span>
+<input accept=".pdf,.jpg,.jpeg,.png,.dwg" class="sr-only" disabled="" id="c-file" multiple="" type="file"/>
+</label>
+</div>
+<label class="flex items-start gap-3 text-sm text-ink/70 cursor-pointer"><input class="w-5 h-5 mt-0.5 accent-[#147844]" type="checkbox"/>Please contact me to discuss this enquiry.</label>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-gray-200">
+<p class="text-xs text-ink/50 pt-4"><span class="text-accent">*</span> Required · Review your draft before sending.</p>
+<button class="mt-4 min-w-[200px] bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark disabled:opacity-90 disabled:cursor-wait transition-colors inline-flex items-center justify-center gap-3" id="c-submit" type="submit"><span id="c-btn-label">Open enquiry email</span><i class="fa-solid fa-paper-plane text-accent" id="c-btn-icon"></i></button>
+</div>
+<!-- Step 1: sending -->
+<div aria-live="polite" class="hidden bg-brand-light rounded-sm p-6" id="c-loading" role="status">
+<div class="flex items-center justify-between text-sm font-bold text-brand"><span class="flex items-center gap-3"><span class="spinner" style="border-color:rgba(15,53,87,.15);border-top-color:#147844"></span>Preparing your draft...</span><span class="text-xs text-ink/50">Email draft</span></div>
+<div class="h-1.5 bg-white rounded-sm mt-4 overflow-hidden"><div class="loading-bar h-full bg-accent rounded-sm"></div></div>
+</div>
+<!-- Step 2: success -->
+<div aria-live="polite" class="hidden bg-brand-dark text-white rounded-sm p-7 md:p-8 relative overflow-hidden" id="c-success" role="status">
+<div aria-hidden="true" class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-accent/10"></div>
+<div class="relative flex flex-col sm:flex-row sm:items-center gap-6">
+<div class="relative w-20 h-20 shrink-0">
+<div aria-hidden="true" class="burst absolute inset-0"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></div>
+<svg aria-hidden="true" class="chk-wrap w-20 h-20" viewbox="0 0 52 52">
+<circle class="chk-circle" cx="26" cy="26" fill="none" r="25" stroke="#147844" stroke-width="2.5"></circle>
+<path class="chk-path" d="M15 27l7 7 15-16" fill="none" stroke="#147844" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+</svg>
+</div>
+<div>
+<p class="s-line text-2xl font-black" style="animation-delay:1.05s">Email draft prepared.</p>
+<p class="s-line text-white/75 mt-1" style="animation-delay:1.2s">Send the draft in your email app to complete your enquiry.</p>
+
+</div>
+</div>
+<button class="s-line relative mt-6 text-sm font-bold text-white/80 hover:text-accent inline-flex items-center gap-2 transition-colors" id="c-again" style="animation-delay:1.5s" type="button"><i class="fa-solid fa-rotate-left text-accent"></i>Send another enquiry</button>
+</div>
+</form>
+</div>
+<aside class="lg:col-span-4 lg:col-start-9 lg:sticky lg:top-28 lg:mt-24 space-y-4">
+<!-- Progress rail -->
+<nav aria-label="Form progress" class="bg-brand text-white rounded-sm p-6" id="progress">
+<div class="flex items-center justify-between">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">Your progress</p>
+<p class="text-xs font-bold tabular-nums"><span id="prog-done">1</span> / 4</p>
+</div>
+<div class="h-1 bg-white/15 rounded-sm mt-3 overflow-hidden"><div class="h-full bg-accent" id="prog-bar" style="width:25%"></div></div>
+<ol class="mt-5 space-y-1">
+<li><button class="step done w-full flex items-center gap-3 py-1.5 text-left" data-target="sec-type" type="button"><span class="step-dot w-7 h-7 rounded-full border-2 border-white/25 flex items-center justify-center text-[11px] font-black"><span class="step-num">1</span><i class="step-ico-done fa-solid fa-check"></i></span><span class="step-label text-sm font-bold text-white/60">Enquiry type</span></button></li>
+<li><button class="step current w-full flex items-center gap-3 py-1.5 text-left" data-target="sec-details" type="button"><span class="step-dot w-7 h-7 rounded-full border-2 border-white/25 flex items-center justify-center text-[11px] font-black"><span class="step-num">2</span><i class="step-ico-done fa-solid fa-check"></i></span><span class="step-label text-sm font-bold text-white/60">Your details</span></button></li>
+<li><button class="step w-full flex items-center gap-3 py-1.5 text-left" data-target="sec-msg" type="button"><span class="step-dot w-7 h-7 rounded-full border-2 border-white/25 flex items-center justify-center text-[11px] font-black"><span class="step-num">3</span><i class="step-ico-done fa-solid fa-check"></i></span><span class="step-label text-sm font-bold text-white/60">Message</span></button></li>
+<li><button class="step w-full flex items-center gap-3 py-1.5 text-left" data-target="c-submit" type="button"><span class="step-dot w-7 h-7 rounded-full border-2 border-white/25 flex items-center justify-center text-[11px] font-black"><span class="step-num">4</span><i class="step-ico-done fa-solid fa-check"></i></span><span class="step-label text-sm font-bold text-white/60">Send</span></button></li>
+</ol>
+</nav>
+<div class="bg-brand-light rounded-sm p-6 lg:-ml-8 relative">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Hong Kong Office</p>
+<p class="text-sm font-bold text-brand mt-2 leading-relaxed">FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</p>
+<a class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-accent transition-colors" href="#offices">All offices <i class="fa-solid fa-arrow-down text-accent"></i></a>
+</div>
+</aside>
+</div>
+</section>
+<!-- Offices -->
+<section class="py-28 bg-brand-light" id="offices">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Office Network</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Fo Tan, Hong Kong.</h2>
+</div>
+<p class="text-ink/60 max-w-sm">Our Hong Kong office serves as the main point of contact for project and service enquiries.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Map -->
+<div class="lg:col-span-7 relative h-[440px] lg:h-[520px] rounded-sm overflow-hidden shadow-xl">
+<img alt="Loyal Well office in Fo Tan" class="w-full h-full object-cover" src="assets/office-2.webp"/>
+<div class="absolute inset-0 bg-brand-dark/20"></div>
+
+
+
+<div aria-live="polite" class="absolute left-4 right-4 bottom-4 md:left-auto md:right-6 md:bottom-6 md:max-w-sm bg-white rounded-sm shadow-2xl p-6" id="office-detail">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent" id="od-tag">Head Office</p>
+<h3 class="text-2xl font-black text-brand mt-1" id="od-name">Hong Kong</h3>
+<p class="text-sm text-ink/70 mt-3 leading-relaxed" id="od-addr">FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</p>
+
+<a class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-accent transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=FLAT%208%2C%2016/F%2C%20BLOCK%20A%2CVERISTRONG%20INDUSTRIAL%20CENTRE%2C34-36%20AU%20PUI%20WAN%20STREET%2C%20FO%20TAN%2C%20N.T%2C%20Hong%20Kong" id="od-dir"><i class="fa-solid fa-diamond-turn-right text-accent"></i>Get directions</a>
+</div>
+</div>
+<!-- Office selector -->
+<div class="lg:col-span-5 flex flex-col gap-3 lg:mt-12">
+<div class="office-btn text-left flex items-center gap-5 bg-white border border-gray-200 rounded-sm px-6 py-6 transition-colors">
+<span class="o-num text-sm font-black text-brand/30">01</span>
+<span class="o-thumb h-16 rounded-sm overflow-hidden shrink-0 block"><img alt="Hong Kong office interior" class="w-[84px] h-16 object-cover max-w-none" src="assets/office-3.webp"/></span>
+<span class="flex-1"><span class="block text-xl font-black">Hong Kong</span><span class="o-sub block text-xs text-ink/50 mt-1">Head office · Fo Tan, N.T.</span></span>
+<i class="fa-solid fa-building text-xl text-accent"></i>
+</div>
+
+
+<div class="mt-3 bg-accent text-white rounded-sm p-6 flex items-center gap-4">
+<i class="fa-solid fa-calendar-check text-2xl text-white/80"></i>
+<p class="text-sm font-bold leading-snug">Site visits and office meetings by appointment — just mention it in your enquiry.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-28 bg-white" id="faq">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-4">
+<span class="text-accent font-black text-xs uppercase tracking-widest">FAQ</span>
+<h2 class="text-4xl font-black text-brand mt-4 leading-tight">Before you get in touch.</h2>
+<p class="text-ink/60 mt-4">Quick answers to the questions we hear most.</p>
+</div>
+<div class="lg:col-span-8 border-t-2 border-brand">
+<div class="faq open border-b border-gray-200">
+<button aria-expanded="true" class="w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-lg font-black text-brand">Do you take on small maintenance jobs?</span><span class="faq-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand"><i class="fa-solid fa-plus"></i></span></button>
+<div class="faq-panel"><div><p class="pb-6 text-ink/70 leading-relaxed max-w-2xl">Yes. Contact us to discuss HVAC repairs, planned maintenance or support across multiple sites.</p></div></div>
+</div>
+<div class="faq border-b border-gray-200">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-lg font-black text-brand">Which contract models do you offer?</span><span class="faq-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand"><i class="fa-solid fa-plus"></i></span></button>
+<div class="faq-panel"><div><p class="pb-6 text-ink/70 leading-relaxed max-w-2xl">MEP main contracting, construction management and design &amp; build.</p></div></div>
+</div>
+<div class="faq border-b border-gray-200">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-lg font-black text-brand">Can you work in live, operating buildings?</span><span class="faq-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand"><i class="fa-solid fa-plus"></i></span></button>
+<div class="faq-panel"><div><p class="pb-6 text-ink/70 leading-relaxed max-w-2xl">Tell us your site's access restrictions and operating hours so we can discuss phasing and scheduling.</p></div></div>
+</div>
+<div class="faq border-b border-gray-200">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-lg font-black text-brand">Where can I find your certifications for a tender?</span><span class="faq-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand"><i class="fa-solid fa-plus"></i></span></button>
+<div class="faq-panel"><div><p class="pb-6 text-ink/70 leading-relaxed max-w-2xl">You can download our ISO 9001, 14001 and 45001 certificates from the Certifications page. Use this form for tender-specific requests.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Mobile quick-contact bar -->
+<nav aria-label="Quick contact" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-brand-dark/95 backdrop-blur border-t border-white/10 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-2" id="quick-contact">
+
+
+<a class="flex-1 flex flex-col items-center gap-1 py-1 text-white text-[11px] font-bold" href="mailto:info@loyalwell.com.hk"><i class="fa-solid fa-envelope text-accent text-base"></i>Email</a>
+<a class="flex-[1.6] bg-accent text-white rounded-sm py-3 text-center text-sm font-bold" href="#enquiry">Enquiry Form</a>
+</nav>
+<script>
+  /* Attachments */
+  const fileInp = document.getElementById('c-file');
+  fileInp.addEventListener('change', () => {
+    const n = fileInp.files.length;
+    document.getElementById('c-file-name').textContent = n === 0 ? 'Attach files' : n === 1 ? fileInp.files[0].name : n + ' files attached';
+    document.getElementById('c-drop').classList.toggle('border-solid', n > 0);
+  });
+
+  /* Message counter */
+  const msg = document.getElementById('c-msg');
+  msg.addEventListener('input', () => { document.getElementById('c-count').textContent = msg.value.length + ' / 800'; });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const form = document.getElementById('contact-form');
+  const emailOk = v => /^\S+@\S+\.\S+$/.test(v);
+
+  /* Progress rail */
+  const steps = Array.from(document.querySelectorAll('.step'));
+  let sent = false;
+  function updateProgress() {
+    const done = [
+      !!form.querySelector('input[name="type"]:checked'),
+      document.getElementById('c-name').value.trim() && emailOk(document.getElementById('c-email').value),
+      document.getElementById('c-msg').value.trim().length > 0,
+      sent
+    ];
+    const firstOpen = done.findIndex(d => !d);
+    steps.forEach((s, i) => { s.classList.toggle('done', !!done[i]); s.classList.toggle('current', i === firstOpen); });
+    const n = done.filter(Boolean).length;
+    document.getElementById('prog-done').textContent = n;
+    document.getElementById('prog-bar').style.width = (n / 4 * 100) + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+  steps.forEach(s => s.addEventListener('click', () => {
+    const t = document.getElementById(s.dataset.target);
+    t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    const f = t.querySelector('input, textarea') || t;
+    setTimeout(() => f.focus({ preventScroll: true }), reduceMotion ? 0 : 450);
+  }));
+  updateProgress();
+
+  /* Validation + multi-step submit */
+  form.querySelectorAll('input, textarea').forEach(i => i.addEventListener('input', () => i.closest('.field') && i.closest('.field').classList.remove('invalid')));
+  const btn = document.getElementById('c-submit'), loading = document.getElementById('c-loading'), success = document.getElementById('c-success');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    let first = null;
+    form.querySelectorAll('[required]').forEach(i => {
+      const bad = !i.value.trim() || (i.type === 'email' && !emailOk(i.value));
+      i.closest('.field').classList.toggle('invalid', bad);
+      if (bad && !first) first = i;
+    });
+    if (first) { first.focus(); return; }
+
+    // Step 1 — sending
+    btn.disabled = true;
+    document.getElementById('c-btn-label').textContent = 'Preparing draft...';
+    document.getElementById('c-btn-icon').className = 'spinner';
+    success.classList.add('hidden');
+    loading.classList.remove('hidden');
+    const bar = loading.querySelector('.loading-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+
+    // Step 2 — celebratory reveal
+    loading.classList.add('hidden');
+    btn.disabled = false;
+    document.getElementById('c-btn-label').textContent = 'Open enquiry email';
+    document.getElementById('c-btn-icon').className = 'fa-solid fa-paper-plane text-accent';
+    const contents = Array.from(form.querySelectorAll('input:not([type=file]), select, textarea'))
+      .filter(field => field.value && (!['radio', 'checkbox'].includes(field.type) || field.checked))
+      .map(field => (field.labels?.[0]?.textContent.trim() || field.name || field.id || 'Detail') + ': ' + field.value)
+      .join('\n');
+    sent = true;
+    updateProgress();
+    success.classList.remove('hidden');
+    window.location.href = 'mailto:info@loyalwell.com.hk?subject=Loyal%20Well%20project%20enquiry&body=' + encodeURIComponent(contents);
+  });
+  document.getElementById('c-again').addEventListener('click', () => {
+    form.reset(); sent = false; btn.disabled = false;
+    document.getElementById('c-file-name').textContent = 'Add attachments in your email app';
+    document.getElementById('c-btn-label').textContent = 'Open enquiry email';
+    document.getElementById('c-btn-icon').className = 'fa-solid fa-paper-plane text-accent';
+    document.getElementById('c-count').textContent = '0 / 800';
+    success.classList.add('hidden'); updateProgress();
+    document.getElementById('sec-type').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  /* Parallax */
+  const pxEls = Array.from(document.querySelectorAll('[data-px]'));
+  let ticking = false;
+  function parallax() {
+    const y = window.scrollY, hero = document.getElementById('hero');
+    if (y > hero.offsetHeight + 200) { ticking = false; return; }
+    pxEls.forEach(el => {
+      const max = parseFloat(el.dataset.max || 40);
+      const v = Math.max(-max, Math.min(max, y * parseFloat(el.dataset.px)));
+      el.style.setProperty('--ty', v.toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  if (!reduceMotion) {
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(parallax); ticking = true; } }, { passive: true });
+    parallax();
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.faq button').forEach(b => b.addEventListener('click', () => {
+    const f = b.closest('.faq'), open = !f.classList.contains('open');
+    f.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+</script>
+</body>
+</html>

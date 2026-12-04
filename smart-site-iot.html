@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Site IoT | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-2.css">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  .text-outline-dark { -webkit-text-stroke: 1.5px rgba(15,53,87,0.14); color: transparent; }
+  .text-outline-light { -webkit-text-stroke: 1.5px rgba(255,255,255,0.16); color: transparent; }
+  .tech-tab { transition: background .25s, color .25s, border-color .25s; }
+  .tech-tab[aria-selected="true"] { background: #174b83; color: #fff; border-color: #174b83; }
+  .tech-tab[aria-selected="true"] .tab-num { color: #147844; }
+  .tech-tab[aria-selected="true"] .tab-sub { color: rgba(255,255,255,.6); }
+  .tech-tab[aria-selected="true"] .tab-arrow { opacity: 1; transform: none; }
+  .tab-arrow { opacity: 0; transform: translateX(-6px); transition: all .25s; }
+  .tech-panel[hidden] { display: none; }
+  .tech-panel { animation: fade .5s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: .35; } }
+  .live { animation: blink 1.6s ease-in-out infinite; }
+  .dl-row:hover { background: #f2f7f6; }
+  .dl-row:hover .dl-icon { background: #147844; color: #fff; border-color: #147844; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #147844; outline-offset: 3px; }
+
+  /* ---------- 3D site hotspots ---------- */
+  #site3d { perspective: 1000px; }
+  .iso { position: absolute; left: 50%; top: 64%; width: 230px; height: 230px; margin: -115px 0 0 -115px; transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(var(--rz, 45deg)); transition: transform .8s cubic-bezier(.2,1,.3,1);
+    background-color: rgba(255,255,255,.03);
+    background-image: linear-gradient(rgba(20,120,68,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(20,120,68,.2) 1px, transparent 1px);
+    background-size: 25px 25px; box-shadow: 0 0 0 1px rgba(20,120,68,.4); }
+  .blk { position: absolute; transform-style: preserve-3d; }
+  .blk > i { position: absolute; display: block; }
+  .blk .t { inset: 0; transform: translateZ(var(--h)); background: #1f5f94; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+  .blk .s { left: 0; top: 100%; width: 100%; height: var(--h); transform-origin: top; transform: rotateX(90deg); background: #15456f; }
+  .blk .e { left: 100%; top: 0; width: var(--h); height: 100%; transform-origin: left; transform: rotateY(-90deg); background: #0c2f50; }
+  .blk.crane .t { background: #147844; } .blk.crane .s { background: #a87a2e; } .blk.crane .e { background: #8a6425; }
+  .hs { position: absolute; width: 0; height: 0; transform-style: preserve-3d;
+    transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--rz, 45deg))) rotateX(-58deg); transition: transform .8s cubic-bezier(.2,1,.3,1); }
+  .hs-btn { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 9999px; background: #112a52; border: 2px solid #147844; color: #147844;
+    font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s, background .2s, color .2s; }
+  .hs-btn::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 2px solid rgba(20,120,68,.55); animation: ping 2.2s ease-out infinite; pointer-events: none; }
+  .hs-btn:hover, .hs-btn[aria-pressed="true"] { transform: scale(1.18); }
+  .hs-btn[aria-pressed="true"] { background: #147844; color: #fff; }
+  @keyframes ping { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+  #hs-readout { animation: fade .4s ease both; }
+
+  /* ---------- Impact ticker ---------- */
+  @keyframes tickIn { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes tickOut { to { transform: translateY(-100%); opacity: 0; } }
+  .tick-in { animation: tickIn .45s cubic-bezier(.2,1,.3,1) both; }
+  .tick-out { animation: tickOut .3s ease-in both; }
+  .tick-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgba(255,255,255,.4); transition: background .2s, width .2s; }
+  .tick-dot[aria-current="true"] { background: #fff; width: 18px; }
+
+  /* ---------- Parallax ---------- */
+  [data-px] { transform: translate3d(var(--tx,0px), var(--ty,0px), 0) scale(var(--sc,1)); will-change: transform; }
+  .px-img { --sc: 1.18; }
+
+  /* ---------- Theme switch ---------- */
+  #theme-track { transition: background-color .3s; }
+  #theme-knob { transition: transform .3s cubic-bezier(.2,1,.3,1); }
+  body.dark #theme-track { background-color: #147844; }
+  body.dark #theme-knob { transform: translateX(20px); }
+
+  /* ---------- Control Center dark mode ---------- */
+  body, section, header { transition: background-color .4s ease, color .4s ease; }
+  body.dark {
+    background-color: #07192b;
+    background-image: linear-gradient(rgba(20,120,68,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,120,68,.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  body.dark #header { background-color: rgba(5,18,32,.94) !important; border-color: rgba(20,120,68,.25) !important; }
+  body.dark section.bg-white { background-color: transparent !important; }
+  body.dark section.bg-brand-light, body.dark section.bg-brand-dark { background-color: rgba(3,14,26,.6) !important; }
+  body.dark .bg-white:not(section) { background-color: #174b83 !important; }
+  body.dark .bg-brand-light:not(section) { background-color: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  body.dark .text-ink, body.dark .text-brand { color: #f5f8fb !important; }
+  body.dark .text-ink\/70, body.dark .text-ink\/60 { color: rgba(240,245,250,.82) !important; }
+  body.dark .text-ink\/50 { color: rgba(240,245,250,.62) !important; }
+  body.dark .text-brand\/30 { color: rgba(240,245,250,.4) !important; }
+  body.dark .border-gray-100, body.dark .border-gray-200 { border-color: rgba(255,255,255,.14) !important; }
+  body.dark .border-brand\/15, body.dark .border-brand\/20 { border-color: rgba(255,255,255,.28) !important; }
+  body.dark .border-brand { border-color: #147844 !important; }
+  body.dark .divide-gray-200 > * { border-color: rgba(255,255,255,.12) !important; }
+  body.dark .text-outline-dark { -webkit-text-stroke-color: rgba(20,120,68,.45); }
+  body.dark .tech-tab[aria-selected="true"] { background: #147844 !important; border-color: #147844 !important; }
+  body.dark .dl-row:hover { background: rgba(255,255,255,.06); }
+  body.dark #hero a.bg-white { background-color: #fff !important; }
+  body.dark #hero .text-brand { color: #174b83 !important; }
+  body.dark #impact-ticker, body.dark #control-panel { box-shadow: 0 0 0 1px rgba(20,120,68,.6), 0 24px 60px -20px rgba(20,120,68,.45); }
+  body.dark .tracking-widest, body.dark [class*="tracking-[0.3em]"], body.dark [class*="tracking-[0.25em]"], body.dark .tabular-nums { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  @media (prefers-reduced-motion: reduce) { .hs-btn::after, .live { animation: none; } .tick-in, .tick-out { animation: none; } .iso, .hs { transition: none; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+  /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+  :root { --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  html, body { font-family: var(--font-brand) !important; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+  /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+  :root { --font-hero: 'Maven Pro', var(--font-brand); }
+  h1, h2, h3, h4, #hero, #masthead, #lead-story, #title-band, #hero-gallery { font-family: var(--font-hero); }
+  h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 600 !important; }
+  /* Hero headlines: refined Medium weight instead of Black */
+  #hero :is(h1,h2), #masthead h1, #lead-story h2, #title-band h1, #hero-gallery :is(h1,h2) { font-weight: 500 !important; letter-spacing: -0.025em; line-height: 1.06; }
+  #hero p, #masthead p, #lead-story p, #title-band p, #hero-gallery p { font-weight: 400; }
+</style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+<!-- Header -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="header">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a aria-current="page" class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<!-- Hero -->
+<section class="relative h-[720px] bg-brand-dark overflow-hidden" id="hero">
+<div class="absolute inset-y-0 right-0 w-full lg:w-[55%] overflow-hidden">
+<img alt="Hand on a tablet showing building data visualisation" class="px-img w-full h-full object-cover opacity-35 lg:opacity-60" data-px="0.12" src="assets/design-20.webp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/50 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 h-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-6">
+<span class="inline-block text-accent font-bold tracking-[0.3em] uppercase text-xs mb-6 border-l-4 border-accent pl-4">Smart Site IoT</span>
+<h1 class="text-5xl md:text-7xl font-black text-white leading-[1.04]">Digital eyes on <span class="text-accent italic">every</span> site.</h1>
+<p class="text-lg text-white/70 max-w-lg mt-8 leading-relaxed">Explore how AI cameras, IoT sensors, smart safety harnesses and digital patrols can help teams identify hazards and coordinate a response.</p>
+<div class="flex flex-wrap gap-4 mt-10">
+<a class="px-8 py-4 bg-white text-brand font-bold rounded-sm hover:bg-accent hover:text-white transition-colors" href="#technology">Explore the Technology</a>
+<a class="px-8 py-4 border-2 border-white/30 text-white font-bold rounded-sm hover:bg-white/10 transition-colors inline-flex items-center gap-2" href="#downloads"><i class="fa-solid fa-file-arrow-down"></i>Resources</a>
+</div>
+<p class="text-sm text-white/70 mt-5">Interactive demonstration · illustrative readings, not live site data.</p></div>
+<!-- Floating control panel -->
+<div class="hidden lg:block lg:col-span-5 lg:col-start-8">
+<div class="bg-brand-dark/85 backdrop-blur-xl border border-white/15 rounded-sm shadow-2xl text-white overflow-hidden" id="control-panel">
+<div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em]"><span class="live w-2 h-2 rounded-full bg-[#4ade80]"></span>Site Control · Demo</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Rotate site view left" class="w-7 h-7 rounded-sm border border-white/20 text-white/70 hover:text-white hover:border-accent text-[10px] flex items-center justify-center transition-colors" id="rot-left"><i class="fa-solid fa-rotate-left"></i></button>
+<button aria-label="Rotate site view right" class="w-7 h-7 rounded-sm border border-white/20 text-white/70 hover:text-white hover:border-accent text-[10px] flex items-center justify-center transition-colors" id="rot-right"><i class="fa-solid fa-rotate-right"></i></button>
+</div>
+</div>
+<!-- 3D isometric site -->
+<div aria-label="Interactive 3D site map" class="relative h-[270px] overflow-hidden" id="site3d">
+<div class="iso" id="iso">
+<div class="blk" style="left:30px;top:30px;width:60px;height:60px;--h:90px"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+<div class="blk" style="left:140px;top:28px;width:72px;height:52px;--h:48px"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+<div class="blk" style="left:125px;top:135px;width:92px;height:72px;--h:28px"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+<div class="blk" style="left:32px;top:140px;width:52px;height:72px;--h:62px"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+<div class="blk crane" style="left:104px;top:96px;width:10px;height:10px;--h:120px"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+<div class="hs" style="left:60px;top:60px;--z:104px"><button aria-label="AI camera, Tower A roof" aria-pressed="true" class="hs-btn" data-hs="cam"><i class="fa-solid fa-video"></i></button></div>
+<div class="hs" style="left:171px;top:171px;--z:42px"><button aria-label="IoT sensor, basement plant room" aria-pressed="false" class="hs-btn" data-hs="iot"><i class="fa-solid fa-tower-broadcast"></i></button></div>
+<div class="hs" style="left:58px;top:176px;--z:76px"><button aria-label="Smart harness zone, Block C edge" aria-pressed="false" class="hs-btn" data-hs="harness"><i class="fa-solid fa-user-shield"></i></button></div>
+<div class="hs" style="left:176px;top:54px;--z:62px"><button aria-label="Patrol checkpoint, Block B" aria-pressed="false" class="hs-btn" data-hs="patrol"><i class="fa-solid fa-clipboard-check"></i></button></div>
+</div>
+<p class="absolute left-5 bottom-3 text-[10px] font-bold uppercase tracking-widest text-white/45"><i class="fa-solid fa-hand-pointer mr-1.5 text-accent"></i>Select a hotspot</p>
+</div>
+<!-- Hotspot readout -->
+<div aria-live="polite" class="px-5 py-5 border-t border-white/10" id="hs-readout">
+<div class="flex items-start gap-4">
+<span class="w-11 h-11 rounded-sm bg-accent/15 text-accent flex items-center justify-center shrink-0" id="hs-icon"><i class="fa-solid fa-video"></i></span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-3">
+<p class="font-bold" id="hs-title">AI Camera</p>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm bg-accent text-white" id="hs-status">Alert</span>
+</div>
+<p class="text-xs text-white/50 mt-0.5" id="hs-loc">Tower A · Roof level</p>
+<p class="text-sm text-white/75 mt-2 leading-snug" id="hs-desc">Worker detected near an unprotected edge — supervisor notified.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-px bg-white/10 mt-4 rounded-sm overflow-hidden">
+<div class="bg-brand-dark px-4 py-3"><p class="text-[10px] uppercase tracking-widest text-white/50" id="hs-m1l">Detection</p><p class="text-lg font-black tabular-nums" id="hs-m1">2.4 s</p></div>
+<div class="bg-brand-dark px-4 py-3"><p class="text-[10px] uppercase tracking-widest text-white/50" id="hs-m2l">Coverage</p><p class="text-lg font-black tabular-nums" id="hs-m2">24 / 7</p></div>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-white/40 mt-3">Illustrative dashboard view</p>
+</div>
+</div>
+</section>
+<!-- Intro -->
+<section class="py-28 bg-white" id="intro">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+<div class="lg:col-span-6 grid grid-cols-5 grid-rows-6 gap-4 h-[480px]">
+<div class="col-span-3 row-span-4 rounded-sm overflow-hidden shadow-xl" data-px="0.04"><img alt="Surveillance camera on scaffolding" class="px-img w-full h-full object-cover" data-px="0.08" src="assets/design-54.webp"/></div>
+<div class="col-span-2 row-span-3 rounded-sm overflow-hidden mt-10 shadow-xl" data-px="-0.06"><img alt="Commercial building facades" class="px-img w-full h-full object-cover" data-px="0.1" src="assets/project-01.webp"/></div>
+<div class="col-span-2 row-span-3 rounded-sm overflow-hidden mt-10 shadow-xl" data-px="0.09"><img alt="IoT sensors overlay on a site" class="px-img w-full h-full object-cover" data-px="0.08" src="assets/design-35.webp"/></div>
+<!-- Impact stats ticker -->
+<div aria-label="Smart site features" aria-roledescription="ticker" class="col-span-3 row-span-2 rounded-sm bg-accent text-white p-5 flex flex-col justify-between overflow-hidden relative z-10" id="impact-ticker">
+<div class="flex items-center justify-between gap-3">
+<span class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-white/90"><span class="live w-1.5 h-1.5 rounded-full bg-white"></span>Site Features</span>
+<div class="flex items-center gap-1" id="tick-dots">
+<button aria-label="Show AI camera monitoring" class="p-1" data-i="0"><span aria-current="true" class="tick-dot block"></span></button>
+<button aria-label="Show smart safety harnesses" class="p-1" data-i="1"><span class="tick-dot block"></span></button>
+<button aria-label="Show environmental sensors" class="p-1" data-i="2"><span class="tick-dot block"></span></button>
+<button aria-label="Show digital site patrols" class="p-1" data-i="3"><span class="tick-dot block"></span></button>
+<button aria-label="Show central alert dashboard" class="p-1" data-i="4"><span class="tick-dot block"></span></button>
+</div>
+</div>
+<div class="relative h-[52px] overflow-hidden">
+<div class="absolute inset-0 flex items-end gap-3" id="tick-item">
+<span class="text-4xl font-black leading-none tabular-nums" id="tick-val">01</span>
+<span class="text-sm font-bold leading-snug max-w-[11rem] pb-0.5" id="tick-label">AI camera monitoring</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 lg:col-start-8">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Smart Site Technology</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Technology in service of safety.</h2>
+<p class="text-ink/70 text-lg mt-6 leading-relaxed">Connected tools can support site safety and environmental monitoring alongside existing site procedures.</p>
+<dl class="mt-10 space-y-6">
+<div class="flex gap-5">
+<dt class="w-12 h-12 shrink-0 rounded-sm bg-brand text-accent flex items-center justify-center"><i class="fa-solid fa-video"></i><span class="sr-only">AI Camera Monitoring</span></dt>
+<dd><p class="font-bold text-brand">AI Camera Monitoring</p><p class="text-sm text-ink/70 mt-1 leading-relaxed">Runs 24 hours a day, analysing site conditions to flag potential accidents so managers can act — on site or remotely.</p></dd>
+</div>
+<div class="flex gap-5">
+<dt class="w-12 h-12 shrink-0 rounded-sm bg-brand-light text-brand flex items-center justify-center"><i class="fa-solid fa-tower-broadcast"></i><span class="sr-only">IoT Sensors</span></dt>
+<dd><p class="font-bold text-brand">IoT Sensors</p><p class="text-sm text-ink/70 mt-1 leading-relaxed">Detect fire risks and monitor environmental conditions so teams can predict and prevent incidents.</p></dd>
+</div>
+</dl>
+</div>
+</div>
+</section>
+<!-- Technology explorer -->
+<section class="py-28 bg-brand-light" id="technology">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex items-end justify-between gap-6 mb-14">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">Our Innovations</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4">Four systems, one safer site.</h2>
+</div>
+<span aria-hidden="true" class="hidden md:block text-[6rem] font-black leading-none text-outline-dark select-none">04</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div aria-label="Smart site technologies" aria-orientation="vertical" class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0" role="tablist">
+<button aria-controls="p1" aria-selected="true" class="tech-tab shrink-0 lg:w-full text-left flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-5 py-5" id="t1" role="tab">
+<span class="tab-num text-sm font-black text-brand/30">01</span>
+<span class="flex-1"><span class="block font-bold">Smart Safety Harness</span><span class="tab-sub hidden lg:block text-xs text-ink/50 mt-0.5">Fall prevention</span></span>
+<i class="tab-arrow fa-solid fa-arrow-right text-accent hidden lg:block"></i>
+</button>
+<button aria-controls="p2" aria-selected="false" class="tech-tab shrink-0 lg:w-full text-left flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-5 py-5" id="t2" role="tab" tabindex="-1">
+<span class="tab-num text-sm font-black text-brand/30">02</span>
+<span class="flex-1"><span class="block font-bold">AI Camera Monitoring</span><span class="tab-sub hidden lg:block text-xs text-ink/50 mt-0.5">24/7 local &amp; remote</span></span>
+<i class="tab-arrow fa-solid fa-arrow-right text-accent hidden lg:block"></i>
+</button>
+<button aria-controls="p3" aria-selected="false" class="tech-tab shrink-0 lg:w-full text-left flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-5 py-5" id="t3" role="tab" tabindex="-1">
+<span class="tab-num text-sm font-black text-brand/30">03</span>
+<span class="flex-1"><span class="block font-bold">IoT Sensors</span><span class="tab-sub hidden lg:block text-xs text-ink/50 mt-0.5">Predict environmental risk</span></span>
+<i class="tab-arrow fa-solid fa-arrow-right text-accent hidden lg:block"></i>
+</button>
+<button aria-controls="p4" aria-selected="false" class="tech-tab shrink-0 lg:w-full text-left flex items-center gap-4 bg-white border border-gray-200 rounded-sm px-5 py-5" id="t4" role="tab" tabindex="-1">
+<span class="tab-num text-sm font-black text-brand/30">04</span>
+<span class="flex-1"><span class="block font-bold">Digital Patrol &amp; Platform</span><span class="tab-sub hidden lg:block text-xs text-ink/50 mt-0.5">One central view</span></span>
+<i class="tab-arrow fa-solid fa-arrow-right text-accent hidden lg:block"></i>
+</button>
+<div class="hidden lg:block mt-6 bg-brand-dark text-white rounded-sm p-6">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">Why it matters</p>
+<p class="text-sm text-white/75 mt-3 leading-relaxed">Work at height depends on safe procedures and suitable anchor points. Connected harnesses can add a way to flag potential issues.</p>
+</div>
+</div>
+<div class="lg:col-span-8">
+<!-- Panel 1 -->
+<article aria-labelledby="t1" class="tech-panel bg-white rounded-sm overflow-hidden shadow-sm" id="p1" role="tabpanel">
+<div class="relative h-72 md:h-80"><img alt="Site worker fitting a security camera at height" class="w-full h-full object-cover" src="assets/project-04-photo-1.webp"/><span class="absolute top-5 left-5 bg-brand-dark text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">Fall prevention</span></div>
+<div class="p-8 md:p-10">
+<h3 class="text-3xl font-black text-brand">Revolutionising construction safety</h3>
+<p class="text-ink/70 mt-4 leading-relaxed max-w-2xl">The smart safety harness checks that harnesses are worn and hooked correctly, sends instant signals and records key data in the system.</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-8">
+<div class="border-l-4 border-accent bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Stronger worker protection</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Harness use is actively monitored, and workers, supervisors and staff are alerted instantly in an emergency.</p></div>
+<div class="border-l-4 border-brand bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Risk management</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Height alerts discourage unsafe acts, and logged data drives evidence-based safety improvements.</p></div>
+</div>
+</div>
+</article>
+<!-- Panel 2 -->
+<article aria-labelledby="t2" class="tech-panel bg-white rounded-sm overflow-hidden shadow-sm" hidden="" id="p2" role="tabpanel">
+<div class="relative h-72 md:h-80"><img alt="AI security camera with analytics overlay" class="w-full h-full object-cover" src="assets/design-15.webp"/><span class="absolute top-5 left-5 bg-brand-dark text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">24/7 monitoring</span></div>
+<div class="p-8 md:p-10">
+<h3 class="text-3xl font-black text-brand">Round-the-clock local and remote monitoring</h3>
+<p class="text-ink/70 mt-4 leading-relaxed max-w-2xl">AI cameras analyse site conditions continuously, automatically identifying safety breaches and potential accidents so managers can respond wherever they are.</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-8">
+<div class="border-l-4 border-accent bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Instant warnings</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Abnormal behaviour or breaches trigger an alert so supervisors can step in before an incident happens.</p></div>
+<div class="border-l-4 border-brand bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Remote management</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Managers can follow safety across multiple sites without being physically present.</p></div>
+</div>
+</div>
+</article>
+<!-- Panel 3 -->
+<article aria-labelledby="t3" class="tech-panel bg-white rounded-sm overflow-hidden shadow-sm" hidden="" id="p3" role="tabpanel">
+<div class="relative h-72 md:h-80"><img alt="Illustration of environmental monitoring equipment in a plant room" class="w-full h-full object-cover" src="assets/design-31.webp"/><span class="absolute top-5 left-5 bg-brand-dark text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">Environmental risk</span></div>
+<div class="p-8 md:p-10">
+<h3 class="text-3xl font-black text-brand">Predict and prevent environmental risks</h3>
+<p class="text-ink/70 mt-4 leading-relaxed max-w-2xl">An IoT platform monitors temperature, smoke and other conditions across sites and plant rooms, detecting potential fire hazards early.</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-8">
+<div class="border-l-4 border-accent bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Proactive prediction</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Continuous data reveals abnormal trends early, helping prevent fires and equipment failures.</p></div>
+<div class="border-l-4 border-brand bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Full coverage</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Sensors deploy flexibly in plant rooms, pipework and key site locations.</p></div>
+</div>
+</div>
+</article>
+<!-- Panel 4 -->
+<article aria-labelledby="t4" class="tech-panel bg-white rounded-sm overflow-hidden shadow-sm" hidden="" id="p4" role="tabpanel">
+<div class="relative h-72 md:h-80"><img alt="Site worker inspecting a ceiling-mounted camera" class="w-full h-full object-cover" src="assets/project-04-photo-2.webp"/><span class="absolute top-5 left-5 bg-brand-dark text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">Central platform</span></div>
+<div class="p-8 md:p-10">
+<h3 class="text-3xl font-black text-brand">Digital patrols and a central management platform</h3>
+<p class="text-ink/70 mt-4 leading-relaxed max-w-2xl">Smart patrols feed a central smart-site platform that brings all monitoring data into one interface for a real-time view of every site.</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-8">
+<div class="border-l-4 border-accent bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Data integration</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">AI camera, IoT sensor and manual patrol records sit in one place for analysis and improvement planning.</p></div>
+<div class="border-l-4 border-brand bg-brand-light rounded-sm p-5"><p class="font-bold text-brand">Accountability</p><p class="text-sm text-ink/70 mt-2 leading-relaxed">Digital patrol records can support follow-up and provide an audit trail.</p></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- How it connects -->
+<section class="py-28 bg-brand-dark text-white overflow-hidden" id="flow">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div>
+<span class="text-accent font-black text-xs uppercase tracking-widest">How It Connects</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">From signal to action.</h2>
+</div>
+<p class="text-white/60 max-w-sm">See how connected devices can flag a hazard and route an alert for review.</p>
+</div>
+<ol class="relative grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+<li aria-hidden="true" class="hidden md:block absolute left-[12%] right-[12%] top-[38px] h-px bg-gradient-to-r from-accent/0 via-accent/60 to-accent/0"></li>
+<li class="relative bg-white/5 border border-white/10 rounded-sm p-6">
+<span class="relative w-12 h-12 rounded-full bg-brand border border-white/20 text-accent flex items-center justify-center"><i class="fa-solid fa-satellite-dish"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mt-5">01 · Sense</p>
+<h3 class="text-lg font-bold mt-2">Devices capture data</h3>
+<p class="text-sm text-white/60 mt-2 leading-relaxed">Cameras, sensors and harnesses report continuously.</p>
+</li>
+<li class="relative bg-white/5 border border-white/10 rounded-sm p-6 md:mt-10">
+<span class="relative w-12 h-12 rounded-full bg-brand border border-white/20 text-accent flex items-center justify-center"><i class="fa-solid fa-brain"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mt-5">02 · Analyse</p>
+<h3 class="text-lg font-bold mt-2">AI flags the risk</h3>
+<p class="text-sm text-white/60 mt-2 leading-relaxed">Patterns are compared against safety rules in real time.</p>
+</li>
+<li class="relative bg-white/5 border border-white/10 rounded-sm p-6 md:mt-20">
+<span class="relative w-12 h-12 rounded-full bg-brand border border-white/20 text-accent flex items-center justify-center"><i class="fa-solid fa-bell"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mt-5">03 · Alert</p>
+<h3 class="text-lg font-bold mt-2">The right people know</h3>
+<p class="text-sm text-white/60 mt-2 leading-relaxed">The platform can route alerts to workers, supervisors and managers.</p>
+</li>
+<li class="relative bg-accent rounded-sm p-6 md:mt-32">
+<span class="relative w-12 h-12 rounded-full bg-white text-accent flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80 mt-5">04 · Act &amp; Learn</p>
+<h3 class="text-lg font-bold mt-2">Prevent, then improve</h3>
+<p class="text-sm text-white/85 mt-2 leading-relaxed">Hazards are fixed, and logged data informs better safety plans.</p>
+</li>
+</ol>
+</div>
+</section>
+<!-- Partner -->
+<section class="py-24 bg-white" id="partner">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-4 relative">
+<div class="aspect-square max-w-[320px] rounded-sm bg-brand-light flex flex-col items-center justify-center text-center p-8 relative">
+<span class="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Technology Partner</span>
+<span class="text-5xl font-black text-brand mt-3 tracking-tight">Smart Site IoT</span>
+<span class="text-sm font-bold text-ink/60 mt-1">Inc.</span>
+<span class="absolute -bottom-5 -right-5 w-20 h-20 bg-accent rounded-sm flex items-center justify-center text-white text-2xl shadow-xl" data-px="-0.1"><i class="fa-solid fa-handshake"></i></span>
+</div>
+</div>
+<div class="lg:col-span-7 lg:col-start-6">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Our Partner</span>
+<h2 class="text-3xl md:text-4xl font-black text-brand mt-4 leading-tight">Plan a connected site with our team.</h2>
+<p class="text-ink/70 mt-5 leading-relaxed">We can discuss the right mix of connected sensors, digital inspections and alerts for your project.</p>
+<div class="flex flex-wrap gap-3 mt-8">
+<span class="inline-flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-robot text-accent"></i>AI</span>
+<span class="inline-flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-wifi text-accent"></i>IoT</span>
+<span class="inline-flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-cube text-accent"></i>CG</span>
+<span class="inline-flex items-center gap-2 px-4 py-2.5 border border-brand/15 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-location-crosshairs text-accent"></i>UWB positioning</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Downloads -->
+<section class="py-28 bg-brand-light" id="downloads">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="max-w-2xl mb-14">
+<span class="text-accent font-black text-xs uppercase tracking-widest">Resources</span>
+<h2 class="text-4xl md:text-5xl font-black text-brand mt-4 leading-tight">Smart site resources.</h2>
+<p class="text-ink/70 mt-4">Explore the systems above or contact us for project-specific information.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Featured -->
+<a class="group lg:col-span-5 relative min-h-[420px] rounded-sm overflow-hidden block" href="#technology" id="dl-featured">
+<img alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" src="assets/design-15.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-brand-dark/20"></div>
+<div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+<span class="inline-block bg-accent text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">Explore</span>
+<h3 class="text-3xl font-black mt-4 leading-tight">Smart Site IoT Overview</h3>
+<p class="text-white/70 text-sm mt-2">An introduction to the four smart-site systems.</p>
+<span class="inline-flex items-center gap-2 mt-6 font-bold text-sm"><i class="fa-solid fa-file-pdf text-accent"></i>Explore<i class="fa-solid fa-arrow-down text-accent group-hover:translate-y-0.5 transition-transform"></i></span>
+</div>
+</a>
+<!-- Ledger list -->
+<div class="lg:col-span-7 bg-white rounded-sm shadow-sm">
+<ul class="divide-y divide-gray-200">
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="mailto:info@loyalwell.com.hk?subject=Smart%20Safety%20Harness"><i class="fa-solid fa-file-pdf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">Smart Safety Harness</p><p class="text-xs text-ink/60 mt-0.5">How the system protects workers and supports risk management</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Enquire</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-down text-xs"></i></span></a></li>
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="mailto:info@loyalwell.com.hk?subject=AI%20Camera%20Monitoring"><i class="fa-solid fa-file-pdf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">AI Camera Monitoring</p><p class="text-xs text-ink/60 mt-0.5">24/7 local and remote hazard detection</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Enquire</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-down text-xs"></i></span></a></li>
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="mailto:info@loyalwell.com.hk?subject=IoT%20Sensors"><i class="fa-solid fa-file-pdf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">IoT Sensors</p><p class="text-xs text-ink/60 mt-0.5">Predicting and preventing environmental and fire risks</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Enquire</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-down text-xs"></i></span></a></li>
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="mailto:info@loyalwell.com.hk?subject=Digital%20Patrol%20System"><i class="fa-solid fa-file-pdf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">Digital Patrol System</p><p class="text-xs text-ink/60 mt-0.5">Digital inspections and the central management platform</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Enquire</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-down text-xs"></i></span></a></li>
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="mailto:info@loyalwell.com.hk?subject=Company%20Services%20Profile"><i class="fa-solid fa-file-pdf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">Company Services Profile</p><p class="text-xs text-ink/60 mt-0.5">HVAC, environmental control and construction services</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Enquire</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-down text-xs"></i></span></a></li>
+
+<li><a class="dl-row flex items-center gap-5 px-6 py-5 transition-colors" href="sustainability.html"><i class="fa-solid fa-leaf text-2xl text-brand/30"></i><div class="flex-1 min-w-0"><p class="font-bold text-brand">Sustainability &amp; ISO</p><p class="text-xs text-ink/60 mt-0.5">Our environmental approach and certifications</p></div><span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-ink/50">Page</span><span class="dl-icon w-10 h-10 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span></a></li>
+</ul>
+<div class="m-6 mt-2 bg-brand-dark text-white rounded-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope-open-text text-accent text-2xl"></i><div><p class="font-bold">Need a full proposal?</p><p class="text-xs text-white/60 mt-0.5">Our engineers can tailor a smart-site plan for your project.</p></div></div>
+<a class="shrink-0 bg-accent text-white px-5 py-3 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors" href="contact.html">Request Proposal</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="py-24 bg-white" id="cta">
+<div class="max-w-7xl mx-auto px-6 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+<h2 class="text-4xl md:text-5xl font-black text-brand max-w-2xl leading-tight">Ready to bring smart monitoring to your site?</h2>
+<div class="flex flex-wrap gap-4">
+<a class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20 inline-flex items-center gap-3" href="contact.html">Talk to Our Team <i class="fa-solid fa-arrow-right"></i></a>
+<a class="border-2 border-brand text-brand px-8 py-4 rounded-sm text-sm font-bold hover:bg-brand hover:text-white transition-all" href="projects.html">View Projects</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited. All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  const tabs = Array.from(document.querySelectorAll('.tech-tab'));
+  function select(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const next = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+      if (next) { e.preventDefault(); select(tabs[(i + next + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 3D site hotspots ---------- */
+  const HS = {
+    cam:     { icon: 'fa-video', title: 'AI Camera', loc: 'Tower A · Roof level', status: 'Alert', desc: 'Worker detected near an unprotected edge — supervisor notified.', m: [['Detection', '2.4 s'], ['Coverage', '24 / 7']] },
+    iot:     { icon: 'fa-tower-broadcast', title: 'IoT Sensor Cluster', loc: 'Basement · HVAC plant room', status: 'OK', desc: 'Temperature, smoke and humidity within safe limits.', m: [['Temperature', '26.4 °C'], ['Smoke', 'Clear']] },
+    harness: { icon: 'fa-user-shield', title: 'Smart Harness Zone', loc: 'Block C · Level 12 edge', status: 'OK', desc: 'All 6 workers at height are hooked on correctly.', m: [['Workers', '6 / 6'], ['Last alert', 'None today']] },
+    patrol:  { icon: 'fa-clipboard-check', title: 'Patrol Checkpoint', loc: 'Block B · Gate 2', status: 'OK', desc: 'Digital patrol completed and logged to the central platform.', m: [['Last check', '08:42'], ['Records', '100% digital']] }
+  };
+  const hsBtns = document.querySelectorAll('.hs-btn');
+  const readout = document.getElementById('hs-readout');
+  function showHotspot(key) {
+    const d = HS[key];
+    hsBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.hs === key));
+    document.querySelector('#hs-icon i').className = 'fa-solid ' + d.icon;
+    document.getElementById('hs-title').textContent = d.title;
+    document.getElementById('hs-loc').textContent = d.loc;
+    document.getElementById('hs-desc').textContent = d.desc;
+    const st = document.getElementById('hs-status');
+    st.textContent = d.status;
+    st.className = 'text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm ' + (d.status === 'Alert' ? 'bg-accent text-white' : 'bg-white/10 text-white/80');
+    ['1', '2'].forEach((n, i) => { document.getElementById('hs-m' + n + 'l').textContent = d.m[i][0]; document.getElementById('hs-m' + n).textContent = d.m[i][1]; });
+    readout.style.animation = 'none'; void readout.offsetWidth; readout.style.animation = '';
+  }
+  hsBtns.forEach(b => b.addEventListener('click', () => showHotspot(b.dataset.hs)));
+  const iso = document.getElementById('iso');
+  let rz = 45;
+  function rotate(dir) { rz = Math.max(15, Math.min(75, rz + dir * 15)); iso.style.setProperty('--rz', rz + 'deg'); }
+  document.getElementById('rot-left').addEventListener('click', () => rotate(-1));
+  document.getElementById('rot-right').addEventListener('click', () => rotate(1));
+
+  /* ---------- Impact stats ticker ---------- */
+  const ticks = [
+    ['01', 'AI camera monitoring'],
+    ['02', 'Smart safety harnesses'],
+    ['03', 'Environmental sensors'],
+    ['04', 'Digital site patrols'],
+    ['05', 'Central alert dashboard']
+  ];
+  const tickItem = document.getElementById('tick-item');
+  const dots = document.querySelectorAll('#tick-dots button');
+  let ti = 0, tickTimer = null;
+  function showTick(i) {
+    ti = (i + ticks.length) % ticks.length;
+    dots.forEach((d, k) => d.firstElementChild.setAttribute('aria-current', k === ti));
+    const swap = () => {
+      document.getElementById('tick-val').textContent = ticks[ti][0];
+      document.getElementById('tick-label').textContent = ticks[ti][1];
+      tickItem.classList.remove('tick-out'); void tickItem.offsetWidth; tickItem.classList.add('tick-in');
+    };
+    if (reduceMotion) { swap(); return; }
+    tickItem.classList.remove('tick-in'); void tickItem.offsetWidth; tickItem.classList.add('tick-out');
+    setTimeout(swap, 300);
+  }
+  function startTicker() { if (!reduceMotion && !tickTimer) tickTimer = setInterval(() => showTick(ti + 1), 3200); }
+  function stopTicker() { clearInterval(tickTimer); tickTimer = null; }
+  dots.forEach(d => d.addEventListener('click', () => showTick(+d.dataset.i)));
+  const ticker = document.getElementById('impact-ticker');
+  ticker.addEventListener('mouseenter', stopTicker);
+  ticker.addEventListener('mouseleave', startTicker);
+  ticker.addEventListener('focusin', stopTicker);
+  ticker.addEventListener('focusout', startTicker);
+  startTicker();
+
+  /* ---------- Parallax ---------- */
+  const pxEls = Array.from(document.querySelectorAll('[data-px]'));
+  let ticking = false;
+  function parallax() {
+    const vh = window.innerHeight;
+    pxEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      let v = -(r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.px);
+      const max = el.classList.contains('px-img') ? el.offsetHeight * 0.08 : 28;   // keep layered tiles from colliding
+      v = Math.max(-max, Math.min(max, v));
+      el.style.setProperty('--ty', v.toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  if (!reduceMotion) {
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(parallax); ticking = true; } }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
+
+</script>
+</body>
+</html>

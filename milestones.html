@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script>
+      window.FontAwesomeConfig = {
+        autoReplaceSvg: 'nest'
+      };
+    </script>
+<script crossorigin="anonymous" referrerpolicy="no-referrer" src="assets/font-awesome.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Company Milestones | Loyal Well Engineering Limited</title>
+<link rel="stylesheet" href="assets/layout-3.css">
+
+
+<style>
+      body
+      {
+        font-family: 'Inter', Arial, sans-serif;
+      }
+
+      .hero-overlay
+      {
+        background: linear-gradient(120deg, rgba(8, 29, 48, 0.93) 10%, rgba(15, 53, 87, 0.55) 100%);
+      }
+
+      .card-hover
+      {
+        transition: transform .4s ease, box-shadow .4s ease;
+      }
+
+      .card-hover:hover
+      {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(8, 29, 48, 0.18);
+      }
+
+      .timeline-dot
+      {
+        box-shadow: 0 0 0 6px rgba(20,120,68, 0.15);
+      }
+
+      .gallery-item
+      {
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .gallery-item img
+      {
+        transition: transform .5s ease;
+      }
+
+      .gallery-item:hover img
+      {
+        transform: scale(1.08);
+      }
+
+      .gallery-item:hover .gallery-overlay
+      {
+        opacity: 1;
+      }
+
+      .gallery-overlay
+      {
+        transition: opacity .3s ease;
+      }
+
+      .event-filter-btn
+      {
+        transition: all .25s ease;
+      }
+
+      .event-filter-btn.active
+      {
+        background-color: #174b83;
+        color: #fff;
+        border-color: #174b83;
+      }
+
+      .event-filter-btn:not(.active):hover
+      {
+        background-color: #eef2f6;
+      }
+
+      .gallery-item.fade-hide
+      {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+        position: absolute;
+      }
+
+      /* Timeline entrance */
+      @keyframes tlInLeft
+      {
+        from
+        {
+          opacity: 0;
+          transform: translateX(-56px);
+        }
+
+        to
+        {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes tlInRight
+      {
+        from
+        {
+          opacity: 0;
+          transform: translateX(56px);
+        }
+
+        to
+        {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes tlDotPop
+      {
+        0%
+        {
+          opacity: 0;
+          transform: translateX(-50%) scale(0);
+        }
+
+        70%
+        {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.35);
+        }
+
+        100%
+        {
+          opacity: 1;
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      .tl-node.tl-play-left
+      {
+        animation: tlInLeft .9s cubic-bezier(.2, 1, .3, 1) both;
+      }
+
+      .tl-node.tl-play-right
+      {
+        animation: tlInRight .9s cubic-bezier(.2, 1, .3, 1) both;
+      }
+
+      .tl-node.tl-play-left .timeline-dot,
+      .tl-node.tl-play-right .timeline-dot
+      {
+        animation: tlDotPop .7s ease-out .35s both;
+      }
+
+      #timeline-progress
+      {
+        transition: height .2s linear;
+      }
+
+      /* Lightbox */
+      #lightbox
+      {
+        transition: opacity .3s ease;
+      }
+
+      #lightbox.open
+      {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      #lightbox-img
+      {
+        transition: transform .35s cubic-bezier(.2, 1, .3, 1), opacity .25s ease;
+      }
+
+      #lightbox:not(.open) #lightbox-img
+      {
+        transform: scale(.94);
+        opacity: 0;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="brand-typeface">
+      /* Brand typeface: Avenir Next on Apple devices, Nunito Sans (closest open alternative) elsewhere */
+      :root
+      {
+        --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      }
+
+      html,
+      body
+      {
+        font-family: var(--font-brand) !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style id="hero-typeface">
+      /* Display typeface: Maven Pro for every heading site-wide + hero blocks; body copy stays on the Avenir stack */
+      :root
+      {
+        --font-hero: 'Maven Pro', var(--font-brand);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      #hero,
+      #masthead,
+      #lead-story,
+      #title-band,
+      #hero-gallery
+      {
+        font-family: var(--font-hero);
+      }
+
+      h1,
+      h2
+      {
+        font-weight: 600 !important;
+        letter-spacing: -0.02em;
+      }
+
+      h3,
+      h4
+      {
+        font-weight: 600 !important;
+      }
+
+      /* Hero headlines: refined Medium weight instead of Black */
+      #hero :is(h1, h2),
+      #masthead h1,
+      #lead-story h2,
+      #title-band h1,
+      #hero-gallery :is(h1, h2)
+      {
+        font-weight: 500 !important;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+      }
+
+      #hero p,
+      #masthead p,
+      #lead-story p,
+      #title-band p,
+      #hero-gallery p
+      {
+        font-weight: 400;
+      }
+    </style>
+<link href="assets/loyal-well-logo.webp" rel="icon" type="image/webp"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script></head>
+<body class="bg-white text-ink overflow-x-hidden">
+<!-- Top Utility Bar -->
+<div class="hidden md:flex bg-brand-dark text-white/80 text-xs px-8 lg:px-16 py-2 justify-between items-center" id="topbar">
+<div class="flex items-center gap-6">
+
+<span class="flex items-center gap-2"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i> info@loyalwell.com.hk</span>
+</div>
+<div class="flex items-center gap-5">
+<span class="flex items-center gap-2 cursor-pointer hover:text-white"><span class="font-semibold">EN</span><span class="opacity-40">|</span><span class="hover:text-white">繁中</span></span>
+
+
+
+</div>
+</div>
+<!-- Navbar -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 lg:px-16 py-4 flex justify-between items-center lw-header" id="navbar">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto lw-logo" src="assets/loyal-well-logo-transparent.webp"/>
+<div class="flex flex-col leading-none">
+<span class="text-xl font-extrabold tracking-tighter">LOYAL WELL</span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">Engineering Limited</span>
+</div>
+</a>
+<nav aria-label="Main navigation" class="lw-desktop hidden lg:flex items-center gap-10 ml-auto mr-8">
+<a aria-current="location" class="text-sm font-semibold hover:text-accent transition-colors" href="about.html">Company</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="services.html">Services</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="projects.html">Projects</a>
+<a class="text-sm font-semibold text-accent" href="smart-site-iot.html">Smart Site IoT</a>
+<a class="text-sm font-semibold hover:text-accent transition-colors" href="careers.html">Careers</a>
+<a class="bg-brand text-white px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-brand-dark transition-all shadow-lg shadow-brand/20" href="contact.html">Get in Touch</a>
+</nav>
+<div class="lw-nav-controls flex items-center gap-5">
+<button aria-checked="false" aria-label="Control Center dark mode" class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest" id="theme-toggle" role="switch" type="button">
+<span class="hidden sm:inline">Control Center</span>
+<span class="relative w-12 h-7 rounded-full bg-brand/15" id="theme-track">
+<span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-[#fff] shadow flex items-center justify-center text-[10px] text-[#174b83]" id="theme-knob"><span class="lw-theme-moon"><i class="fa-solid fa-moon"></i></span><span class="lw-theme-sun"><i class="fa-solid fa-sun"></i></span></span>
+</span>
+</button>
+<button aria-controls="lw-mobile" aria-expanded="false" aria-label="Open navigation" class="lg:hidden text-2xl" data-lw-menu=""><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+<nav aria-label="Mobile navigation" class="absolute top-full inset-x-0 bg-white border-b border-gray-200 shadow-lg px-6 py-4 lg:hidden max-h-[75vh] overflow-auto" hidden="" id="lw-mobile"><a class="block py-2 font-semibold text-brand" href="index.html">Home</a><a class="block py-2 font-semibold text-brand" href="about.html">Company</a><a class="block py-2 font-semibold text-brand" href="leadership.html">Leadership</a><a aria-current="page" class="block py-2 font-semibold text-brand" href="milestones.html">Milestones</a><a class="block py-2 font-semibold text-brand" href="certifications.html">Certifications &amp; Registrations</a><a class="block py-2 font-semibold text-brand" href="services.html">Services</a><a class="block py-2 font-semibold text-brand" href="projects.html">Projects</a><a class="block py-2 font-semibold text-brand" href="smart-site-iot.html">Smart Site IoT</a><a class="block py-2 font-semibold text-brand" href="sustainability.html">Sustainability</a><a class="block py-2 font-semibold text-brand" href="news.html">News</a><a class="block py-2 font-semibold text-brand" href="careers.html">Careers</a><a class="block py-2 font-semibold text-brand" href="contact.html">Contact</a></nav></header>
+<div class="hidden lg:hidden fixed top-0 left-0 w-full h-full bg-white z-[60] flex-col px-8 py-6 overflow-y-auto" id="mobileMenu">
+<div class="flex justify-between items-center mb-8">
+<span class="text-xl font-extrabold tracking-tight text-ink">LOYAL WELL <span class="text-brand font-light">ENGINEERING</span></span>
+<button class="text-2xl text-ink" id="mobileMenuClose"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-xmark" data-fa-i2svg="" data-icon="xmark" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" fill="currentColor">
+</path>
+</svg></i></button>
+</div>
+<div class="flex flex-col gap-2 text-base font-medium pb-10">
+<button class="mobile-accordion-btn flex items-center justify-between py-3 border-b border-brand/10 text-left">About Us <i class="text-xs transition-transform" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-down" data-fa-i2svg="" data-icon="chevron-down" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" fill="currentColor">
+</path>
+</svg></i></button>
+<div class="mobile-accordion-panel hidden flex-col pl-4 border-b border-brand/10">
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="about.html#about">Company Profile</a>
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="about.html#values">Our Core Values</a>
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="about.html#leadership">Message from Management</a>
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="leadership.html">Management Team</a>
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="certifications.html">Certifications &amp; Registrations</a>
+<a class="mobile-link py-2.5 pb-3 text-sm font-semibold text-brand" href="milestones.html">Company Milestones</a>
+</div>
+<a class="mobile-link py-3 border-b border-brand/10" href="services.html">Our Services</a>
+<a class="mobile-link py-3 border-b border-brand/10" href="projects.html">Our Projects</a>
+<a class="mobile-link py-3 border-b border-brand/10" href="news.html">News &amp; Insights</a>
+<button class="mobile-accordion-btn flex items-center justify-between py-3 border-b border-brand/10 text-left">Innovation &amp; Technology <i class="text-xs transition-transform" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-down" data-fa-i2svg="" data-icon="chevron-down" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" fill="currentColor">
+</path>
+</svg></i></button>
+<div class="mobile-accordion-panel hidden flex-col pl-4 border-b border-brand/10">
+<a class="mobile-link py-2.5 text-ink/70 text-sm" href="sustainability.html">Sustainability</a>
+<a class="mobile-link py-2.5 pb-3 text-ink/70 text-sm" href="smart-site-iot.html">Smart Site IoT</a>
+</div>
+<a class="mobile-link py-3 border-b border-brand/10" href="careers.html">Careers</a>
+<a class="mobile-link bg-brand text-white px-6 py-3 rounded-sm text-center mt-4" href="contact.html">Contact Us</a>
+</div>
+</div>
+<!-- Page Hero -->
+<section class="relative h-[320px] md:h-[380px] flex items-center overflow-hidden animate-fadeInUp" id="hero">
+<div class="absolute inset-0 z-0">
+<img alt="Annual dinner" class="w-full h-full object-cover" src="assets/annual-dinner-4.webp"/>
+<div class="absolute inset-0 hero-overlay"></div>
+</div>
+<div class="relative z-10 px-6 lg:px-16 text-white">
+<h1 class="text-3xl md:text-5xl font-extrabold mb-4">Company Milestones</h1>
+<div class="w-16 h-1 bg-accent"></div>
+</div>
+</section>
+<!-- Intro -->
+<section class="py-16 md:py-20 bg-white animate-fadeInUp" id="intro">
+<div class="container mx-auto px-6 lg:px-16 text-center max-w-3xl">
+<span class="text-accent font-bold uppercase tracking-widest text-xs mb-4 block">Our History</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-ink mb-5">Every Step of <span class="text-brand">Our Growth</span></h2>
+<p class="text-ink/60 leading-relaxed">Explore Loyal Well’s ISO milestones, engineering work, Fo Tan office and annual dinner.</p>
+</div>
+</section>
+<!-- Timeline -->
+<section class="py-20 md:py-28 bg-brand-light animate-fadeInUp" id="timeline">
+<div class="container mx-auto px-6 lg:px-16">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-accent font-bold uppercase tracking-widest text-xs mb-4 block">Our Journey</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-ink">Company <span class="text-brand">Timeline</span></h2>
+</div>
+<div class="relative max-w-3xl mx-auto">
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-brand/15 -translate-x-1/2">
+</div>
+<div class="hidden md:block absolute left-1/2 top-0 w-0.5 bg-accent -translate-x-1/2 h-0" id="timeline-progress" style="height: 1572px;"></div>
+<!-- 2013 -->
+<div class="tl-node relative mb-14 md:mb-16" data-side="left" id="milestone-2013">
+<div class="md:grid md:grid-cols-2 md:gap-10 items-center">
+<div class="md:text-right md:pr-10">
+<div class="card-hover bg-white rounded-sm shadow-sm p-7 inline-block md:block text-left">
+<p class="text-accent font-bold text-sm mb-1">Loyal Well</p>
+<p class="text-2xl font-extrabold text-brand mb-2">2023</p>
+<p class="font-bold text-ink mb-1">ISO Management Systems</p>
+<p class="text-ink/60 text-sm">ISO 9001, ISO 14001 and ISO 45001 registration began on 27 July 2023.</p>
+</div>
+</div>
+<div></div>
+</div>
+<div class="hidden md:flex timeline-dot absolute left-1/2 top-7 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-dark border-4 border-white">
+</div>
+</div>
+<!-- 2014 -->
+<div class="tl-node relative mb-14 md:mb-16" data-side="right" id="milestone-2014">
+<div class="md:grid md:grid-cols-2 md:gap-10 items-center">
+<div></div>
+<div class="md:pl-10">
+<div class="card-hover bg-white rounded-sm shadow-sm p-7 text-left">
+<p class="text-accent font-bold text-sm mb-1">Loyal Well</p>
+<p class="text-2xl font-extrabold text-brand mb-2">2026</p>
+<p class="font-bold text-ink mb-1">ISO Certificates Issued</p>
+<p class="text-ink/60 text-sm">Updated certificates were issued for quality, environmental and occupational health and safety management.</p>
+</div>
+</div>
+</div>
+<div class="hidden md:flex timeline-dot absolute left-1/2 top-7 -translate-x-1/2 w-5 h-5 rounded-full bg-accent border-4 border-white">
+</div>
+</div>
+<!-- 2016 -->
+<div class="tl-node relative mb-14 md:mb-16" data-side="left" id="milestone-2016">
+<div class="md:grid md:grid-cols-2 md:gap-10 items-center">
+<div class="md:text-right md:pr-10">
+<div class="card-hover bg-white rounded-sm shadow-sm p-7 inline-block md:block text-left">
+<p class="text-accent font-bold text-sm mb-1">Loyal Well</p>
+<p class="text-2xl font-extrabold text-brand mb-2">Today</p>
+<p class="font-bold text-ink mb-1">Engineering and Smart Sites</p>
+<p class="text-ink/60 text-sm">Our engineering portfolio includes commercial, data centre, transport and healthcare work, with Smart Site IoT and digital waste management.</p>
+</div>
+</div>
+<div></div>
+</div>
+<div class="hidden md:flex timeline-dot absolute left-1/2 top-7 -translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-white">
+</div>
+</div>
+<!-- 2021 -->
+
+<!-- Present -->
+
+</div>
+</div>
+</section>
+<!-- Anniversary Celebration Gallery -->
+<section class="py-20 md:py-28 bg-white animate-fadeInUp" id="celebration">
+<div class="container mx-auto px-6 lg:px-16">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<span class="text-accent font-bold uppercase tracking-widest text-xs mb-4 block">Celebrating Together</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-ink">Our office and annual dinner.</h2>
+<p class="text-ink/60 mt-4">Take a look inside our Fo Tan office and see highlights from the Loyal Well annual dinner.</p>
+</div>
+<!-- Event Category Filter -->
+<div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+<button class="event-filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold border border-brand/15" data-event-filter="all">All Events</button>
+<button class="event-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-brand/15 text-ink/70" data-event-filter="anniversary">Annual Dinner</button>
+<button class="event-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-brand/15 text-ink/70" data-event-filter="team-building">Office</button>
+
+
+</div>
+<div class="relative grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5" id="eventGallery">
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="anniversary">
+<img alt="Annual Dinner" class="w-full h-full object-cover" src="assets/annual-dinner-1.webp" style="object-fit: cover;"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Annual Dinner</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="anniversary">
+<img alt="Annual Dinner" class="w-full h-full object-cover" src="assets/annual-dinner-4.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Annual Dinner</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="team-building">
+<img alt="Fo Tan Office" class="w-full h-full object-cover" src="assets/office-1.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Fo Tan Office</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="team-building">
+<img alt="Fo Tan Office" class="w-full h-full object-cover" src="assets/office-2.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Fo Tan Office</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="team-building">
+<img alt="Fo Tan Office" class="w-full h-full object-cover" src="assets/office-3.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Fo Tan Office</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="team-building">
+<img alt="Fo Tan Office" class="w-full h-full object-cover" src="assets/office-5.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Fo Tan Office</span>
+</div>
+<div class="gallery-item relative h-48 md:h-56 shadow-sm transition-all duration-300" data-event-category="team-building">
+<img alt="Fo Tan Office" class="w-full h-full object-cover" src="assets/office-7.webp"/>
+<div class="gallery-overlay absolute inset-0 bg-brand-dark/50 opacity-0 flex items-center justify-center">
+<i class="text-white text-xl" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-expand" data-fa-i2svg="" data-icon="expand" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z" fill="currentColor">
+</path>
+</svg></i></div>
+<span class="absolute top-3 left-3 bg-brand-dark/80 text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Fo Tan Office</span>
+</div>
+
+</div>
+<p class="hidden text-center text-ink/50 py-16" id="noEventResults">No photos in this category yet — stay tuned.
+        </p>
+</div>
+</section>
+<!-- Milestone Stats Strip -->
+<section class="relative py-16 md:py-20 overflow-hidden animate-fadeInUp" id="stats">
+<div class="absolute inset-0 bg-brand-dark"></div>
+<div class="relative z-10 container mx-auto px-6 lg:px-16 grid grid-cols-2 md:grid-cols-4 gap-10 text-center text-white">
+<div id="stat-history"><p class="text-4xl md:text-5xl font-extrabold text-accent mb-2">3</p><p class="text-sm font-bold text-white/70">ISO certifications</p></div>
+<div id="stat-companies"><p class="text-4xl md:text-5xl font-extrabold text-accent mb-2">4</p><p class="text-sm font-bold text-white/70">Registered bodies</p></div>
+<div id="stat-cities"><p class="text-4xl md:text-5xl font-extrabold text-accent mb-2">12</p><p class="text-sm font-bold text-white/70">Featured projects</p></div>
+<div id="stat-founded"><p class="text-4xl md:text-5xl font-extrabold text-accent mb-2">1</p><p class="text-sm font-bold text-white/70">Hong Kong office</p></div>
+</div>
+</section>
+
+
+<!-- CTA Strip -->
+<section class="bg-brand py-16 animate-fadeInUp" id="cta">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-2xl md:text-3xl font-extrabold text-white mb-6">Want to Learn More?</h2>
+<a class="inline-flex items-center gap-2 bg-accent text-white hover:bg-white hover:text-brand px-8 py-3.5 rounded-sm font-semibold transition-all" href="contact.html">Contact Us <i class="text-xs" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-arrow-right" data-fa-i2svg="" data-icon="arrow-right" data-prefix="fas" focusable="false" role="img" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" fill="currentColor">
+</path>
+</svg></i></a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-brand-dark text-white pt-20 pb-8" id="contact">
+<div class="max-w-7xl mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+<div class="lg:col-span-4" id="footer-brand">
+<a aria-label="Loyal Well Engineering Limited home" class="flex items-center gap-3 mb-6 lw-wordmark" href="index.html">
+<img alt="" class="h-10 w-auto brightness-0 invert lw-logo" src="assets/loyal-well-logo.webp"/>
+<span class="text-2xl font-black tracking-tighter">LOYAL WELL</span>
+</a>
+<p class="text-white/50 text-sm max-w-sm leading-relaxed">HVAC, electrical, structural and fitting-out engineering. Registered with BD, CIC, EMSD and EPD in Hong Kong.</p>
+
+</div>
+<div class="lg:col-span-2" id="footer-company">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Company</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="leadership.html">Leadership</a></li>
+<li><a class="hover:text-white transition-colors" href="milestones.html">Milestones</a></li>
+<li><a class="hover:text-white transition-colors" href="certifications.html">Certifications &amp; Registrations</a></li>
+<li><a class="hover:text-white transition-colors" href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2" id="footer-expertise">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Expertise</h4>
+<ul class="space-y-3 text-sm text-white/60">
+<li><a class="hover:text-white transition-colors" href="services.html">Our Services</a></li>
+<li><a class="hover:text-white transition-colors" href="projects.html">Our Projects</a></li>
+<li><a class="hover:text-white transition-colors" href="smart-site-iot.html">Smart Site IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability</a></li>
+<li><a class="hover:text-white transition-colors" href="news.html">News &amp; Insights</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 lg:col-span-4" id="footer-connect">
+<h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
+<div class="space-y-4 text-sm text-white/70">
+<div class="flex items-start gap-4"><i class="text-accent mt-1 w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-location-dot" data-fa-i2svg="" data-icon="location-dot" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z" fill="currentColor">
+</path>
+</svg></i><span>FLAT 8, 16/F, BLOCK A,VERISTRONG INDUSTRIAL CENTRE,34-36 AU PUI WAN STREET, FO TAN, N.T, Hong Kong</span></div>
+
+<div class="flex items-center gap-4"><i class="text-accent w-4" data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-envelope" data-fa-i2svg="" data-icon="envelope" data-prefix="fas" focusable="false" role="img" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" fill="currentColor">
+</path>
+</svg></i><a class="hover:text-white" href="mailto:info@loyalwell.com.hk">info@loyalwell.com.hk</a></div>
+</div>
+
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+<span>© 2026 Loyal Well Engineering Limited.
+            All rights reserved.</span>
+<div class="flex gap-6">
+
+
+<a class="hover:text-white transition-colors" href="contact.html">Contact</a>
+<a class="text-white/70 underline hover:text-white transition-colors" href="https://galastarmedia.com">Powered by Gala Star Media</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Lightbox -->
+<div aria-modal="true" class="fixed inset-0 z-[70] bg-brand-dark/95 backdrop-blur-sm opacity-0 pointer-events-none flex items-center justify-center px-4 md:px-16" id="lightbox" role="dialog">
+<button aria-label="Close" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-colors" id="lightbox-close"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-xmark" data-fa-i2svg="" data-icon="xmark" data-prefix="fas" focusable="false" role="img" viewbox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" fill="currentColor">
+</path>
+</svg></i></button>
+<button aria-label="Previous" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-colors" id="lightbox-prev"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-left" data-fa-i2svg="" data-icon="chevron-left" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z" fill="currentColor">
+</path>
+</svg></i></button>
+<button aria-label="Next" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-colors" id="lightbox-next"><i data-fa-i2svg=""><svg aria-hidden="true" class="svg-inline--fa fa-chevron-right" data-fa-i2svg="" data-icon="chevron-right" data-prefix="fas" focusable="false" role="img" viewbox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z" fill="currentColor">
+</path>
+</svg></i></button>
+<figure class="w-full max-w-5xl">
+<img alt="" class="w-full max-h-[75vh] object-contain rounded-sm shadow-2xl" id="lightbox-img" src="assets/annual-dinner-1.webp"/>
+<figcaption class="flex items-center justify-between mt-5 text-white">
+<div>
+<span class="inline-block bg-accent text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full" id="lightbox-tag">Anniversary</span>
+<p class="text-sm text-white/80 mt-2" id="lightbox-caption">Anniversary party decoration</p>
+</div>
+<span class="text-sm text-white/50 tabular-nums" id="lightbox-count">1 / 8</span>
+</figcaption>
+</figure>
+</div>
+<script>
+      const observer = new IntersectionObserver((entries) =>
+      {
+        entries.forEach(entry =>
+        {
+          if (entry.isIntersecting)
+          {
+            entry.target.classList.add('animate-fadeInUp');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1
+      });
+      document.querySelectorAll('section').forEach(sec => observer.observe(
+      sec));
+
+      const eventFilterBtns = document.querySelectorAll('.event-filter-btn');
+      const eventItems = document.querySelectorAll('.gallery-item');
+      const noEventResults = document.getElementById('noEventResults');
+      eventFilterBtns.forEach(btn =>
+      {
+        btn.addEventListener('click', function()
+        {
+          eventFilterBtns.forEach(b =>
+          {
+            b.classList.remove('active');
+            b.classList.add('text-ink/70');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-ink/70');
+          const filter = btn.getAttribute('data-event-filter');
+          let visibleCount = 0;
+          eventItems.forEach(item =>
+          {
+            const show = filter === 'all' || item.getAttribute(
+              'data-event-category') === filter;
+            if (show)
+            {
+              item.classList.remove('fade-hide');
+              visibleCount++;
+            }
+            else
+            {
+              item.classList.add('fade-hide');
+            }
+          });
+          noEventResults.classList.toggle('hidden', visibleCount > 0);
+        });
+      });
+
+      // ---------- Timeline entrance animations ----------
+      const tlNodes = document.querySelectorAll('.tl-node');
+      const tlObserver = new IntersectionObserver((entries) =>
+      {
+        entries.forEach(entry =>
+        {
+          if (entry.isIntersecting)
+          {
+            entry.target.classList.add(entry.target.dataset.side ===
+              'right' ? 'tl-play-right' : 'tl-play-left');
+            tlObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.01
+      });
+      // Content stays visible by default; nodes below the fold play a slide-in as they enter view
+      tlNodes.forEach(node =>
+      {
+        if (node.getBoundingClientRect().top > window.innerHeight)
+          tlObserver.observe(node);
+      });
+
+      // Gold progress line that fills as you scroll through the timeline
+      const tlWrap = document.getElementById('timeline-progress').parentElement;
+      const tlProgress = document.getElementById('timeline-progress');
+
+      function updateTimelineProgress()
+      {
+        const rect = tlWrap.getBoundingClientRect();
+        const passed = Math.min(Math.max(window.innerHeight * 0.6 - rect.top,
+          0), rect.height);
+        tlProgress.style.height = passed + 'px';
+      }
+      window.addEventListener('scroll', updateTimelineProgress,
+      {
+        passive: true
+      });
+      updateTimelineProgress();
+
+      // ---------- Stats counter animation ----------
+      const counters = document.querySelectorAll('.stat-counter');
+
+      function runCounter(el)
+      {
+        const target = parseInt(el.dataset.target, 10);
+        const duration = target > 100 ? 2000 : 1400;
+        const start = performance.now();
+
+        function tick(now)
+        {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+      }
+      const statsSection = document.getElementById('stats');
+      const statsObserver = new IntersectionObserver((entries) =>
+      {
+        entries.forEach(entry =>
+        {
+          if (entry.isIntersecting)
+          {
+            counters.forEach(runCounter);
+            statsObserver.disconnect();
+          }
+        });
+      },
+      {
+        threshold: 0.05
+      });
+      // Final values show by default; the count-up from zero plays when the strip enters view
+      if (statsSection.getBoundingClientRect().top > window.innerHeight)
+      {
+        statsObserver.observe(statsSection);
+      }
+
+      // ---------- Gallery lightbox ----------
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTag = document.getElementById('lightbox-tag');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const lbCount = document.getElementById('lightbox-count');
+      let lbList = [];
+      let lbIndex = 0;
+
+      function visibleGalleryItems()
+      {
+        return Array.from(eventItems).filter(i => !i.classList.contains(
+          'fade-hide'));
+      }
+
+      function showLightboxItem(i)
+      {
+        lbIndex = (i + lbList.length) % lbList.length;
+        const item = lbList[lbIndex];
+        const img = item.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTag.textContent = item.querySelector('span').textContent;
+        lbCaption.textContent = img.alt;
+        lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+      }
+
+      function openLightbox(item)
+      {
+        lbList = visibleGalleryItems();
+        showLightboxItem(lbList.indexOf(item));
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox()
+      {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      eventItems.forEach(item => item.addEventListener('click', () =>
+        openLightbox(item)));
+      document.getElementById('lightbox-close').addEventListener('click',
+        closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', (e) =>
+      {
+        e.stopPropagation();
+        showLightboxItem(lbIndex - 1);
+      });
+      document.getElementById('lightbox-next').addEventListener('click', (e) =>
+      {
+        e.stopPropagation();
+        showLightboxItem(lbIndex + 1);
+      });
+      lightbox.addEventListener('click', (e) =>
+      {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) =>
+      {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightboxItem(lbIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxItem(lbIndex + 1);
+      });
+    </script>
+</body>
+</html>
